@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Sanidhya Vijay — ML Engineer • AI Engineer • Data Scientist</title>
+  <meta name="description" content="Official portfolio of Sanidhya Vijay. Machine Learning Engineer & AI Specialist engineering intelligence across physics, perception, language & time.">
+  <meta name="keywords" content="Sanidhya Vijay, ML Engineer, AI Engineer, Data Scientist, Machine Learning, Deep Learning, Computer Vision, Physics-Informed Neural Networks">
+  <meta name="author" content="Sanidhya Vijay">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sanidhya Vijay — ML Engineer • AI Engineer • Data Scientist">
+  <meta property="og:description" content="Engineering intelligence across physics, perception, language & time.">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="./src/styles/variables.css">
+  <link rel="stylesheet" href="./src/styles/header.css">
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+
+  <!-- Editorial Top Header (Exact Visual Replica) -->
+  <header class="header-editorial" id="hero">
+    <div class="header-top-grid">
+      <!-- Left Column: Brand & Title Block -->
+      <div class="brand-block">
+        <div class="brand-main-row">
+          <!-- Black Badge with Sharp 6-Pointed Star -->
+          <div class="brand-icon-box" title="Sanidhya Vijay Badge">
+            <svg class="star-icon" viewBox="0 0 100 100">
+              <!-- Sharp Symmetric 6-Pointed Needle Star Glyph -->
+              <path d="M 50 5 L 53.5 43.94 L 88.97 27.5 L 57 50 L 88.97 72.5 L 53.5 56.06 L 50 95 L 46.5 56.06 L 11.03 72.5 L 43 50 L 11.03 27.5 L 46.5 43.94 Z" />
+            </svg>
+          </div>
+          <!-- Title Name in Condensed Swiss Typography -->
+          <h1 class="brand-name">SANIDHYA VIJAY</h1>
+        </div>
+        <!-- Subtitle Row with Underline -->
+        <div class="brand-sub-row">
+          <p class="brand-titles">
+            <span>ML ENGINEER</span>
+            <span class="title-dot">•</span>
+            <span>AI ENGINEER</span>
+            <span class="title-dot">•</span>
+            <span>DATA SCIENTIST</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Tagline & Star Glyph -->
+      <div class="brand-desc-block">
+        <div class="brand-tagline">
+          ENGINEERING INTELLIGENCE<br>
+          ACROSS PHYSICS, PERCEPTION,<br>
+          LANGUAGE & TIME.
+        </div>
+        <svg class="desc-star-icon" viewBox="0 0 100 100">
+          <path d="M 50 5 L 53.5 43.94 L 88.97 27.5 L 57 50 L 88.97 72.5 L 53.5 56.06 L 50 95 L 46.5 56.06 L 11.03 72.5 L 43 50 L 11.03 27.5 L 46.5 43.94 Z" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Deep-Tech Hero Canvas Banner -->
+  <section class="hero-canvas-section">
+    <!-- Interactive Canvas Layer -->
+    <canvas id="hero-canvas"></canvas>
+
+    <!-- Formula & Code Overlay Layer -->
+    <div class="hero-overlay-layer">
+      <!-- Bottom Left Math Vector Equation -->
+      <div class="formula-card bottom-left" title="Radial Basis Function Kernel">
+        K(x, x') = exp( -||x - x'||<sup>2</sup> / 2σ<sup>2</sup> )
+      </div>
+
+      <!-- Center Code Snippet -->
+      <div class="formula-card mid-code" title="Custom Attention Layer">
+        <pre><code>def forward(self, x):
+  q, k, v = self.proj(x)
+  attn = (q @ k.T) * scale
+  if self.mask is not None:
+    attn += self.mask
+  return attn @ v</code></pre>
+      </div>
+
+      <!-- Upper Code Snippet -->
+      <div class="formula-card top-code" title="Neural Feedforward Sequencer">
+        <pre><code>class Layer(nn.Module):
+  def forward(self, x):
+    for layer in self.net:
+      x = layer(x)
+    return x</code></pre>
+      </div>
+
+      <!-- Upper Right Integral Equation -->
+      <div class="formula-card integral-eq" title="Kullback-Leibler Divergence">
+        D<sub>KL</sub>(P || Q) = ∫ P(x) log( P(x) / Q(x) ) dx
+      </div>
+
+      <!-- Lower Right Reward Functional -->
+      <div class="formula-card reward-eq" title="Student's t-Distribution Density">
+        p(x | ν) = C · ( 1 + x<sup>2</sup>/ν )<sup>-0.5(ν + 1)</sup>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script tag with correct src attribute -->
+  <script type="module" src="./src/scripts/main.ts"></script>
+</body>
+</html>
