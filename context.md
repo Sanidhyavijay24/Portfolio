@@ -48,7 +48,7 @@ c:\Codes\Portfolio/
 
 - [x] Canvas Motion Refinement: Implemented 4-directional diagonal shooting star trails (spawning from top, bottom, left, and right edges at a subtle, reduced frequency) with lingering stipple pixel wakes
 - [ ] Website Section Implementation Phase:
-  - [ ] Intro Section (Editorial typography and research philosophy)
+  - [x] Intro Section: Particle dissolve transition using @chenglou/pretext for DOM-free text layout. Hero overlay elements break into particles: character particles assemble the text with 1:1 pixel accuracy, while ~26% unclaimed residue particles drift off into the background with increased opacity (25%-50%) and size (1.2px-2.7px). Post-assembly, the same canvas loop stays active behind DOM text rendering the lingering residue particles drifting continuously with screen wrapping and text clearance masking for optimal contrast. Auto-cycles 4 technical linework sketches on the right. Respects prefers-reduced-motion.
   - [ ] Experience Section (Clean brutalist timeline)
   - [ ] Projects Section (High-metric glassmorphism cards)
   - [ ] Currently Exploring Section (Interactive matrix of active research interests)

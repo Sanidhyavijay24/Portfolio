@@ -7,6 +7,7 @@ import { StippleEngine } from './canvas/stipple';
 import { MathematicalWaveEngine } from './canvas/wave';
 import { NeuralGraphEngine } from './canvas/neuralGraph';
 import { initAnimations } from './animation';
+import { initIntroSection } from './intro';
 
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
@@ -75,4 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Header Intro Animations
   initAnimations();
+
+  // Initialize Intro Section (dissolve transition + hover sketches)
+  initIntroSection();
 });

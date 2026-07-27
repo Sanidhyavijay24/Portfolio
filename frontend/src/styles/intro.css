@@ -1,0 +1,155 @@
+/**
+ * @file intro.css
+ * @description Styles for the intro section — dissolve canvas,
+ * two-column layout (text left, sketch panel right),
+ * hoverable sketch phrases with active highlighting.
+ * Monochrome only, consistent with hero's editorial linework.
+ */
+
+/* ─── Section Container ──────────────────────────────────────────── */
+
+.intro-section {
+  position: relative;
+  width: 100%;
+  min-height: 620px;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+/* ─── Dissolve Canvas Layer ──────────────────────────────────────── */
+
+#intro-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 5;
+  transition: opacity 0.4s ease;
+}
+
+/* ─── Two-Column Layout Wrapper ──────────────────────────────────── */
+
+.intro-content-grid {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 3rem;
+  padding: max(60px, 10%) max(48px, 5%);
+  max-width: 1200px;
+  transition: opacity 0.3s ease;
+}
+
+/* ─── Left Column: Text ──────────────────────────────────────────── */
+
+.intro-text-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section tag */
+.intro-section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(245, 245, 247, 0.4);
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+
+/* Paragraph text */
+.intro-paragraph {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  color: rgba(245, 245, 247, 0.95);
+  margin-bottom: 30px;
+  max-width: 780px;
+  transition: opacity 0.35s ease;
+}
+
+.intro-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* ─── Hoverable Sketch Phrases ───────────────────────────────────── */
+
+.intro-hover-phrase {
+  color: rgba(245, 245, 247, 0.9);
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 245, 247, 0.45);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  transition:
+    text-decoration-color 0.25s ease,
+    text-decoration-thickness 0.25s ease,
+    color 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+.intro-hover-phrase:hover,
+.intro-hover-phrase.sketch-active {
+  text-decoration-color: #ffffff;
+  text-decoration-thickness: 2px;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+}
+
+/* ─── Right Column: Sketch Panel ─────────────────────────────────── */
+
+.intro-sketch-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding-top: 4rem;
+}
+
+.intro-sketch-canvas {
+  border: 1px solid rgba(245, 245, 247, 0.08);
+  border-radius: 2px;
+  background: transparent;
+  transition: opacity 0.15s ease;
+}
+
+/* Sketch label shown below the canvas */
+.intro-sketch-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(245, 245, 247, 0.35);
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 1rem;
+  min-height: 1.2em;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .intro-content-grid {
+    grid-template-columns: 1fr;
+    padding: 3rem 1.5rem;
+    gap: 2rem;
+  }
+
+  .intro-paragraph {
+    font-size: 16px;
+    line-height: 27px;
+  }
+
+  .intro-sketch-panel {
+    position: relative;
+    padding-top: 1rem;
+    align-self: center;
+  }
+}
