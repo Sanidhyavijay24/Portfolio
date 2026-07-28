@@ -1,7 +1,7 @@
 /**
  * @file intro.css
  * @description Styles for the intro section — dissolve canvas,
- * two-column layout (text left, sketch panel right),
+ * three-column layout (text left, sketch panel middle, SVG diagram right),
  * hoverable sketch phrases with active highlighting.
  * Monochrome only, consistent with hero's editorial linework.
  */
@@ -29,16 +29,17 @@
   transition: opacity 0.4s ease;
 }
 
-/* ─── Two-Column Layout Wrapper ──────────────────────────────────── */
+/* ─── Three-Column Layout Wrapper ────────────────────────────────── */
 
 .intro-content-grid {
   position: relative;
   z-index: 10;
   display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 3rem;
-  padding: max(60px, 10%) max(48px, 5%);
-  max-width: 1200px;
+  grid-template-columns: 1fr 230px 560px;
+  gap: 2.5rem;
+  padding: max(60px, 8%) max(36px, 2.5%);
+  max-width: 1720px;
+  align-items: start;
   transition: opacity 0.3s ease;
 }
 
@@ -99,7 +100,7 @@
   text-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
 }
 
-/* ─── Right Column: Sketch Panel ─────────────────────────────────── */
+/* ─── Middle Column: Sketch Canvas Panel (Shifted Lower) ─────────── */
 
 .intro-sketch-panel {
   display: flex;
@@ -109,7 +110,7 @@
   position: sticky;
   top: 0;
   align-self: start;
-  padding-top: 4rem;
+  padding-top: 7rem;
 }
 
 .intro-sketch-canvas {
@@ -133,11 +134,74 @@
   transition: color 0.25s ease, opacity 0.25s ease;
 }
 
+/* ─── Rightmost Column: SVG Diagram Panel (Enlarged) ─────────────── */
+
+.intro-svg-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding-top: 3.5rem;
+  transition: opacity 0.4s ease;
+  width: 100%;
+}
+
+.intro-svg-card {
+  width: 100%;
+  border: 1px solid rgba(245, 245, 247, 0.08);
+  border-radius: 4px;
+  background: rgba(8, 9, 12, 0.6);
+  padding: 1rem;
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.intro-svg-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: brightness(0.95) contrast(1.05);
+  transition: opacity 0.25s ease;
+}
+
 /* ─── Responsive ─────────────────────────────────────────────────── */
+
+@media (max-width: 1540px) {
+  .intro-content-grid {
+    grid-template-columns: 1fr 220px 480px;
+    gap: 1.8rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .intro-content-grid {
+    grid-template-columns: 1fr 200px 400px;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .intro-content-grid {
+    grid-template-columns: 1fr;
+    max-width: 800px;
+  }
+
+  .intro-sketch-panel,
+  .intro-svg-panel {
+    position: relative;
+    padding-top: 1rem;
+    align-self: center;
+    width: 100%;
+  }
+}
 
 @media (max-width: 900px) {
   .intro-content-grid {
-    grid-template-columns: 1fr;
     padding: 3rem 1.5rem;
     gap: 2rem;
   }
@@ -145,11 +209,5 @@
   .intro-paragraph {
     font-size: 16px;
     line-height: 27px;
-  }
-
-  .intro-sketch-panel {
-    position: relative;
-    padding-top: 1rem;
-    align-self: center;
   }
 }

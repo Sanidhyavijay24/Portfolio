@@ -96,15 +96,20 @@ function buildIntroDOMContent(container: HTMLElement): {
 
   textColumn.appendChild(p2);
 
-  // ─ Right Column: Sketch Panel ─
+  // ─ Middle Column: Sketch Panel ─
   const sketchPanel = document.createElement('div');
   sketchPanel.className = 'intro-sketch-panel';
 
+  // ─ Rightmost Column: SVG Diagram Panel ─
+  const svgPanel = document.createElement('div');
+  svgPanel.className = 'intro-svg-panel';
+
   grid.appendChild(textColumn);
   grid.appendChild(sketchPanel);
+  grid.appendChild(svgPanel);
   container.appendChild(grid);
 
-  return { textColumn, sketchPanel };
+  return { textColumn, sketchPanel, svgPanel };
 }
 
 // ─── Init Function ──────────────────────────────────────────────────
@@ -119,37 +124,41 @@ export function initIntroSection(): void {
   // Check for reduced motion preference
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Build DOM content
-  const { textColumn, sketchPanel } = buildIntroDOMContent(introTextContainer);
+  // Build DOM content (3-column layout)
+  const { textColumn, sketchPanel, svgPanel } = buildIntroDOMContent(introTextContainer);
 
   const p1El = textColumn.querySelector('.intro-paragraph:nth-of-type(1)') as HTMLElement | null;
   const p2El = textColumn.querySelector('.intro-paragraph:nth-of-type(2)') as HTMLElement | null;
 
-  // Hide paragraph texts & right sketch panel initially during particle assembly
+  // Hide paragraph texts & right panels initially during particle assembly
   if (p1El) p1El.style.opacity = '0';
   if (p2El) p2El.style.opacity = '0';
   sketchPanel.style.opacity = '0';
   sketchPanel.style.transition = 'opacity 0.4s ease';
+  svgPanel.style.opacity = '0';
+  svgPanel.style.transition = 'opacity 0.4s ease';
 
-  // Initialize sketch manager targeting the right panel
-  const sketchManager = new IntroSketchManager(sketchPanel);
+  // Initialize sketch manager targeting both middle sketch panel & right SVG panel
+  const sketchManager = new IntroSketchManager(sketchPanel, svgPanel);
 
   // Dissolve engine setup
   const dissolveEngine = new IntroDissolveEngine(introCanvas, () => {
-    // Animation complete callback: reveal real DOM text & sketch panel (keep background canvas active for residue drift)
+    // Animation complete callback: reveal real DOM text & right panels (keep background canvas active for residue drift)
     if (p1El) p1El.style.opacity = '1';
     if (p2El) p2El.style.opacity = '1';
     sketchPanel.style.opacity = '1';
+    svgPanel.style.opacity = '1';
 
     // Bind hover sketches and start auto-cycle now that DOM text is visible
     sketchManager.bindSpans(textColumn);
   });
 
   if (prefersReducedMotion) {
-    // Skip text assembly: show DOM text & sketch panel, render static background residue
+    // Skip text assembly: show DOM text & right panels, render static background residue
     if (p1El) p1El.style.opacity = '1';
     if (p2El) p2El.style.opacity = '1';
     sketchPanel.style.opacity = '1';
+    svgPanel.style.opacity = '1';
     sketchManager.bindSpans(textColumn);
     dissolveEngine.skipToEnd();
     return;

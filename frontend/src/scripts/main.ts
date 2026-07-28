@@ -8,6 +8,7 @@ import { MathematicalWaveEngine } from './canvas/wave';
 import { NeuralGraphEngine } from './canvas/neuralGraph';
 import { initAnimations } from './animation';
 import { initIntroSection } from './intro';
+import { initExperienceSection } from './experience';
 
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
@@ -79,4 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Intro Section (dissolve transition + hover sketches)
   initIntroSection();
+
+  // Initialize Experience Section (credentials timeline & entrance animation)
+  initExperienceSection();
 });

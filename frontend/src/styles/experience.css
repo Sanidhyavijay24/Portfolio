@@ -1,0 +1,283 @@
+/**
+ * @file experience.css
+ * @description Styles for the Experience section — credentials timeline,
+ * corner-bracket framing around active role, monochrome typography,
+ * skill badges, and scroll entrance animation states.
+ */
+
+/* ─── Section Container ──────────────────────────────────────────── */
+
+.experience-section {
+  position: relative;
+  width: 100%;
+  background-color: #060606;
+  padding: 5rem max(48px, 6%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.experience-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ─── Header Block ───────────────────────────────────────────────── */
+
+.experience-section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #8A8A82;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+
+/* ─── Two-Column Timeline Layout ─────────────────────────────────── */
+
+.experience-timeline-layout {
+  display: flex;
+  gap: 28px;
+  position: relative;
+}
+
+/* Left Spine Column */
+.experience-spine-col {
+  width: 26px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.timeline-spine-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 100%;
+  overflow: visible;
+}
+
+.spine-line {
+  stroke: #3A3A36;
+  stroke-width: 1;
+  transition: stroke-dashoffset 0.5s var(--ease-out-expo);
+}
+
+/* Sparkle Markers */
+.marker-group {
+  transition: opacity 0.25s ease;
+}
+
+.sparkle-path {
+  fill: #F2F0EA;
+  transition: fill 0.2s ease, opacity 0.2s ease;
+}
+
+/* ─── Right Content Column ────────────────────────────────────────── */
+
+.experience-content-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ─── Review.ai Card Block with Corner Brackets ──────────────────── */
+
+.company-card-header {
+  position: relative;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  background: transparent;
+  border-radius: 2px;
+}
+
+/* Corner Bracket SVGs */
+.corner-bracket {
+  position: absolute;
+  pointer-events: none;
+}
+
+.corner-bracket.tl {
+  top: -3px;
+  left: -3px;
+}
+
+.corner-bracket.br {
+  bottom: -3px;
+  right: -3px;
+}
+
+.bracket-path {
+  stroke: #8A8A82;
+  stroke-width: 1.5;
+  fill: none;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.company-name {
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  color: #F2F0EA;
+  line-height: 1.2;
+}
+
+.company-name.secondary-company-name {
+  font-size: 16.5px;
+}
+
+.company-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8A8A82;
+  margin-top: 4px;
+  letter-spacing: 0.03em;
+}
+
+.chambal-card-header {
+  margin-bottom: 16px;
+}
+
+/* ─── Role Blocks ─────────────────────────────────────────────────── */
+
+.role-block {
+  margin: 18px 0 22px 4px;
+}
+
+.role-title {
+  font-size: 14px;
+  color: #F2F0EA;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.role-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8A8A82;
+  margin-top: 2px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Bullet list (Semantic HTML) */
+.role-bullets {
+  margin: 0;
+  padding-left: 18px;
+  color: #C9C7BE;
+  font-size: 13px;
+  line-height: 1.8;
+  list-style-type: disc;
+}
+
+.role-bullets li {
+  margin-bottom: 4px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.role-bullets li::marker {
+  color: #5A5A54;
+}
+
+/* Skill Tags Badges */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-left: 4px;
+  transition: opacity 0.3s ease;
+}
+
+.skill-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 3px;
+  color: #A8A69E;
+  letter-spacing: 0.04em;
+}
+
+.role-block.muted-role {
+  margin: 22px 0 26px 4px;
+}
+
+/* ─── Secondary Entry: Chambal Fertilisers ────────────────────────── */
+
+.secondary-entry {
+  border-top: 1px solid #2A2A26;
+  padding-top: 18px;
+  margin-top: 10px;
+  margin-left: 4px;
+  transition: opacity 0.4s ease;
+}
+
+.secondary-title {
+  font-size: 13.5px;
+  color: #F2F0EA;
+  font-weight: 500;
+}
+
+.secondary-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8A8A82;
+  margin: 2px 0 8px;
+  letter-spacing: 0.02em;
+}
+
+.secondary-desc {
+  font-size: 13px;
+  color: #C9C7BE;
+  line-height: 1.6;
+  max-width: 540px;
+}
+
+/* ─── Initial Animation States ─────────────────────────────────────── */
+
+.experience-section.anim-pending .spine-line {
+  stroke-dashoffset: 1000;
+}
+
+.experience-section.anim-pending .marker-group {
+  opacity: 0;
+}
+
+.experience-section.anim-pending .bracket-path {
+  stroke-dashoffset: 70;
+}
+
+.experience-section.anim-pending .role-bullets li {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.experience-section.anim-pending .skill-tags {
+  opacity: 0;
+}
+
+.experience-section.anim-pending .secondary-entry {
+  opacity: 0;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .experience-section {
+    padding: 3.5rem 1.5rem;
+  }
+
+  .experience-timeline-layout {
+    gap: 18px;
+  }
+
+  .experience-section-title {
+    font-size: 22px;
+    margin-bottom: 2rem;
+  }
+
+  .secondary-desc {
+    max-width: 100%;
+  }
+}

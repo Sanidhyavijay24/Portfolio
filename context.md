@@ -48,8 +48,9 @@ c:\Codes\Portfolio/
 
 - [x] Canvas Motion Refinement: Implemented 4-directional diagonal shooting star trails (spawning from top, bottom, left, and right edges at a subtle, reduced frequency) with lingering stipple pixel wakes
 - [ ] Website Section Implementation Phase:
-  - [x] Intro Section: Particle dissolve transition using @chenglou/pretext for DOM-free text layout. Hero overlay elements break into particles: character particles assemble the text with 1:1 pixel accuracy, while ~26% unclaimed residue particles drift off into the background with increased opacity (25%-50%) and size (1.2px-2.7px). Post-assembly, the same canvas loop stays active behind DOM text rendering the lingering residue particles drifting continuously with screen wrapping and text clearance masking for optimal contrast. Auto-cycles 4 technical linework sketches on the right. Respects prefers-reduced-motion.
-  - [ ] Experience Section (Clean brutalist timeline)
+  - [x] Intro Section: Particle dissolve transition using @chenglou/pretext for DOM-free text layout. 3-column layout with synchronized sketch canvas & SVG diagram card. Residue particle drift system.
+  - [x] Experience Section: Credentials timeline component (`02 // EXPERIENCE`). Removed "Where the work happens" sub-header for a cleaner editorial flow. Structured Chambal Fertilisers entry with a matching corner-bracket framed company header card and a slightly smaller title size (`16.5px`). Added internal tools bullet to AI Research Analyst role, added 2 new tags (`Next.js`, `REST / SSE`) to AI Engineer role (5 total), added 3 tags to AI Research Analyst role, and 3 tags to Chambal entry. Star alignment & full color consistency active. Respects prefers-reduced-motion.
+  - [ ] Projects Section (High-metric glassmorphism cards)
   - [ ] Projects Section (High-metric glassmorphism cards)
   - [ ] Currently Exploring Section (Interactive matrix of active research interests)
   - [ ] Kaggle Section (Competitions, badges, and rankings showcase)

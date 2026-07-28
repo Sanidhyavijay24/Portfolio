@@ -1,9 +1,10 @@
 /**
  * @file introSketches.ts
- * @description Technical linework sketches for the intro section.
- * Rendered in a fixed right-side panel. Auto-cycles through all 4 sketches
- * with the corresponding text phrase highlighted. On manual hover, pauses
- * the cycle to show the hovered sketch, then resumes on mouse leave.
+ * @description Technical linework sketches & architecture SVG showcase for the intro section.
+ * Rendered in a middle-right sketch panel + rightmost SVG diagram panel.
+ * Auto-cycles through all 4 projects with the corresponding text phrase highlighted,
+ * middle canvas sketch, and right SVG diagram synced. On manual hover, pauses
+ * the cycle to show the hovered project visuals, then resumes on mouse leave.
  * Monochrome only — white linework on black, no fills, no glow.
  * @module frontend/scripts/canvas
  */
@@ -22,12 +23,20 @@ interface SketchConfig {
   render: SketchRenderer;
 }
 
+// ─── SVG Paths for the 4 Projects ───────────────────────────────────
+
+const SVG_PATHS: string[] = [
+  '/urbanpinn.svg',
+  '/aeroml.svg',
+  '/pgtime.svg',
+  '/traceback-ai.svg'
+];
+
 // ─── Sketch Renderers ───────────────────────────────────────────────
 
 /**
  * Sketch 1: Coherent velocity field — 4x4 grid of arrows following
- * a smooth flow direction that curves across the grid, as if bending
- * around an obstacle. Every arrow follows one continuous current.
+ * a smooth flow direction that curves across the grid.
  */
 function renderVelocityField(ctx: CanvasRenderingContext2D, w: number, h: number, _time: number): void {
   ctx.strokeStyle = 'rgba(245, 245, 247, 0.9)';
@@ -84,8 +93,7 @@ function renderVelocityField(ctx: CanvasRenderingContext2D, w: number, h: number
 
 /**
  * Sketch 2: Airfoil cross-section — teardrop shape with curved top,
- * flat-ish bottom, pointed trailing edge, and 2-3 thin airflow lines
- * flowing over the upper surface.
+ * flat-ish bottom, pointed trailing edge, and 2-3 thin airflow lines.
  */
 function renderAirfoil(ctx: CanvasRenderingContext2D, w: number, h: number, _time: number): void {
   ctx.strokeStyle = 'rgba(245, 245, 247, 0.9)';
@@ -98,7 +106,6 @@ function renderAirfoil(ctx: CanvasRenderingContext2D, w: number, h: number, _tim
   const leading = cx - chordLen * 0.45;
   const trailing = cx + chordLen * 0.55;
 
-  // Upper surface (curved, cambered)
   ctx.beginPath();
   ctx.moveTo(leading, cy);
   ctx.bezierCurveTo(
@@ -108,7 +115,6 @@ function renderAirfoil(ctx: CanvasRenderingContext2D, w: number, h: number, _tim
   );
   ctx.stroke();
 
-  // Lower surface (flatter)
   ctx.beginPath();
   ctx.moveTo(leading, cy);
   ctx.bezierCurveTo(
@@ -118,7 +124,6 @@ function renderAirfoil(ctx: CanvasRenderingContext2D, w: number, h: number, _tim
   );
   ctx.stroke();
 
-  // Airflow lines over upper surface
   ctx.lineWidth = 0.8;
   ctx.strokeStyle = 'rgba(245, 245, 247, 0.5)';
 
@@ -137,8 +142,7 @@ function renderAirfoil(ctx: CanvasRenderingContext2D, w: number, h: number, _tim
 
 /**
  * Sketch 3: Row history fork — horizontal tick marks representing
- * a table's row versions, with the last tick branching upward into
- * two ticks (a version fork).
+ * a table's row versions, with the last tick branching upward.
  */
 function renderHistoryFork(ctx: CanvasRenderingContext2D, w: number, h: number, _time: number): void {
   ctx.strokeStyle = 'rgba(245, 245, 247, 0.9)';
@@ -152,13 +156,11 @@ function renderHistoryFork(ctx: CanvasRenderingContext2D, w: number, h: number, 
   const tickGap = (endX - startX) / (tickCount - 1);
   const tickH = h * 0.12;
 
-  // Horizontal baseline
   ctx.beginPath();
   ctx.moveTo(startX - 10, baseY);
   ctx.lineTo(endX + 10, baseY);
   ctx.stroke();
 
-  // Tick marks (first 5 are normal)
   for (let i = 0; i < tickCount - 1; i++) {
     const x = startX + i * tickGap;
     ctx.beginPath();
@@ -167,7 +169,6 @@ function renderHistoryFork(ctx: CanvasRenderingContext2D, w: number, h: number, 
     ctx.stroke();
   }
 
-  // Last tick: branches into two (fork)
   const forkX = startX + (tickCount - 1) * tickGap;
   const forkSpread = tickGap * 0.45;
   const forkRise = h * 0.22;
@@ -177,7 +178,6 @@ function renderHistoryFork(ctx: CanvasRenderingContext2D, w: number, h: number, 
   ctx.lineTo(forkX, baseY - tickH);
   ctx.stroke();
 
-  // Left branch
   ctx.beginPath();
   ctx.moveTo(forkX, baseY - tickH);
   ctx.lineTo(forkX - forkSpread, baseY - tickH - forkRise);
@@ -190,7 +190,6 @@ function renderHistoryFork(ctx: CanvasRenderingContext2D, w: number, h: number, 
   ctx.lineTo(lbx, lby + tickH * 0.6);
   ctx.stroke();
 
-  // Right branch
   ctx.beginPath();
   ctx.moveTo(forkX, baseY - tickH);
   ctx.lineTo(forkX + forkSpread, baseY - tickH - forkRise);
@@ -266,7 +265,6 @@ function renderAgentTracer(ctx: CanvasRenderingContext2D, w: number, h: number, 
     }
   }
 
-  // Animated tracing dot
   let totalLen = 0;
   const segLens: number[] = [];
   for (let i = 0; i < highlightPath.length - 1; i++) {
@@ -310,8 +308,6 @@ const SKETCH_CONFIGS: SketchConfig[] = [
   { phrase: 'tracer for LLM agents', render: renderAgentTracer }
 ];
 
-// ─── Sketch Labels (short monospace tags shown below the drawing) ───
-
 const SKETCH_LABELS: Record<string, string> = {
   'physics-informed neural network': 'VELOCITY FIELD // PINN',
   'reverse-designing airfoils': 'AIRFOIL CROSS-SECTION',
@@ -319,16 +315,19 @@ const SKETCH_LABELS: Record<string, string> = {
   'tracer for LLM agents': 'AGENT TRACE GRAPH'
 };
 
-// ─── Auto-Cycling Sketch Manager ────────────────────────────────────
+// ─── Auto-Cycling Sketch & SVG Manager ──────────────────────────────
 
-const CYCLE_INTERVAL_MS = 3500; // time each sketch is shown before rotating
-const CROSSFADE_MS = 250;       // fade transition duration in ms (~15 frames)
+const CYCLE_INTERVAL_MS = 3500;
+const CROSSFADE_MS = 250;
 
 export class IntroSketchManager {
   private panel: HTMLElement;
+  private svgPanel: HTMLElement | null = null;
+
   private sketchCanvas: HTMLCanvasElement;
   private sketchCtx: CanvasRenderingContext2D;
   private labelEl: HTMLElement;
+  private svgImgEl: HTMLImageElement | null = null;
 
   private activeIndex = 0;
   private activeSketch: SketchConfig;
@@ -341,12 +340,13 @@ export class IntroSketchManager {
   private isManualHover = false;
 
   private sketchSize = 220;
-  private boundSpans: Map<HTMLElement, number> = new Map(); // span → config index
+  private boundSpans: Map<HTMLElement, number> = new Map();
 
-  constructor(panel: HTMLElement) {
+  constructor(panel: HTMLElement, svgPanel?: HTMLElement) {
     this.panel = panel;
+    this.svgPanel = svgPanel || null;
 
-    // Create the persistent canvas inside the right panel
+    // 1. Setup Canvas in Middle Panel
     this.sketchCanvas = document.createElement('canvas');
     this.sketchCanvas.className = 'intro-sketch-canvas';
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -362,19 +362,31 @@ export class IntroSketchManager {
 
     this.panel.appendChild(this.sketchCanvas);
 
-    // Create the label element below the canvas
+    // Label below canvas
     this.labelEl = document.createElement('div');
     this.labelEl.className = 'intro-sketch-label';
     this.panel.appendChild(this.labelEl);
 
-    // Start with the first sketch
+    // 2. Setup SVG Diagram Card in Rightmost Panel (Column 3)
+    if (this.svgPanel) {
+      const card = document.createElement('div');
+      card.className = 'intro-svg-card';
+
+      this.svgImgEl = document.createElement('img');
+      this.svgImgEl.className = 'intro-svg-image';
+      this.svgImgEl.src = SVG_PATHS[0];
+      this.svgImgEl.alt = 'System Architecture Diagram';
+
+      card.appendChild(this.svgImgEl);
+      this.svgPanel.appendChild(card);
+    }
+
     this.activeSketch = SKETCH_CONFIGS[0];
     this.updateLabel(0);
   }
 
   /**
    * Bind hoverable spans and start auto-cycling.
-   * Call after the intro DOM text is revealed.
    */
   public bindSpans(container: HTMLElement): void {
     this.boundSpans.clear();
@@ -388,15 +400,12 @@ export class IntroSketchManager {
       if (!span) continue;
       this.boundSpans.set(span, i);
 
-      // Mouse events — manual hover overrides the cycle
       span.addEventListener('mouseenter', () => this.onManualEnter(i));
       span.addEventListener('mouseleave', () => this.onManualLeave());
 
-      // Touch events for mobile
       span.addEventListener('touchstart', (e) => {
         e.preventDefault();
         if (this.isManualHover && this.activeIndex === i) {
-          // Toggle off on second tap
           this.onManualLeave();
         } else {
           this.onManualEnter(i);
@@ -404,7 +413,6 @@ export class IntroSketchManager {
       }, { passive: false });
     }
 
-    // Dismiss on tap elsewhere (touch devices)
     document.addEventListener('touchstart', (e) => {
       if (!this.isManualHover) return;
       let isSketchSpan = false;
@@ -414,7 +422,6 @@ export class IntroSketchManager {
       if (!isSketchSpan) this.onManualLeave();
     });
 
-    // Highlight the first phrase and start the cycle
     this.highlightPhrase(0);
     this.startCycle();
     this.startRenderLoop();
@@ -459,15 +466,13 @@ export class IntroSketchManager {
     this.crossfading = true;
   }
 
-  // ─── Phrase Highlighting ──────────────────────────────────────
+  // ─── Phrase & Visual Sync ─────────────────────────────────────
 
   private highlightPhrase(index: number): void {
-    // Remove active class from all spans
     this.boundSpans.forEach((_, span) => {
       span.classList.remove('sketch-active');
     });
 
-    // Add active class to the matching span
     this.boundSpans.forEach((configIdx, span) => {
       if (configIdx === index) {
         span.classList.add('sketch-active');
@@ -490,20 +495,25 @@ export class IntroSketchManager {
   }
 
   private renderLoop = (time: number): void => {
-    // Handle crossfade animation state machine
     if (this.crossfading) {
       if (this.nextIndex !== -1) {
-        // Phase 1: Fade out current sketch
+        // Phase 1: Fade out
         this.fadeAlpha -= (16 / CROSSFADE_MS);
         if (this.fadeAlpha <= 0) {
           this.fadeAlpha = 0;
           this.activeIndex = this.nextIndex;
           this.activeSketch = SKETCH_CONFIGS[this.activeIndex];
           this.highlightPhrase(this.activeIndex);
-          this.nextIndex = -1; // Switch phase to fade-in
+
+          // Update SVG diagram image in sync
+          if (this.svgImgEl) {
+            this.svgImgEl.src = SVG_PATHS[this.activeIndex];
+          }
+
+          this.nextIndex = -1;
         }
       } else {
-        // Phase 2: Fade in new sketch
+        // Phase 2: Fade in
         this.fadeAlpha += (16 / CROSSFADE_MS);
         if (this.fadeAlpha >= 1) {
           this.fadeAlpha = 1;
@@ -512,13 +522,18 @@ export class IntroSketchManager {
       }
     }
 
-    // Clear and render
+    // Render Canvas Sketch
     this.sketchCtx.clearRect(0, 0, this.sketchSize, this.sketchSize);
     this.sketchCtx.globalAlpha = Math.max(0, Math.min(1, this.fadeAlpha));
     this.activeSketch.render(this.sketchCtx, this.sketchSize, this.sketchSize, time);
     this.sketchCtx.globalAlpha = 1;
 
     this.sketchCanvas.style.opacity = String(Math.max(0, Math.min(1, this.fadeAlpha)));
+
+    // Sync SVG Image opacity during crossfade
+    if (this.svgImgEl) {
+      this.svgImgEl.style.opacity = String(Math.max(0, Math.min(1, this.fadeAlpha)));
+    }
 
     this.rafId = requestAnimationFrame(this.renderLoop);
   };
@@ -528,5 +543,6 @@ export class IntroSketchManager {
     if (this.rafId) cancelAnimationFrame(this.rafId);
     this.sketchCanvas.remove();
     this.labelEl.remove();
+    if (this.svgImgEl) this.svgImgEl.remove();
   }
 }
