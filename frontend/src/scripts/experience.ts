@@ -6,8 +6,11 @@
  * 3. Handles one-time scroll entrance animation sequence (Spine -> Markers -> Corner Brackets -> Bullets -> Tags -> Secondary entry).
  * 4. Consistent bright typography and 100% opacity across all role entries.
  * 5. Supports asset swapping for sparkle markers (inline SVG fallback or image tag).
+ * 6. Interactive blueprint grid canvas (architectural unroll + proximity field ripple).
  * @module frontend/scripts
  */
+
+import { initExperienceGrid, triggerGridReveal } from './canvas/experienceGrid';
 
 // ─── Content Specification ──────────────────────────────────────────
 
@@ -374,6 +377,9 @@ export function swapSparkleMarker(section: HTMLElement, markerIndex: 1 | 2 | 3, 
 function playEntranceAnimation(section: HTMLElement): void {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Trigger grid canvas unroll in sync with content entrance
+  triggerGridReveal(section);
+
   if (prefersReducedMotion) {
     section.classList.remove('anim-pending');
     return;
@@ -466,6 +472,9 @@ export function initExperienceSection(): void {
 
   buildExperienceDOM(section);
   alignTimelineSpine(section);
+
+  // Initialize interactive blueprint grid canvas
+  initExperienceGrid(section);
 
   window.addEventListener('resize', () => alignTimelineSpine(section));
 
