@@ -19,14 +19,16 @@ export interface ProjectData {
   subtitle: string;
   title: string;
   desc: string;
+  diagramCaption?: string;
   status: 'SHIPPED' | 'IN PROGRESS';
   primaryTech: string;
   fullTech: string[];
+  tags: string[];
   asciiImg: string;
   svgDiagram: string;
   architectureImg?: string;
+  previewImgs?: string[];
   detailBullets: string[];
-  findingCallout?: string;
   repoUrl: string;
   initialRotation: number; // degrees for dealt animation
 }
@@ -38,17 +40,24 @@ const PROJECTS_DATA: ProjectData[] = [
     shortTag: 'URBANPINN',
     subtitle: 'PHYSICS-INFORMED NEURAL NETWORK',
     title: 'UrbanPINN',
-    desc: 'A physics-informed neural network simulating 3D wind flow across roughly 1.2km² of midtown Manhattan — solving Navier–Stokes directly, without a traditional CFD mesh.',
+    desc: 'A physics-informed neural network simulating 3D wind flow across roughly 1.2km² of midtown Manhattan - solving Navier–Stokes directly, without a traditional CFD mesh.',
+    diagramCaption: 'FIG. 01 — six-stage pipeline: urban geometry → domain sampling → SIREN core → physics residuals → loss formulation → predicted velocity, pressure, and streamline fields.',
     status: 'SHIPPED',
     primaryTech: 'PYTORCH',
     fullTech: ['PyTorch', 'PINNs', 'Navier-Stokes', '3D Wind Sim', 'CUDA'],
+    tags: ['PyTorch', 'PINNs', 'SIREN', 'Autodiff', 'Navier-Stokes', '3D Wind Sim'],
     asciiImg: '/ascii/urbanpinn.png',
     svgDiagram: '/urbanpinn.svg',
     architectureImg: '/architecture/urbanpinn.png',
+    previewImgs: ['/preview/urbanpinn_1.png', '/preview/urbanpinn_2.png'],
     detailBullets: [
-      'SIREN (Sinusoidal Representation Networks) architecture for implicit 3D spatial field representation.',
-      'Custom physics-loss formulation enforcing Navier–Stokes conservation of mass and momentum directly in loss function.',
-      'High-resolution 3D wind flow simulation across ~1.2km² domain covering midtown Manhattan.'
+      'Inputs: building geometry (CAD), city footprints, terrain, and inflow wind conditions define the domain and its boundary constraints.',
+      'The domain is sampled into interior collocation points plus surface and boundary points (inlet, outlet, top, no-slip).',
+      'SIREN core — a sinusoidal-activation network learns a continuous mapping from (x, y, z) to velocity and pressure fields.',
+      'Physics residuals are computed via autodiff, enforcing the continuity equation (∇·u = 0) and the Navier–Stokes momentum equation directly in the loss.',
+      'Total loss combines data, boundary, and PDE-residual terms (L = λ₁L_data + λ₂L_bc + λ₃L_pde), optimized with Adam, then refined with L-BFGS.',
+      'Outputs: velocity magnitude, pressure, and streamline fields across the full ~1.2km² domain.',
+      'Provides rapid wind field estimation without expensive CFD simulations.'
     ],
     repoUrl: 'https://github.com/Sanidhyavijay24/UrbanPINN',
     initialRotation: -4
@@ -60,19 +69,24 @@ const PROJECTS_DATA: ProjectData[] = [
     subtitle: 'AIRFOIL SURROGATE + INVERSE DESIGN',
     title: 'AeroML',
     desc: 'A surrogate model for airfoil design: predicts performance from geometry, or searches backwards from a target performance to a geometry.',
+    diagramCaption: 'FIG. 02 — two-sided pipeline: shared airfoil geometry, Reynolds, and Mach inputs feed a forward prediction path and a reverse design path that share the same surrogate as its optimization objective.',
     status: 'SHIPPED',
     primaryTech: 'TENSORFLOW',
     fullTech: ['TensorFlow', 'Surrogate Model', 'Inverse Design', 'Aerodynamics', 'Python'],
+    tags: ['TensorFlow', 'PCA', 'Gradient Search', 'Ensemble', 'Bun / Hono'],
     asciiImg: '/ascii/aeroml.png',
     svgDiagram: '/aeroml.svg',
     architectureImg: '/architecture/aeroml.png',
+    previewImgs: ['/preview/aeroml_1.png', '/preview/aeroml_2.png'],
     detailBullets: [
-      'Forward-mode surrogate model predicting lift/drag coefficients directly from 2D airfoil coordinate geometry.',
-      'Reverse-mode inverse design optimization searching backwards from target aerodynamic performance to coordinate geometry.',
-      'Ensemble neural network architecture with uncertainty bounds on surrogate predictions.',
-      'Interactive web-app interface for real-time airfoil parameter adjustment and aerodynamic visualization.'
+      'Shared inputs: airfoil geometry (.dat profile), Reynolds number, and Mach number feed both paths below.',
+      'Predict (forward): a geometry encoder produces a latent representation, passed to an ensemble surrogate of 3 independent models.',
+      'Forward output: LDmax, Clmax, and Cdmin, each with an uncertainty estimate rather than a single point prediction.',
+      'Design (reverse): starts from target LDmax/Clmax/Cdmin, optimizes via Adam + finite-difference gradients over the latent space.',
+      'The search loops — candidate designs are ranked by objective match, and the closest ones feed back into another round of target-metric search.',
+      'Output: a ranked set of candidate airfoil geometries, not a single answer — you get several options scored against the target.',
+      'Speeds up aerodynamic exploration by avoiding expensive simulation loops.'
     ],
-    findingCallout: 'Finding: CdMin optimization revealed non-intuitive supercritical camber distributions yielding ~14% drag reduction at Mach 0.72.',
     repoUrl: 'https://github.com/Sanidhyavijay24/AeroML',
     initialRotation: 3
   },
@@ -82,13 +96,15 @@ const PROJECTS_DATA: ProjectData[] = [
     shortTag: 'PGTIME',
     subtitle: 'POSTGRES TEMPORAL EXTENSION',
     title: 'PGTime',
-    desc: 'Automatic temporal table tracking for Postgres — one attach() call wires in a C trigger that records full row history.',
+    desc: 'Automatic temporal table tracking for Postgres - one attach() call wires in a C trigger that records full row history.',
     status: 'SHIPPED',
     primaryTech: 'C / POSTGRES',
     fullTech: ['C', 'PostgreSQL', 'SQL Triggers', 'Temporal Database', 'System Architecture'],
+    tags: ['C', 'PostgreSQL', 'Triggers', 'Node / Python / Go SDKs'],
     asciiImg: '/ascii/pgtime.png',
     svgDiagram: '/pgtime.svg',
     architectureImg: '/architecture/pgtime.png',
+    previewImgs: ['/preview/pgtime_1.png', '/preview/pgtime_2.png'],
     detailBullets: [
       'High-performance C trigger function compiled into Postgres for zero-overhead temporal audit logging.',
       'Single attach() function call wiring automatic temporal table tracking to any existing database table.',
@@ -107,9 +123,11 @@ const PROJECTS_DATA: ProjectData[] = [
     status: 'IN PROGRESS',
     primaryTech: 'PYTHON',
     fullTech: ['Python', 'LLM Tracing', 'Multi-Agent', 'Blame Algorithm', 'Observability'],
+    tags: ['Python', 'Cascade-Weighted Blame', 'Execution Tracing', 'Multi-Agent'],
     asciiImg: '/ascii/traceback-ai.png',
     svgDiagram: '/traceback-ai.svg',
     architectureImg: '/architecture/traceback-ai.png',
+    previewImgs: ['/preview/tracebackai_1.png', '/preview/tracebackai_2.png'],
     detailBullets: [
       'Cascade-weighted blame algorithm assigning failure responsibility across multi-agent execution graphs.',
       'Step-level execution tracing isolating exact prompt, tool call, or context degradation causing agent divergence.',
@@ -173,7 +191,14 @@ export function buildProjectsDOM(section: HTMLElement): void {
     headerBar.className = 'card-header-bar';
     headerBar.innerHTML = `
       <span class="card-header-tag">CODE_${proj.code} // ${proj.shortTag}</span>
-      ${SPARKLE_SVG}
+      <div class="card-header-right">
+        <a class="card-github-btn" href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" aria-label="View ${proj.title} repository on GitHub" title="View Source Code on GitHub" onclick="event.stopPropagation();">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+        ${SPARKLE_SVG}
+      </div>
     `;
     card.appendChild(headerBar);
 
@@ -194,15 +219,22 @@ export function buildProjectsDOM(section: HTMLElement): void {
       <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:#8A8A82;text-align:center;padding:8px;background:#0A0A0A;">
         [ ASCII ART PORTRAIT ]
       </div>
+      ${proj.status === 'IN PROGRESS' ? '<div class="card-work-badge">WORKING ON IT</div>' : ''}
     `;
     card.appendChild(artWindow);
 
-    // Meta Line
-    const metaLine = document.createElement('div');
-    metaLine.className = 'card-meta-line';
-    const statusClass = proj.status === 'SHIPPED' ? 'shipped' : 'in-progress';
-    metaLine.innerHTML = `STATUS: <span class="meta-status ${statusClass}">${proj.status}</span> · ${proj.primaryTech}`;
-    card.appendChild(metaLine);
+    // Tech Tags Row (Positioned directly below the image)
+    if (proj.tags && proj.tags.length > 0) {
+      const tagsRow = document.createElement('div');
+      tagsRow.className = 'card-tags-row';
+      proj.tags.forEach((t) => {
+        const tagSpan = document.createElement('span');
+        tagSpan.className = 'card-tech-tag';
+        tagSpan.textContent = t;
+        tagsRow.appendChild(tagSpan);
+      });
+      card.appendChild(tagsRow);
+    }
 
     // Body Description Text
     const bodyText = document.createElement('p');
@@ -210,22 +242,25 @@ export function buildProjectsDOM(section: HTMLElement): void {
     bodyText.textContent = proj.desc;
     card.appendChild(bodyText);
 
-    // Footer Row
-    const footerRow = document.createElement('div');
-    footerRow.className = 'card-footer-row';
-    footerRow.innerHTML = `
-      <span class="card-code">${proj.code}</span>
-      ${SPARKLE_SVG}
-      <span class="card-repo-link">view repo -&gt;</span>
-    `;
-    card.appendChild(footerRow);
+    // Side-by-side Preview Images Row (Positioned below the description)
+    if (proj.previewImgs && proj.previewImgs.length > 0) {
+      const previewsRow = document.createElement('div');
+      previewsRow.className = 'card-previews-row';
+      proj.previewImgs.forEach((imgUrl, idx) => {
+        const thumb = document.createElement('div');
+        thumb.className = 'card-preview-thumb';
+        thumb.innerHTML = `<img class="card-preview-img" src="${imgUrl}" alt="${proj.title} Preview ${idx + 1}" loading="lazy" />`;
+        previewsRow.appendChild(thumb);
+      });
+      card.appendChild(previewsRow);
+    }
 
     stage.appendChild(card);
   });
 
   container.appendChild(stage);
 
-  // Expanded Modal Overlay Element (Wide 2-Column Layout)
+  // Expanded Modal Overlay Element (Wide 2-Column Layout with Right Title Block)
   const modalOverlay = document.createElement('div');
   modalOverlay.className = 'project-modal-overlay';
   modalOverlay.id = 'project-modal-overlay';
@@ -236,47 +271,44 @@ export function buildProjectsDOM(section: HTMLElement): void {
 
   modalOverlay.innerHTML = `
     <div class="project-modal-card" id="project-modal-card" data-lenis-prevent="true">
-      <!-- Full Width Header Row -->
-      <div class="modal-header-row">
-        <div class="modal-title-block">
-          <span class="modal-subtitle" id="modal-subtitle">PHYSICS-INFORMED NEURAL NETWORK</span>
-          <h2 class="modal-title" id="modal-title">UrbanPINN</h2>
-        </div>
-        <div class="modal-header-meta">
-          <span class="modal-header-tag" id="modal-header-tag">CODE_001 // URBANPINN · SHIPPED</span>
-          <button class="modal-close-btn" id="modal-close-btn" aria-label="Close project detail modal">&times;</button>
+      <!-- In-Progress Work Overlay -->
+      <div class="modal-work-overlay" id="modal-work-overlay" style="display: none;">
+        <div class="modal-work-badge">
+          <span class="work-title">WORKING ON IT</span>
+          <span class="work-sub">IN PROGRESS // SYSTEM UNDER DEVELOPMENT</span>
         </div>
       </div>
 
       <!-- Two-Column Body Split -->
       <div class="modal-body-split">
-        <!-- Left Column (55%): Diagram + Write-up + Finding Callout -->
+        <!-- Left Column (62%): Diagram Flush to Top-Left + Write-up -->
         <div class="modal-col-left">
           <div class="modal-diagram-container">
             <img class="modal-diagram-img" id="modal-diagram-img" src="/architecture/urbanpinn.png" alt="Project Architecture Diagram" />
           </div>
           <p class="modal-body-text" id="modal-body-text"></p>
-
-          <!-- AeroML Finding Callout Block (conditionally displayed) -->
-          <div class="modal-finding-block" id="modal-finding-block" style="display: none;">
-            <div class="modal-finding-label">FINDING</div>
-            <div class="modal-finding-text" id="modal-finding-text"></div>
-          </div>
         </div>
 
-        <!-- Right Column (45%): // DETAILS Bullets + Tech Tags + Status Line + Repo Button -->
+        <!-- Right Column (38%): Right Header (Title + GitHub & Close Icons) + // DETAILS Bullets -->
         <div class="modal-col-right">
+          <div class="modal-right-header">
+            <div class="modal-title-block">
+              <span class="modal-subtitle" id="modal-subtitle">PHYSICS-INFORMED NEURAL NETWORK</span>
+              <h2 class="modal-title" id="modal-title">UrbanPINN</h2>
+            </div>
+            <div class="modal-header-actions">
+              <a class="modal-github-btn" id="modal-repo-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="View GitHub Repository" title="View Source Code on GitHub">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </a>
+              <button class="modal-close-btn" id="modal-close-btn" aria-label="Close project detail modal">&times;</button>
+            </div>
+          </div>
+
           <div class="modal-details-section">
             <div class="modal-details-title">// DETAILS</div>
             <ul class="modal-details-list" id="modal-details-list"></ul>
-          </div>
-
-          <div class="modal-right-footer">
-            <div class="modal-tech-tags" id="modal-tech-tags"></div>
-            <div class="modal-status-line" id="modal-status-line"></div>
-            <a class="modal-repo-btn" id="modal-repo-btn" href="#" target="_blank" rel="noopener noreferrer">
-              view repo -&gt;
-            </a>
           </div>
         </div>
       </div>
@@ -304,22 +336,16 @@ export function openProjectModal(projectId: string, section: HTMLElement): void 
   if (!overlay || !stage) return;
 
   // Populate Modal Fields
-  const headerTag = section.querySelector('#modal-header-tag');
   const subtitle = section.querySelector('#modal-subtitle');
   const title = section.querySelector('#modal-title');
   const diagramImg = section.querySelector('#modal-diagram-img') as HTMLImageElement | null;
   const bodyText = section.querySelector('#modal-body-text');
-  const findingBlock = section.querySelector('#modal-finding-block') as HTMLElement | null;
-  const findingText = section.querySelector('#modal-finding-text');
   const detailsList = section.querySelector('#modal-details-list');
-  const techTags = section.querySelector('#modal-tech-tags');
-  const statusLine = section.querySelector('#modal-status-line');
   const repoBtn = section.querySelector('#modal-repo-btn') as HTMLAnchorElement | null;
 
-  if (headerTag) headerTag.textContent = `CODE_${proj.code} // ${proj.shortTag} · ${proj.status}`;
   if (subtitle) subtitle.textContent = proj.subtitle;
   if (title) title.textContent = proj.title;
-  
+
   if (diagramImg) {
     const primaryArchSrc = proj.architectureImg || `/architecture/${proj.id}.png`;
     diagramImg.src = primaryArchSrc;
@@ -331,15 +357,7 @@ export function openProjectModal(projectId: string, section: HTMLElement): void 
     };
   }
 
-  if (bodyText) bodyText.textContent = proj.desc;
-
-  // AeroML Finding Callout Block
-  if (proj.findingCallout && findingBlock && findingText) {
-    findingBlock.style.display = 'block';
-    findingText.textContent = proj.findingCallout;
-  } else if (findingBlock) {
-    findingBlock.style.display = 'none';
-  }
+  if (bodyText) bodyText.textContent = proj.diagramCaption || proj.desc;
 
   // Populate // DETAILS Bullet List
   if (detailsList) {
@@ -351,25 +369,20 @@ export function openProjectModal(projectId: string, section: HTMLElement): void 
     });
   }
 
-  // Tech Badges
-  if (techTags) {
-    techTags.innerHTML = '';
-    proj.fullTech.forEach((tech) => {
-      const badge = document.createElement('span');
-      badge.className = 'skill-tag';
-      badge.textContent = tech;
-      techTags.appendChild(badge);
-    });
-  }
-
-  // Status / Meta Line Restated
-  if (statusLine) {
-    const statusClass = proj.status === 'SHIPPED' ? 'shipped' : 'in-progress';
-    statusLine.innerHTML = `STATUS: <span class="meta-status ${statusClass}">${proj.status}</span> · ${proj.primaryTech}`;
-  }
-
   if (repoBtn) {
     repoBtn.href = proj.repoUrl;
+  }
+
+  // Work In Progress Overlay & Blur Handling
+  const modalCard = section.querySelector('#project-modal-card') as HTMLElement | null;
+  const workOverlay = section.querySelector('#modal-work-overlay') as HTMLElement | null;
+
+  if (proj.status === 'IN PROGRESS') {
+    if (modalCard) modalCard.classList.add('is-in-progress');
+    if (workOverlay) workOverlay.style.display = 'flex';
+  } else {
+    if (modalCard) modalCard.classList.remove('is-in-progress');
+    if (workOverlay) workOverlay.style.display = 'none';
   }
 
   // Update State & Attributes
