@@ -9,6 +9,7 @@ import { NeuralGraphEngine } from './canvas/neuralGraph';
 import { initAnimations } from './animation';
 import { initIntroSection } from './intro';
 import { initExperienceSection } from './experience';
+import { initProjectsSection } from './projects';
 
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
@@ -83,4 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Experience Section (credentials timeline & entrance animation)
   initExperienceSection();
+
+  // Initialize Projects Section (dealt ticket cards & interactive popup)
+  initProjectsSection();
 });

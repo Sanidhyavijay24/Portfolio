@@ -9,10 +9,11 @@ Thumbs.db
 # Build Artifacts
 frontend/dist/
 
-# References
+# References & Mockups
 Sanidhya_Vijay_ML_Engineer_202607212020.jpeg
 *.jpeg
 *.jpg
+mockup_*.html
 !frontend/public/images/*.png
 
 # Local configurations & secrets
