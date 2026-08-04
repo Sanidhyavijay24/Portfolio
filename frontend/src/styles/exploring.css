@@ -1,0 +1,193 @@
+/**
+ * @file exploring.css
+ * @description Styles for Section 04 // CURRENTLY EXPLORING vertical status list
+ */
+
+.exploring-section {
+  position: relative;
+  width: 100%;
+  padding: 90px 48px 100px 48px;
+  background: #060606;
+  color: #F2F0EA;
+  box-sizing: border-box;
+}
+
+.exploring-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Header Row */
+.exploring-section .section-header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.exploring-section .section-header-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #8A8A82;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.exploring-section .section-header-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Vertical List (Full Width Rows with Hairline Dividers) */
+.exploring-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.exploring-row {
+  display: grid;
+  grid-template-columns: 140px 56px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 32px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exploring-row.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Left Status Block */
+.exploring-status-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.exploring-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8A8A82;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+/* Active Status: Soft opacity breathe (~2.5s cycle, low amplitude, no glow/blur) */
+.exploring-status-dot.is-active {
+  background: #F2F0EA;
+  opacity: 0.35;
+  animation: activeBreathe 2.5s ease-in-out infinite;
+}
+
+@keyframes activeBreathe {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.exploring-status-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: #8A8A82;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+
+/* Specimen Icon Box */
+.exploring-icon-box {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F2F0EA;
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+
+.exploring-icon-box svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+.exploring-row:hover .exploring-icon-box {
+  opacity: 0.95;
+}
+
+/* Content Column (Title & Description) */
+.exploring-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.exploring-title {
+  font-family: var(--font-section);
+  font-size: 23px;
+  font-weight: 600;
+  color: #F2F0EA;
+  margin: 0 0 8px 0;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+}
+
+.exploring-row:hover .exploring-title {
+  color: #FFFFFF;
+}
+
+.exploring-desc {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: #C9C7BE;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 840px;
+}
+
+/* Responsive Single-Column Collapse for Mobile Screens */
+@media (max-width: 768px) {
+  .exploring-section {
+    padding: 60px 20px;
+  }
+
+  .exploring-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 24px 0;
+  }
+
+  .exploring-icon-box {
+    margin-bottom: 4px;
+  }
+}
+
+/* Respect Prefers-Reduced-Motion */
+@media (prefers-reduced-motion: reduce) {
+  .exploring-row {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .exploring-status-dot.is-active {
+    animation: none !important;
+    opacity: 0.7 !important;
+  }
+}

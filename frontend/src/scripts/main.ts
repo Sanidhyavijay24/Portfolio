@@ -10,6 +10,7 @@ import { initAnimations } from './animation';
 import { initIntroSection } from './intro';
 import { initExperienceSection } from './experience';
 import { initProjectsSection } from './projects';
+import { initExploringSection } from './exploring';
 
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
@@ -87,4 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Projects Section (dealt ticket cards & interactive popup)
   initProjectsSection();
+
+  // Initialize Currently Exploring Section (quiet status list & entrance animation)
+  initExploringSection();
 });

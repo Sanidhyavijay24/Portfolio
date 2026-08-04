@@ -104,11 +104,16 @@ const PROJECTS_DATA: ProjectData[] = [
     asciiImg: '/ascii/pgtime.png',
     svgDiagram: '/pgtime.svg',
     architectureImg: '/architecture/pgtime.png',
+    diagramCaption: 'FIG. 03 — write path: a C trigger on the base table captures the prior row version, assigns it a valid time range, and appends it to an immutable history table; a time-travel query interface reads across both without touching application logic.',
     previewImgs: ['/preview/pgtime_1.png', '/preview/pgtime_2.png'],
     detailBullets: [
-      'High-performance C trigger function compiled into Postgres for zero-overhead temporal audit logging.',
-      'Single attach() function call wiring automatic temporal table tracking to any existing database table.',
-      'Flexible SDK interface for querying point-in-time state and full historical row audit trails.'
+      'SQL client/application writes proceed normally — pgtime is invisible to the app; the base table behaves exactly like standard PostgreSQL.',
+      'A C-based AFTER ROW trigger intercepts every row change and captures the previous row version before it\'s overwritten.',
+      'Each captured version is assigned a valid time range (sys_period, txid) and appended to an append-only history table — nothing is ever mutated or deleted.',
+      'A time-travel query interface reads across live and historical data: AS OF timestamp queries, full row-history lookups, immutable audit trails, and trend analysis.',
+      'Single attach() call wires all of this onto any existing table — no schema migration or application changes required.',
+      'No application changes required, and no read-path overhead — writes go through PostgreSQL normally and only the C trigger does extra work, so history tracking bolts onto an existing production table without touching app code or slowing down reads.',
+      'Append-only history means nothing is ever silently overwritten — useful anywhere reconstructing past state matters: debugging, audit trails, or recovering from a bad update without a full backup restore.'
     ],
     repoUrl: 'https://github.com/Sanidhyavijay24/PGTime',
     initialRotation: -5
