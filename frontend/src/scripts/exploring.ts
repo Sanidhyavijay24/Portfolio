@@ -1,8 +1,4 @@
-/**
- * @file exploring.ts
- * @description Section 04 // CURRENTLY EXPLORING status list & entrance animation
- * @module frontend/scripts/exploring
- */
+import { ExploringAutomataEngine } from './canvas/exploringAutomata';
 
 export interface ExploringItem {
   id: string;
@@ -76,6 +72,26 @@ export function initExploringSection(): void {
 
   // Clear & Build DOM Structure
   section.innerHTML = '';
+
+  // Background Canvas: Cellular Automata Grid
+  const canvas = document.createElement('canvas');
+  canvas.id = 'exploring-canvas';
+  canvas.className = 'exploring-canvas';
+  section.appendChild(canvas);
+
+  const engine = new ExploringAutomataEngine(canvas);
+
+  const handleResize = () => {
+    engine.resize(section.clientWidth, section.clientHeight);
+  };
+  window.addEventListener('resize', handleResize);
+  handleResize();
+
+  function animLoop(time: number) {
+    engine.render(time);
+    requestAnimationFrame(animLoop);
+  }
+  requestAnimationFrame(animLoop);
 
   const container = document.createElement('div');
   container.className = 'exploring-container';

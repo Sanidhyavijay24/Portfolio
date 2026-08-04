@@ -1,9 +1,3 @@
-/**
- * @file recognition.ts
- * @description Section 05 // RECOGNITION (Publication & Kaggle Showcase)
- * @module frontend/scripts/recognition
- */
-
 export interface KaggleNotebook {
   title: string;
   meta: string;
