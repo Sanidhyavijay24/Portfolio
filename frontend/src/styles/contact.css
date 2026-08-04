@@ -1,0 +1,254 @@
+/**
+ * @file contact.css
+ * @description Styles for Section 06 // CONTACT (Quiet layout, email display, social links, site footer)
+ * @module frontend/styles/contact
+ */
+
+.contact-section {
+  width: 100%;
+  position: relative;
+  background: transparent;
+  padding: 100px 0 0 0;
+  box-sizing: border-box;
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Quiet Contact Block: Plainest, uncluttered, no borders/cards/glow */
+.contact-block {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+/* Terminal Prompt Eyebrow */
+.contact-prompt {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #8A8A82;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+
+.contact-prompt .prompt-symbol {
+  color: #6A6A64;
+  margin-right: 4px;
+}
+
+/* Dominant Email Row & Link */
+.contact-email-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.contact-email-link {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 5vw, 3.6rem);
+  font-weight: 400;
+  color: #F2F0EA;
+  text-decoration: none;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease, opacity 0.25s ease;
+  cursor: pointer;
+}
+
+.contact-email-link:hover,
+.contact-email-link:focus-visible {
+  color: #FFFFFF;
+  opacity: 0.92;
+}
+
+/* Inline Copied Badge Confirmation */
+.contact-copied-inline {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #CD7F32; /* Warm bronze accent */
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.contact-copied-inline.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Secondary Meta Line (Phone & Location) */
+.contact-meta-row {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: #7A7A74;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.contact-phone-link {
+  color: #8A8A82;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-phone-link:hover,
+.contact-phone-link:focus-visible {
+  color: #F2F0EA;
+}
+
+.contact-meta-row .meta-sep {
+  color: #4A4A44;
+}
+
+.contact-location {
+  color: #7A7A74;
+}
+
+/* Social & Profile Links Row */
+.contact-social-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.contact-social-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 0.5px solid #33332E;
+  border-radius: 3px;
+  background: transparent;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #D8D6CE;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-social-btn:hover,
+.contact-social-btn:focus-visible {
+  border-color: rgba(242, 240, 234, 0.45);
+  background: #111217;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Integrated Site Closing Footer */
+.contact-site-footer {
+  margin-top: 90px;
+  border-top: 0.5px solid #232320;
+  padding: 32px 0 44px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #5A5A54;
+  letter-spacing: 0.02em;
+}
+
+.footer-copy {
+  color: #7A7A74;
+}
+
+.footer-credit {
+  color: #5A5A54;
+}
+
+/* Staggered Entrance Animations */
+.contact-anim-header,
+.contact-anim-prompt,
+.contact-anim-email,
+.contact-anim-meta,
+.contact-anim-social {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.contact-anim-header.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0ms;
+}
+
+.contact-anim-prompt.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 100ms;
+}
+
+.contact-anim-email.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 200ms;
+}
+
+.contact-anim-meta.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 300ms;
+}
+
+.contact-anim-social.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 450ms;
+}
+
+/* Accessibility: Full prefers-reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  .contact-anim-header,
+  .contact-anim-prompt,
+  .contact-anim-email,
+  .contact-anim-meta,
+  .contact-anim-social {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .contact-section {
+    padding-top: 70px;
+  }
+
+  .contact-social-row {
+    flex-direction: column;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .contact-email-link {
+    font-size: 1.6rem;
+  }
+}

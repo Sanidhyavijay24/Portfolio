@@ -11,6 +11,8 @@ import { initIntroSection } from './intro';
 import { initExperienceSection } from './experience';
 import { initProjectsSection } from './projects';
 import { initExploringSection } from './exploring';
+import { initRecognitionSection } from './recognition';
+import { initContactSection } from './contact';
 
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
@@ -91,4 +93,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Currently Exploring Section (quiet status list & entrance animation)
   initExploringSection();
+
+  // Initialize Recognition Section (Publication & Kaggle credentials)
+  initRecognitionSection();
+
+  // Initialize Contact Section (Direct contact & closing site footer)
+  initContactSection();
 });
