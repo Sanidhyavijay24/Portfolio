@@ -26,10 +26,10 @@ interface SketchConfig {
 // ─── SVG Paths for the 4 Projects ───────────────────────────────────
 
 const SVG_PATHS: string[] = [
-  '/urbanpinn.svg',
-  '/aeroml.svg',
-  '/pgtime.svg',
-  '/traceback-ai.svg'
+  './urbanpinn.svg',
+  './aeroml.svg',
+  './pgtime.svg',
+  './traceback-ai.svg'
 ];
 
 // ─── Sketch Renderers ───────────────────────────────────────────────

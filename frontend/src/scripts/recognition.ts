@@ -71,7 +71,7 @@ export function initRecognitionSection(): void {
       <a href="https://ieeexplore.ieee.org/document/11496296" target="_blank" rel="noopener noreferrer" class="recognition-paper-link" title="View IEEE Publication on IEEE Xplore">
         <div class="recognition-paper-frame">
           <!-- Paper Preview Image with Fallback Mockup -->
-          <img class="recognition-paper-img" src="/publication/wccst-2026-p1.svg" alt="IEEE WcCST 2026 Paper First Page" onerror="this.src='/publication/wccst-2026-p1.png';this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='flex';};" />
+          <img class="recognition-paper-img" src="./publication/wccst-2026-p1.svg" alt="IEEE WcCST 2026 Paper First Page" onerror="this.src='./publication/wccst-2026-p1.png';this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='flex';};" />
           <div class="recognition-paper-mockup" style="display:none;">
             <div class="paper-line header-line-1"></div>
             <div class="paper-line header-line-2"></div>
