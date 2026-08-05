@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "bun run frontend/server.ts",
-    "start": "bun run frontend/server.ts"
+    "start": "bun run frontend/server.ts",
+    "build": "cd frontend && bun run build"
   }
 }
