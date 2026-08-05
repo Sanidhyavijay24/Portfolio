@@ -1,4 +1,4 @@
-# Sanidhya Vijay — ML & AI Portfolio
+# Sanidhya Vijay - ML & AI Portfolio
 
 Official portfolio of **Sanidhya Vijay**, Machine Learning & AI Specialist.
 
