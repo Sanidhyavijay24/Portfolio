@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sanidhyavijay24.github.io/Portfolio/sitemap.xml
