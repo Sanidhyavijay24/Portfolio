@@ -194,7 +194,7 @@
   .intro-sketch-panel,
   .intro-svg-panel {
     position: relative;
-    padding-top: 1rem;
+    padding-top: 0.5rem;
     align-self: center;
     width: 100%;
   }
@@ -202,12 +202,75 @@
 
 @media (max-width: 900px) {
   .intro-content-grid {
-    padding: 3rem 1.5rem;
-    gap: 2rem;
+    padding: 2.75rem 1.5rem;
+    gap: 1.75rem;
   }
 
   .intro-paragraph {
     font-size: 16px;
     line-height: 27px;
+  }
+}
+
+@media (max-width: 768px) {
+  .intro-content-grid {
+    padding: 2.25rem 1.25rem 2.75rem 1.25rem;
+    gap: 1.5rem;
+  }
+
+  .intro-section-tag {
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-paragraph {
+    font-size: 15.5px;
+    line-height: 26px;
+    margin-bottom: 22px;
+  }
+
+  .intro-sketch-panel {
+    padding-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .intro-sketch-canvas {
+    max-width: 180px;
+    max-height: 180px;
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  .intro-sketch-label {
+    margin-top: 0.6rem;
+    font-size: 0.68rem;
+  }
+
+  .intro-svg-panel {
+    padding-top: 0;
+  }
+
+  .intro-svg-card {
+    padding: 0.75rem;
+    border-radius: 4px;
+    background: rgba(8, 9, 12, 0.85);
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-content-grid {
+    padding: 1.75rem 1rem 2.25rem 1rem;
+    gap: 1.25rem;
+  }
+
+  .intro-paragraph {
+    font-size: 15px;
+    line-height: 24.5px;
+  }
+
+  .intro-sketch-canvas {
+    max-width: 160px;
+    max-height: 160px;
+    width: 160px !important;
+    height: 160px !important;
   }
 }

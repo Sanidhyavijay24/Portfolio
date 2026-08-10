@@ -153,7 +153,9 @@ export function initIntroSection(): void {
     sketchManager.bindSpans(textColumn);
   });
 
-  if (prefersReducedMotion) {
+  const isMobile = window.innerWidth <= 768;
+
+  if (prefersReducedMotion || isMobile) {
     // Skip text assembly: show DOM text & right panels, render static background residue
     if (p1El) p1El.style.opacity = '1';
     if (p2El) p2El.style.opacity = '1';
@@ -181,9 +183,16 @@ export function initIntroSection(): void {
           let p1Bounds;
           let p2Bounds;
 
+          let fontSize = 18;
+          let lineHeight = 30;
+
           if (p1El && p2El) {
             const p1Rect = p1El.getBoundingClientRect();
             const p2Rect = p2El.getBoundingClientRect();
+
+            const p1Comp = window.getComputedStyle(p1El);
+            fontSize = parseFloat(p1Comp.fontSize) || 18;
+            lineHeight = parseFloat(p1Comp.lineHeight) || 30;
 
             p1Bounds = {
               x: p1Rect.left - canvasRect.left,
@@ -201,7 +210,7 @@ export function initIntroSection(): void {
           }
 
           // Compute particle target layout with 1:1 pixel accuracy to DOM layout
-          dissolveEngine.computeLayout(rect.width, rect.height, p1Bounds, p2Bounds);
+          dissolveEngine.computeLayout(rect.width, rect.height, p1Bounds, p2Bounds, fontSize, lineHeight);
 
 
           // Gather hero overlay element positions as particle spawn sources

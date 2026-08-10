@@ -43,25 +43,39 @@ export class NeuralGraphEngine {
     if (!this.width || !this.height) return;
     this.networks = [];
 
-    // Network 1: Upper Right Network (3-4-3 MLP structure)
-    const net1 = this.createNetwork(
-      this.width * 0.86,
-      this.height * 0.22,
-      [3, 4, 3],
-      50,
-      28
-    );
+    const isMobile = this.width <= 768;
 
-    // Network 2: Lower Right Network (4-5-4 Deep Architecture)
-    const net2 = this.createNetwork(
-      this.width * 0.91,
-      this.height * 0.62,
-      [4, 5, 4],
-      45,
-      24
-    );
+    if (isMobile) {
+      // Mobile: Single compact network shifted to top-right corner
+      const net1 = this.createNetwork(
+        this.width * 0.80,
+        this.height * 0.16,
+        [3, 4, 3],
+        36,
+        20
+      );
+      this.networks.push(net1);
+    } else {
+      // Desktop Network 1: Upper Right Network (3-4-3 MLP structure)
+      const net1 = this.createNetwork(
+        this.width * 0.86,
+        this.height * 0.22,
+        [3, 4, 3],
+        50,
+        28
+      );
 
-    this.networks.push(net1, net2);
+      // Desktop Network 2: Lower Right Network (4-5-4 Deep Architecture)
+      const net2 = this.createNetwork(
+        this.width * 0.91,
+        this.height * 0.62,
+        [4, 5, 4],
+        45,
+        24
+      );
+
+      this.networks.push(net1, net2);
+    }
   }
 
   private createNetwork(centerX: number, centerY: number, layers: number[], layerGap: number, nodeGap: number) {

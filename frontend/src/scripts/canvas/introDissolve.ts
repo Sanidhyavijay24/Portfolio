@@ -112,12 +112,16 @@ export class IntroDissolveEngine {
     width: number,
     height: number,
     p1Bounds?: DOMParagraphBounds,
-    p2Bounds?: DOMParagraphBounds
+    p2Bounds?: DOMParagraphBounds,
+    fontSize: number = FONT_SIZE,
+    lineHeight: number = LINE_HEIGHT
   ): void {
     this.width = width;
     this.height = height;
     this.p1Bounds = p1Bounds;
     this.p2Bounds = p2Bounds;
+
+    const fontStr = `${fontSize}px Inter`;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.canvas.width = width * dpr;
@@ -130,19 +134,19 @@ export class IntroDissolveEngine {
 
     this.targets = [];
 
-    const prepared1 = prepareWithSegments(INTRO_TEXT_P1, FONT_STRING);
-    const layout1 = layoutWithLines(prepared1, p1Width, LINE_HEIGHT);
+    const prepared1 = prepareWithSegments(INTRO_TEXT_P1, fontStr);
+    const layout1 = layoutWithLines(prepared1, p1Width, lineHeight);
 
     const p2StartX = p2Bounds ? p2Bounds.x : p1StartX;
     const p2StartY = p2Bounds
       ? p2Bounds.y
-      : p1StartY + layout1.lines.length * LINE_HEIGHT + PARAGRAPH_GAP;
+      : p1StartY + layout1.lines.length * lineHeight + lineHeight;
     const p2Width = p2Bounds ? p2Bounds.width : p1Width;
 
-    const prepared2 = prepareWithSegments(INTRO_TEXT_P2, FONT_STRING);
-    const layout2 = layoutWithLines(prepared2, p2Width, LINE_HEIGHT);
+    const prepared2 = prepareWithSegments(INTRO_TEXT_P2, fontStr);
+    const layout2 = layoutWithLines(prepared2, p2Width, lineHeight);
 
-    this.ctx.font = FONT_STRING;
+    this.ctx.font = fontStr;
     this.ctx.textBaseline = 'top';
 
     let globalCharIndex = 0;
@@ -150,7 +154,7 @@ export class IntroDissolveEngine {
     // Process paragraph 1
     for (let i = 0; i < layout1.lines.length; i++) {
       const line = layout1.lines[i];
-      const y = p1StartY + i * LINE_HEIGHT;
+      const y = p1StartY + i * lineHeight;
       let x = p1StartX;
 
       for (let j = 0; j < line.text.length; j++) {
@@ -169,7 +173,7 @@ export class IntroDissolveEngine {
     // Process paragraph 2
     for (let i = 0; i < layout2.lines.length; i++) {
       const line = layout2.lines[i];
-      const y = p2StartY + i * LINE_HEIGHT;
+      const y = p2StartY + i * lineHeight;
       let x = p2StartX;
 
       for (let j = 0; j < line.text.length; j++) {
