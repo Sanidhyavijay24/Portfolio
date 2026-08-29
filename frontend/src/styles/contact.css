@@ -1,6 +1,6 @@
 /**
  * @file contact.css
- * @description Styles for Section 06 // CONTACT (Quiet layout, email display, social links, site footer)
+ * @description Styles for Section 06 // CONTACT (Centered contact core block with enlarged clean Resume preview card in the right space)
  * @module frontend/styles/contact
  */
 
@@ -13,7 +13,7 @@
 }
 
 .contact-container {
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -21,13 +21,29 @@
   box-sizing: border-box;
 }
 
-/* Quiet Contact Block: Plainest, uncluttered, no borders/cards/glow */
-.contact-block {
+/* Symmetrical 3-Column Layout: Left (Balancer), Center (Contact Block), Right (Resume) */
+.contact-main-grid {
   margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  gap: 28px;
+}
+
+/* LEFT COLUMN: Invisible Balancer Column for True Center Sizing */
+.contact-balancer {
+  width: 100%;
+  pointer-events: none;
+}
+
+/* CENTER COLUMN: Quiet Contact Core Block (Dead Center) */
+.contact-block {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  justify-self: center;
   width: 100%;
 }
 
@@ -58,7 +74,7 @@
 
 .contact-email-link {
   font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 5vw, 3.6rem);
+  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
   font-weight: 400;
   color: #F2F0EA;
   text-decoration: none;
@@ -158,6 +174,161 @@
   transform: translateY(-1px);
 }
 
+/* RIGHT COLUMN: Enlarged & Widened Resume / CV Preview Block */
+.contact-resume-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-self: end;
+}
+
+.contact-resume-prompt {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #8A8A82;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+  width: 276px;
+  text-align: left;
+}
+
+.contact-resume-prompt .prompt-symbol {
+  color: #6A6A64;
+  margin-right: 4px;
+}
+
+/* Interactive Widened Resume Card Button */
+.contact-resume-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #0E0F14;
+  border: 0.5px solid #282824;
+  border-radius: 5px;
+  padding: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  width: 276px;
+}
+
+.contact-resume-card:hover,
+.contact-resume-card:focus-visible {
+  border-color: rgba(205, 127, 50, 0.6);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Resume Document Frame (Clean, no corner angle brackets) */
+.contact-resume-frame {
+  position: relative;
+  width: 248px;
+  height: 320px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0A0B0E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.5px solid #1C1D22;
+}
+
+.contact-resume-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.88;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.contact-resume-card:hover .contact-resume-img {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+/* Hover Action Overlay */
+.contact-resume-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 9, 12, 0.72);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease;
+  z-index: 2;
+}
+
+.contact-resume-card:hover .contact-resume-overlay {
+  opacity: 1;
+}
+
+.contact-resume-overlay-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: #CD7F32;
+  border-radius: 3px;
+  padding: 7px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 14px rgba(205, 127, 50, 0.4);
+  transform: translateY(4px);
+  transition: transform 0.25s ease;
+}
+
+.contact-resume-card:hover .contact-resume-overlay-badge {
+  transform: translateY(0);
+}
+
+/* Resume Metadata Bar */
+.contact-resume-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 2px 2px 0 2px;
+  box-sizing: border-box;
+}
+
+.resume-name-block {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.resume-file-icon {
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.resume-filename {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #D8D6CE;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resume-filesize-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #CD7F32;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
 /* Integrated Site Closing Footer */
 .contact-site-footer {
   margin-top: 90px;
@@ -184,6 +355,8 @@
 
 /* Staggered Entrance Animations */
 .contact-anim-header,
+.contact-anim-resume,
+.contact-anim-block,
 .contact-anim-prompt,
 .contact-anim-email,
 .contact-anim-meta,
@@ -199,10 +372,16 @@
   transition-delay: 0ms;
 }
 
-.contact-anim-prompt.is-visible {
+.contact-anim-block.is-visible {
   opacity: 1;
   transform: translateY(0);
   transition-delay: 100ms;
+}
+
+.contact-anim-prompt.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 150ms;
 }
 
 .contact-anim-email.is-visible {
@@ -220,12 +399,20 @@
 .contact-anim-social.is-visible {
   opacity: 1;
   transform: translateY(0);
+  transition-delay: 400ms;
+}
+
+.contact-anim-resume.is-visible {
+  opacity: 1;
+  transform: translateY(0);
   transition-delay: 450ms;
 }
 
 /* Accessibility: Full prefers-reduced-motion support */
 @media (prefers-reduced-motion: reduce) {
   .contact-anim-header,
+  .contact-anim-resume,
+  .contact-anim-block,
   .contact-anim-prompt,
   .contact-anim-email,
   .contact-anim-meta,
@@ -236,7 +423,28 @@
   }
 }
 
-/* Mobile Responsiveness */
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 1140px) {
+  .contact-main-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    justify-items: center;
+  }
+
+  .contact-balancer {
+    display: none;
+  }
+
+  .contact-resume-col {
+    align-items: center;
+    justify-self: center;
+  }
+
+  .contact-resume-prompt {
+    text-align: center;
+  }
+}
+
 @media (max-width: 600px) {
   .contact-section {
     padding-top: 70px;
