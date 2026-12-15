@@ -11,9 +11,10 @@ import { IntroSketchManager } from './canvas/introSketches';
 
 // ─── Constants ──────────────────────────────────────────────────────
 
-const INTRO_P1 = `I'm a final-year Computer Science student at Manipal University Jaipur, currently working as an AI Engineer Intern at Review.ai. Most days I'm rebuilding parts of a monolith, experimenting with RAG systems, and generally figuring out how to make AI applications a little more reliable.`;
+// NOTE: keep in sync with INTRO_TEXT_P1 / INTRO_TEXT_P2 in canvas/introDissolve.ts
+const INTRO_P1 = `I'm a final-year Computer Science (Data Science) student at Manipal University Jaipur, and an AI Engineer Intern at Review.Ai since February 2026. Most days I'm making LLM features faster, building evaluation pipelines, and tuning RAG systems until the numbers actually move.`;
 
-const INTRO_P2_BEFORE_PINN = `Outside work, I tend to disappear down engineering rabbit holes. I've built a `;
+const INTRO_P2_BEFORE_PINN = `Outside work, I tend to disappear down engineering rabbit holes. Most recently I built SQL Doctor, a PostgreSQL optimizer whose LLM suggestions have to survive a deterministic verifier. I've also built a `;
 const INTRO_PINN = `physics-informed neural network`;
 const INTRO_P2_AFTER_PINN_BEFORE_AIRFOIL = ` to simulate urban wind flow, worked on `;
 const INTRO_AIRFOIL = `reverse-designing airfoils`;

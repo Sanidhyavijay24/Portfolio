@@ -31,36 +31,27 @@ export interface SecondaryExperience {
 const EXPERIENCE_DATA = {
   headerTag: '02 // EXPERIENCE',
   primaryCompany: {
-    name: 'Review.ai',
-    meta: 'internship · remote · May 2026 – present',
+    name: 'Review.Ai',
+    meta: 'CoreLayer Labs Pvt. Ltd. · internship · remote · Feb 2026 – present',
     roles: [
       {
         title: 'AI engineer intern',
         bullets: [
-          'Leading architectural refactoring of a full-stack AI application.',
-          'Decoupled a monolithic Next.js app into a Fastify API layer, streaming AI responses over REST + SSE.',
-          'Owns RAG pipeline work: retrieval design, chunking strategy, embedding quality evaluation.'
+          'Reduced AI chat time-to-first-token by 49% (9.85s → 5.07s) through application-level performance optimization.',
+          'Solo-built Pace, a voice-following teleprompter for English and Hinglish, as a web app and Windows desktop overlay, with a fuzzy-matching alignment engine that tolerates noisy transcripts; used by a small group of Instagram and other creators.',
+          'Built an evaluation pipeline benchmarking 700+ AI tools on latency, accuracy, and consistency; separately raised RAG retrieval hit rate from 66% to 82% on a 50-query eval set by tuning chunking, retrieval, and context strategies.',
+          'Automated tool-data collection for outreach: an agent skill pulls web search results into structured Excel columns and a separate deterministic checker verifies every field, across 700+ tools with only ~4–5% left for manual completion.'
         ],
-        skills: ['LLM', 'RAG', 'Fastify', 'Next.js', 'REST / SSE']
-      },
-      {
-        title: 'AI research analyst intern',
-        date: 'Feb – May 2026',
-        bullets: [
-          'Built structured evaluation workflows to benchmark AI products on accuracy, latency, and reliability.',
-          'Developed internal tooling and scripts to optimize AI research workflows and team evaluation pipelines.'
-        ],
-        skills: ['AI Benchmarking', 'Internal Tools', 'Python']
+        skills: ['LLM', 'RAG', 'LLM Evaluation', 'Agentic AI', 'Latency Optimization']
       }
-    ]
+    ] as ExperienceRole[]
   },
   secondaryCompany: {
     name: 'Chambal Fertilisers and Chemicals Limited',
-    meta: 'intern · Kota, India · on-site · Jun–Jul 2025',
+    meta: 'intern · Kota, Rajasthan · on-site · Jun – Jul 2025',
     bullets: [
-      'Wrote and optimized SQL queries to extract and validate financial data from SAP FI (Financial Accounting) integrated databases.',
-      'Analyzed datasets to identify inconsistencies and support accurate financial reporting across internal business units.',
-      'Improved query efficiency and contributed to maintaining high data reliability for internal finance operations.'
+      'Supported SAP ERP Financial Accounting (FI) workflows and backend reporting for the IT team.',
+      'Wrote and optimized SQL queries for data extraction, validation, and financial reporting.'
     ],
     skills: ['SQL', 'SAP FI', 'Query Optimization']
   }
@@ -114,13 +105,15 @@ export function buildExperienceDOM(container: HTMLElement): void {
   g1.innerHTML = `<path class="sparkle-path" d="M0,-14 L2.1,-2.1 L14,0 L2.1,2.1 L0,14 L-2.1,2.1 L-14,0 L-2.1,-2.1 Z" fill="#F2F0EA"/>`;
   spineSvg.appendChild(g1);
 
-  // Marker 2 (Review.ai Role 2) - Centered dead on x = 13
-  const g2 = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g2.setAttribute('class', 'marker-group marker-2');
-  g2.setAttribute('data-marker', '2');
-  g2.setAttribute('transform', 'translate(13, 240) scale(0.75)');
-  g2.innerHTML = `<path class="sparkle-path" d="M0,-14 L2.1,-2.1 L14,0 L2.1,2.1 L0,14 L-2.1,2.1 L-14,0 L-2.1,-2.1 Z" fill="#F2F0EA"/>`;
-  spineSvg.appendChild(g2);
+  // Marker 2 (Review.ai Role 2) - only when a second role exists
+  if (EXPERIENCE_DATA.primaryCompany.roles.length > 1) {
+    const g2 = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g2.setAttribute('class', 'marker-group marker-2');
+    g2.setAttribute('data-marker', '2');
+    g2.setAttribute('transform', 'translate(13, 240) scale(0.75)');
+    g2.innerHTML = `<path class="sparkle-path" d="M0,-14 L2.1,-2.1 L14,0 L2.1,2.1 L0,14 L-2.1,2.1 L-14,0 L-2.1,-2.1 Z" fill="#F2F0EA"/>`;
+    spineSvg.appendChild(g2);
+  }
 
   // Marker 3 (Chambal Fertilisers) - Centered dead on x = 13, consistent bright fill
   const g3 = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -172,79 +165,47 @@ export function buildExperienceDOM(container: HTMLElement): void {
   // Primary Roles
   const roles = EXPERIENCE_DATA.primaryCompany.roles;
 
-  // Role 1 (AI Engineer Intern)
-  const role1Block = document.createElement('div');
-  role1Block.className = 'role-block role-1-block';
+  // Role blocks (role-1-header / role-2-header classes drive marker alignment)
+  roles.forEach((role, i) => {
+    const n = i + 1;
+    const block = document.createElement('div');
+    block.className = `role-block role-${n}-block`;
 
-  const role1Title = document.createElement('div');
-  role1Title.className = 'role-title role-1-header';
-  role1Title.textContent = roles[0].title;
-  role1Block.appendChild(role1Title);
+    const title = document.createElement('div');
+    title.className = `role-title role-${n}-header`;
+    title.textContent = role.title;
+    block.appendChild(title);
 
-  // Bullets (Semantic HTML: <ul><li>)
-  const ul1 = document.createElement('ul');
-  ul1.className = 'role-bullets role-1-bullets';
-  roles[0].bullets.forEach((bText) => {
-    const li = document.createElement('li');
-    li.textContent = bText;
-    ul1.appendChild(li);
-  });
-  role1Block.appendChild(ul1);
+    if (role.date) {
+      const date = document.createElement('div');
+      date.className = 'role-date';
+      date.textContent = role.date;
+      block.appendChild(date);
+    }
 
-  // Skill Tags for Role 1
-  if (roles[0].skills) {
-    const tagsDiv = document.createElement('div');
-    tagsDiv.className = 'skill-tags';
-    roles[0].skills.forEach((skill) => {
-      const badge = document.createElement('span');
-      badge.className = 'skill-tag';
-      badge.textContent = skill;
-      tagsDiv.appendChild(badge);
+    const ul = document.createElement('ul');
+    ul.className = `role-bullets role-${n}-bullets`;
+    role.bullets.forEach((bText) => {
+      const li = document.createElement('li');
+      li.textContent = bText;
+      ul.appendChild(li);
     });
-    role1Block.appendChild(tagsDiv);
-  }
+    block.appendChild(ul);
 
-  contentCol.appendChild(role1Block);
+    if (role.skills) {
+      const tagsDiv = document.createElement('div');
+      tagsDiv.className = 'skill-tags';
+      role.skills.forEach((skill) => {
+        const badge = document.createElement('span');
+        badge.className = 'skill-tag';
+        badge.textContent = skill;
+        tagsDiv.appendChild(badge);
+      });
+      block.appendChild(tagsDiv);
+    }
 
-  // Role 2 (AI Research Analyst Intern)
-  const role2Block = document.createElement('div');
-  role2Block.className = 'role-block role-2-block';
-
-  const role2Title = document.createElement('div');
-  role2Title.className = 'role-title role-2-header';
-  role2Title.textContent = roles[1].title;
-  role2Block.appendChild(role2Title);
-
-  if (roles[1].date) {
-    const role2Date = document.createElement('div');
-    role2Date.className = 'role-date';
-    role2Date.textContent = roles[1].date;
-    role2Block.appendChild(role2Date);
-  }
-
-  const ul2 = document.createElement('ul');
-  ul2.className = 'role-bullets role-2-bullets';
-  roles[1].bullets.forEach((bText) => {
-    const li = document.createElement('li');
-    li.textContent = bText;
-    ul2.appendChild(li);
+    contentCol.appendChild(block);
   });
-  role2Block.appendChild(ul2);
-
-  // Skill Tags for Role 2
-  if (roles[1].skills) {
-    const tagsDiv = document.createElement('div');
-    tagsDiv.className = 'skill-tags';
-    roles[1].skills.forEach((skill) => {
-      const badge = document.createElement('span');
-      badge.className = 'skill-tag';
-      badge.textContent = skill;
-      tagsDiv.appendChild(badge);
-    });
-    role2Block.appendChild(tagsDiv);
-  }
-
-  contentCol.appendChild(role2Block);
 
   // Secondary Company Entry (Chambal Fertilisers - Framed Header Card)
   const sec = EXPERIENCE_DATA.secondaryCompany;
@@ -350,7 +311,7 @@ function alignTimelineSpine(section: HTMLElement): void {
 
   if (r3Header && m3) {
     const y = r3Header.getBoundingClientRect().top - spineRect.top + 8;
-    m3.setAttribute('transform', `translate(13, ${Math.max(220, y)}) scale(0.65)`);
+    m3.setAttribute('transform', `translate(13, ${Math.max(m2 ? 220 : 110, y)}) scale(0.65)`);
   }
 }
 

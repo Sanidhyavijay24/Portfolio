@@ -54,9 +54,9 @@ export interface DOMParagraphBounds {
 
 // ─── Constants ──────────────────────────────────────────────────────
 
-const INTRO_TEXT_P1 = `I'm a final-year Computer Science student at Manipal University Jaipur, currently working as an AI Engineer Intern at Review.ai. Most days I'm rebuilding parts of a monolith, experimenting with RAG systems, and generally figuring out how to make AI applications a little more reliable.`;
+const INTRO_TEXT_P1 = `I'm a final-year Computer Science (Data Science) student at Manipal University Jaipur, and an AI Engineer Intern at Review.Ai since February 2026. Most days I'm making LLM features faster, building evaluation pipelines, and tuning RAG systems until the numbers actually move.`;
 
-const INTRO_TEXT_P2 = `Outside work, I tend to disappear down engineering rabbit holes. I've built a physics-informed neural network to simulate urban wind flow, worked on reverse-designing airfoils from target aerodynamic performance, written a PostgreSQL extension because I wanted better history tracking, and built a tracer for LLM agents after getting tired of debugging them blind. I like projects that sit somewhere between machine learning, systems, and 'this would be fun to see if it actually works.'`;
+const INTRO_TEXT_P2 = `Outside work, I tend to disappear down engineering rabbit holes. Most recently I built SQL Doctor, a PostgreSQL optimizer whose LLM suggestions have to survive a deterministic verifier. I've also built a physics-informed neural network to simulate urban wind flow, worked on reverse-designing airfoils from target aerodynamic performance, written a PostgreSQL extension because I wanted better history tracking, and built a tracer for LLM agents after getting tired of debugging them blind. I like projects that sit somewhere between machine learning, systems, and 'this would be fun to see if it actually works.'`;
 
 const FONT_SIZE = 18;
 const LINE_HEIGHT = 30;

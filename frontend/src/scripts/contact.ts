@@ -67,13 +67,17 @@ export function initContactSection(): void {
       <!-- RIGHT AREA: Enlarged Resume / CV Preview Card Button -->
       <div class="contact-resume-col contact-anim-resume">
         <div class="contact-resume-prompt">
-          <span class="prompt-symbol">&gt;</span> curriculum vitae
+          <span><span class="prompt-symbol">&gt;</span> curriculum vitae</span>
+          <div class="resume-variant-toggle" role="group" aria-label="Choose resume version">
+            <button type="button" class="resume-variant-btn is-active" data-variant="ai" aria-pressed="true">AI</button>
+            <button type="button" class="resume-variant-btn" data-variant="ml" aria-pressed="false">ML</button>
+          </div>
         </div>
 
-        <a href="./Sanidhya_Vijay_Resume_1.pdf" target="_blank" rel="noopener noreferrer" class="contact-resume-card" aria-label="Open Sanidhya Vijay Resume PDF in new tab" title="Click to view full Resume (PDF) in new tab">
+        <a href="./Sanidhya_Vijay_Resume_AI_Engineer.pdf" target="_blank" rel="noopener noreferrer" class="contact-resume-card" id="contact-resume-card" aria-label="Open Sanidhya Vijay AI Engineer Resume PDF in new tab" title="Click to view full Resume (PDF) in new tab">
           <div class="contact-resume-frame">
             <!-- Vector Document Preview SVG -->
-            <img class="contact-resume-img" src="./images/resume-preview.svg" alt="Sanidhya Vijay Resume Document Preview" />
+            <img class="contact-resume-img" id="contact-resume-img" src="./images/resume-preview-ai.svg" alt="Sanidhya Vijay AI Engineer Resume Document Preview" />
 
             <!-- Interactive Hover Action Overlay -->
             <div class="contact-resume-overlay">
@@ -92,9 +96,9 @@ export function initContactSection(): void {
           <div class="contact-resume-meta">
             <div class="resume-name-block">
               <span class="resume-file-icon">📄</span>
-              <span class="resume-filename">Sanidhya_Vijay_Resume.pdf</span>
+              <span class="resume-filename" id="contact-resume-filename">Resume_AI_Engineer.pdf</span>
             </div>
-            <span class="resume-filesize-tag">51 KB · PDF ↗</span>
+            <span class="resume-filesize-tag">68 KB · PDF ↗</span>
           </div>
         </a>
       </div>
@@ -131,6 +135,35 @@ export function initContactSection(): void {
       }, 1500);
     });
   }
+
+  // Resume Variant Toggle (AI Engineer / ML Engineer)
+  const RESUME_VARIANTS: Record<string, { pdf: string; preview: string; file: string; role: string }> = {
+    ai: { pdf: './Sanidhya_Vijay_Resume_AI_Engineer.pdf', preview: './images/resume-preview-ai.svg', file: 'Resume_AI_Engineer.pdf', role: 'AI Engineer' },
+    ml: { pdf: './Sanidhya_Vijay_Resume_ML_Engineer.pdf', preview: './images/resume-preview-ml.svg', file: 'Resume_ML_Engineer.pdf', role: 'ML Engineer' }
+  };
+  const resumeCard = container.querySelector('#contact-resume-card') as HTMLAnchorElement | null;
+  const resumeImg = container.querySelector('#contact-resume-img') as HTMLImageElement | null;
+  const resumeFile = container.querySelector('#contact-resume-filename');
+  const variantBtns = container.querySelectorAll<HTMLButtonElement>('.resume-variant-btn');
+
+  variantBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = RESUME_VARIANTS[btn.dataset.variant || 'ai'];
+      if (!v || !resumeCard) return;
+      resumeCard.href = v.pdf;
+      resumeCard.setAttribute('aria-label', `Open Sanidhya Vijay ${v.role} Resume PDF in new tab`);
+      if (resumeImg) {
+        resumeImg.src = v.preview;
+        resumeImg.alt = `Sanidhya Vijay ${v.role} Resume Document Preview`;
+      }
+      if (resumeFile) resumeFile.textContent = v.file;
+      variantBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    });
+  });
 
   // One-time Entrance Animation via IntersectionObserver (~0.15 threshold, unobserve after firing)
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

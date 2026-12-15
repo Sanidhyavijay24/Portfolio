@@ -136,7 +136,7 @@ export function initRecognitionSection(): void {
             <span class="os-card-name">XGBoost</span>
             <span class="os-badge os-badge-contrib">CONTRIBUTOR</span>
           </div>
-          <div class="os-card-desc">Scalable, portable gradient boosting framework</div>
+          <div class="os-card-desc">Gradient boosting framework &middot; R/Python integration</div>
           <div class="os-card-tags">
             <span class="os-tag">C++</span>
             <span class="os-tag">CUDA</span>
@@ -152,12 +152,27 @@ export function initRecognitionSection(): void {
             <span class="os-card-name">InvenTree</span>
             <span class="os-badge os-badge-contrib">CONTRIBUTOR</span>
           </div>
-          <div class="os-card-desc">Open source inventory management ecosystem</div>
+          <div class="os-card-desc">Inventory management system &middot; bug squashing</div>
           <div class="os-card-tags">
             <span class="os-tag">Python</span>
             <span class="os-tag">Django</span>
           </div>
         </a>
+      </div>
+    </div>
+
+    <!-- Honors & Certifications Block -->
+    <div class="recognition-honors-block">
+      <div class="recognition-eyebrow os-block-title">// HONORS &amp; CERTIFICATIONS</div>
+      <div class="honors-row">
+        <span class="honors-title">National Finalist &middot; Trilytics 2025</span>
+        <span class="os-badge os-badge-author">COMPETITION</span>
+      </div>
+      <div class="honors-certs">
+        <span class="os-tag">Python for Data Science &middot; IBM</span>
+        <span class="os-tag">Data Analysis with Python &middot; IBM</span>
+        <span class="os-tag">Databases and SQL &middot; IBM</span>
+        <span class="os-tag">Cloud Foundations &middot; AWS</span>
       </div>
     </div>
   `;
@@ -179,9 +194,9 @@ export function initRecognitionSection(): void {
   const colRight = document.createElement('div');
   colRight.className = 'recognition-col-right';
 
-  // Compute Rank Percentile Position (1,294 / 61,484 = 2.1%)
-  const rankVal = 1294;
-  const rankTotal = 61484;
+  // Compute Rank Percentile Position (1,300 / 62,000 ≈ 2.1%)
+  const rankVal = 1300;
+  const rankTotal = 62000;
   const rankPct = ((rankVal / rankTotal) * 100).toFixed(1); // "2.1"
 
   // Build 7 medal SVG circles (17x17px, stroke #CD7F32 bronze)
@@ -221,8 +236,8 @@ export function initRecognitionSection(): void {
     <div class="recognition-eyebrow">// KAGGLE SCOREBOARD</div>
 
     <div class="recognition-rank-block">
-      <span class="recognition-rank-num">1,294</span>
-      <span class="recognition-rank-sub">/ 61,484 &middot; notebooks expert</span>
+      <span class="recognition-rank-num">1,300</span>
+      <span class="recognition-rank-sub">/ 62,000 &middot; notebooks expert &middot; top 2%</span>
     </div>
 
     <!-- Rank Position Ruler: Real computed percentile marker -->
@@ -236,7 +251,7 @@ export function initRecognitionSection(): void {
         </svg>
         <span class="ruler-label-min">0</span>
         <span class="ruler-label-top5">top 5%</span>
-        <span class="ruler-label-max">61,484</span>
+        <span class="ruler-label-max">62,000</span>
       </div>
     </div>
 

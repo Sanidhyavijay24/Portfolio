@@ -29,19 +29,108 @@ export interface ProjectData {
   architectureImg?: string;
   previewImgs?: string[];
   detailBullets: string[];
-  repoUrl: string;
+  repoUrl?: string;
+  liveUrl?: string;
+  liveLabel?: string; // e.g. 'Live demo', 'IEEE paper'
   initialRotation: number; // degrees for dealt animation
 }
 
 const PROJECTS_DATA: ProjectData[] = [
   {
-    id: 'urbanpinn',
+    id: 'sqldoctor',
     code: '001',
+    shortTag: 'SQL-DOCTOR',
+    subtitle: 'AGENTIC QUERY OPTIMIZER + VERIFIER',
+    title: 'SQL Doctor',
+    desc: 'An agentic PostgreSQL optimizer: an LLM proposes query rewrites and indexes, and a deterministic verifier decides whether they are actually equivalent.',
+    diagramCaption: 'FIG. 01 — propose / verify loop: the agent suggests rewrites and indexes; enumeration, seeded fuzzing, and AST mutation judge them, and every failure is shrunk to a minimal counterexample that goes back to the agent.',
+    status: 'SHIPPED',
+    primaryTech: 'PYTHON / POSTGRES',
+    fullTech: ['Python', 'PostgreSQL 17', 'HypoPG', 'sqlglot', 'MCP', 'Gemini API'],
+    tags: ['Python', 'PostgreSQL 17', 'HypoPG', 'sqlglot', 'MCP', 'Gemini API'],
+    asciiImg: './ascii/sqldoctor.svg',
+    svgDiagram: './architecture/sqldoctor.svg',
+    architectureImg: './architecture/sqldoctor.svg',
+    previewImgs: ['./preview/sqldoctor_1.svg', './preview/sqldoctor_2.svg'],
+    detailBullets: [
+      'An LLM agent (Gemini API) reads the query plan and schema, then proposes query rewrites and new indexes.',
+      'A deterministic verifier judges every proposal with three techniques: small-domain enumeration, seeded fuzzing, and AST mutation.',
+      'Failures are shrunk to minimal counterexamples and sent back to the agent, so it learns exactly why a rewrite was wrong.',
+      'Rejected all 50 known-wrong rewrites with zero false accepts (Gemini-as-judge let 3 through; a no-fuzzing ablation let 13 through).',
+      'Accepted all 30 equivalent rewrites with zero false rejects.',
+      'HypoPG-based workload analysis estimates index benefit without building the index.',
+      'Shipped as a CLI and an MCP server with replayable SQL receipts, backed by 129 tests, strict mypy, and CI.'
+    ],
+    repoUrl: 'https://github.com/Sanidhyavijay24/sqlD',
+    liveUrl: 'https://sanidhyavijay24.github.io/sqlD/',
+    liveLabel: 'Live showcase',
+    initialRotation: -4
+  },
+  {
+    id: 'aeroml',
+    code: '002',
+    shortTag: 'AEROML',
+    subtitle: 'AIRFOIL SURROGATE + INVERSE DESIGN',
+    title: 'AeroML',
+    desc: 'A surrogate model for airfoil design trained on 6,000+ XFOIL-simulated airfoils: predicts performance from geometry, or searches backwards from a target performance to a geometry.',
+    diagramCaption: 'FIG. 02 — two-sided pipeline: shared airfoil geometry, Reynolds, and Mach inputs feed a forward prediction path and a reverse design path that share the same surrogate as its optimization objective.',
+    status: 'SHIPPED',
+    primaryTech: 'TENSORFLOW',
+    fullTech: ['TensorFlow', 'ONNX', 'scikit-learn', 'Bun / Hono', 'Render'],
+    tags: ['TensorFlow', 'ONNX', 'PCA', 'Ensemble', 'Bun / Hono', 'Render'],
+    asciiImg: './ascii/aeroml.png',
+    svgDiagram: './aeroml.svg',
+    architectureImg: './architecture/aeroml.png',
+    previewImgs: ['./preview/aeroml_1.png', './preview/aeroml_2.png'],
+    detailBullets: [
+      'Trained a 3-seed TensorFlow ensemble on 6,000+ XFOIL-simulated airfoils to predict max L/D, max lift, and min drag across Reynolds and Mach conditions.',
+      'Test R² ≈ 0.91 / 0.87 / 0.72, with geometry-grouped splits so the same airfoil never leaks between train and test.',
+      'Inverse design: batched Adam search over a PCA latent space, using ensemble disagreement as a confidence signal.',
+      'Reverse search now takes seconds instead of tens of minutes, and returns a ranked set of candidate geometries rather than a single answer.',
+      'Deployed as a full-stack app on Render: a Bun/Hono API with request validation and rate limiting.',
+      'Exported the ensemble to ONNX and moved scalers and PCA data into NPZ files for faster, lighter inference.',
+      'Documented where the model fails (low-drag, high-Mach designs) and kept the baseline after testing five mitigations.'
+    ],
+    repoUrl: 'https://github.com/Sanidhyavijay24/AeroML',
+    liveUrl: 'https://aeroml-xg8f.onrender.com/',
+    liveLabel: 'Live demo',
+    initialRotation: 3
+  },
+  {
+    id: 'crowdease',
+    code: '003',
+    shortTag: 'CROWDEASE',
+    subtitle: 'PRIVACY-PRESERVING CROWD ANALYTICS',
+    title: 'CrowdEase',
+    desc: 'Edge-based crowd analytics: real-time people detection and occupancy forecasting across multiple sites, without raw video ever leaving the site.',
+    diagramCaption: 'FIG. 03 — edge / cloud split: YOLOv11 detection runs on-site, only lightweight analytics and model weights cross the privacy boundary, and federated learning lets every site improve a shared model. Published at IEEE WcCST-26.',
+    status: 'SHIPPED',
+    primaryTech: 'YOLOv11',
+    fullTech: ['YOLOv11', 'TensorRT', 'LSTM', 'Transformer', 'XGBoost', 'Federated Learning'],
+    tags: ['YOLOv11', 'TensorRT', 'Transformer + LSTM', 'XGBoost', 'Federated Learning'],
+    asciiImg: './ascii/crowdease.svg',
+    svgDiagram: './architecture/crowdease.svg',
+    architectureImg: './architecture/crowdease.svg',
+    previewImgs: ['./preview/crowdease_1.svg', './preview/crowdease_2.svg'],
+    detailBullets: [
+      'YOLOv11 (optimized with TensorRT) detects people in real time on edge devices at each site.',
+      'Occupancy is forecast with a Transformer + LSTM + XGBoost ensemble across multiple sites.',
+      'Privacy-preserving by design: video is processed locally and only lightweight analytics leave the site — 95% less bandwidth at under 50 ms latency.',
+      'Federated learning lets sites improve a shared model without ever sharing raw data.',
+      'Research paper accepted at WcCST-26 and indexed in IEEE Xplore.'
+    ],
+    liveUrl: 'https://ieeexplore.ieee.org/document/11496296',
+    liveLabel: 'IEEE paper',
+    initialRotation: -3
+  },
+  {
+    id: 'urbanpinn',
+    code: '004',
     shortTag: 'URBANPINN',
     subtitle: 'PHYSICS-INFORMED NEURAL NETWORK',
     title: 'UrbanPINN',
     desc: 'A physics-informed neural network simulating 3D wind flow across roughly 1.2km² of midtown Manhattan - solving Navier–Stokes directly, without a traditional CFD mesh.',
-    diagramCaption: 'FIG. 01 — six-stage pipeline: urban geometry → domain sampling → SIREN core → physics residuals → loss formulation → predicted velocity, pressure, and streamline fields.',
+    diagramCaption: 'FIG. 04 — six-stage pipeline: urban geometry → domain sampling → SIREN core → physics residuals → loss formulation → predicted velocity, pressure, and streamline fields.',
     status: 'SHIPPED',
     primaryTech: 'PYTORCH',
     fullTech: ['PyTorch', 'PINNs', 'Navier-Stokes', '3D Wind Sim', 'CUDA'],
@@ -60,39 +149,11 @@ const PROJECTS_DATA: ProjectData[] = [
       'Provides rapid wind field estimation without expensive CFD simulations.'
     ],
     repoUrl: 'https://github.com/Sanidhyavijay24/UrbanPINN',
-    initialRotation: -4
-  },
-  {
-    id: 'aeroml',
-    code: '002',
-    shortTag: 'AEROML',
-    subtitle: 'AIRFOIL SURROGATE + INVERSE DESIGN',
-    title: 'AeroML',
-    desc: 'A surrogate model for airfoil design: predicts performance from geometry, or searches backwards from a target performance to a geometry.',
-    diagramCaption: 'FIG. 02 — two-sided pipeline: shared airfoil geometry, Reynolds, and Mach inputs feed a forward prediction path and a reverse design path that share the same surrogate as its optimization objective.',
-    status: 'SHIPPED',
-    primaryTech: 'TENSORFLOW',
-    fullTech: ['TensorFlow', 'Surrogate Model', 'Inverse Design', 'Aerodynamics', 'Python'],
-    tags: ['TensorFlow', 'PCA', 'Gradient Search', 'Ensemble', 'Bun / Hono'],
-    asciiImg: './ascii/aeroml.png',
-    svgDiagram: './aeroml.svg',
-    architectureImg: './architecture/aeroml.png',
-    previewImgs: ['./preview/aeroml_1.png', './preview/aeroml_2.png'],
-    detailBullets: [
-      'Shared inputs: airfoil geometry (.dat profile), Reynolds number, and Mach number feed both paths below.',
-      'Predict (forward): a geometry encoder produces a latent representation, passed to an ensemble surrogate of 3 independent models.',
-      'Forward output: LDmax, Clmax, and Cdmin, each with an uncertainty estimate rather than a single point prediction.',
-      'Design (reverse): starts from target LDmax/Clmax/Cdmin, optimizes via Adam + finite-difference gradients over the latent space.',
-      'The search loops — candidate designs are ranked by objective match, and the closest ones feed back into another round of target-metric search.',
-      'Output: a ranked set of candidate airfoil geometries, not a single answer — you get several options scored against the target.',
-      'Speeds up aerodynamic exploration by avoiding expensive simulation loops.'
-    ],
-    repoUrl: 'https://github.com/Sanidhyavijay24/AeroML',
-    initialRotation: 3
+    initialRotation: 4
   },
   {
     id: 'pgtime',
-    code: '003',
+    code: '005',
     shortTag: 'PGTIME',
     subtitle: 'POSTGRES TEMPORAL EXTENSION',
     title: 'PGTime',
@@ -104,7 +165,7 @@ const PROJECTS_DATA: ProjectData[] = [
     asciiImg: './ascii/pgtime.png',
     svgDiagram: './pgtime.svg',
     architectureImg: './architecture/pgtime.png',
-    diagramCaption: 'FIG. 03 — write path: a C trigger on the base table captures the prior row version, assigns it a valid time range, and appends it to an immutable history table; a time-travel query interface reads across both without touching application logic.',
+    diagramCaption: 'FIG. 05 — write path: a C trigger on the base table captures the prior row version, assigns it a valid time range, and appends it to an immutable history table; a time-travel query interface reads across both without touching application logic.',
     previewImgs: ['./preview/pgtime_1.png', './preview/pgtime_2.png'],
     detailBullets: [
       'SQL client/application writes proceed normally — pgtime is invisible to the app; the base table behaves exactly like standard PostgreSQL.',
@@ -120,7 +181,7 @@ const PROJECTS_DATA: ProjectData[] = [
   },
   {
     id: 'traceback-ai',
-    code: '004',
+    code: '006',
     shortTag: 'TRACEBACK-AI',
     subtitle: 'LLM AGENT EXECUTION TRACER',
     title: 'Traceback AI',
@@ -142,6 +203,11 @@ const PROJECTS_DATA: ProjectData[] = [
     initialRotation: 4
   }
 ];
+
+const GITHUB_PATH = `<path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>`;
+
+// Arrow-out-of-box icon for live demos / papers
+const LIVE_PATH = `<path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 const SPARKLE_SVG = `
   <svg class="card-sparkle-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -181,7 +247,7 @@ export function buildProjectsDOM(section: HTMLElement): void {
   stage.setAttribute('role', 'region');
   stage.setAttribute('aria-label', 'Projects Showcase Grid');
 
-  // Build 4 Cards
+  // Build project cards
   PROJECTS_DATA.forEach((proj) => {
     const card = document.createElement('article');
     card.className = 'project-card';
@@ -197,11 +263,12 @@ export function buildProjectsDOM(section: HTMLElement): void {
     headerBar.innerHTML = `
       <span class="card-header-tag">CODE_${proj.code} // ${proj.shortTag}</span>
       <div class="card-header-right">
-        <a class="card-github-btn" href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" aria-label="View ${proj.title} repository on GitHub" title="View Source Code on GitHub" onclick="event.stopPropagation();">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-          </svg>
-        </a>
+        ${proj.liveUrl ? `<a class="card-github-btn card-live-btn" href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" aria-label="${proj.liveLabel || 'Open'}: ${proj.title}" title="${proj.liveLabel || 'Open'}" onclick="event.stopPropagation();">
+          <svg width="14" height="14" viewBox="0 0 24 24">${LIVE_PATH}</svg>
+        </a>` : ''}
+        ${proj.repoUrl ? `<a class="card-github-btn" href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" aria-label="View ${proj.title} repository on GitHub" title="View Source Code on GitHub" onclick="event.stopPropagation();">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">${GITHUB_PATH}</svg>
+        </a>` : ''}
         ${SPARKLE_SVG}
       </div>
     `;
@@ -289,7 +356,7 @@ export function buildProjectsDOM(section: HTMLElement): void {
         <!-- Left Column (62%): Diagram Flush to Top-Left + Write-up -->
         <div class="modal-col-left">
           <div class="modal-diagram-container">
-            <img class="modal-diagram-img" id="modal-diagram-img" src="/architecture/urbanpinn.png" alt="Project Architecture Diagram" />
+            <img class="modal-diagram-img" id="modal-diagram-img" src="" alt="Project Architecture Diagram" />
           </div>
           <p class="modal-body-text" id="modal-body-text"></p>
         </div>
@@ -302,10 +369,11 @@ export function buildProjectsDOM(section: HTMLElement): void {
               <h2 class="modal-title" id="modal-title">UrbanPINN</h2>
             </div>
             <div class="modal-header-actions">
+              <a class="modal-github-btn modal-live-btn" id="modal-live-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open live link" title="Open live link">
+                <svg width="18" height="18" viewBox="0 0 24 24">${LIVE_PATH}</svg>
+              </a>
               <a class="modal-github-btn" id="modal-repo-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="View GitHub Repository" title="View Source Code on GitHub">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                </svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">${GITHUB_PATH}</svg>
               </a>
               <button class="modal-close-btn" id="modal-close-btn" aria-label="Close project detail modal">&times;</button>
             </div>
@@ -375,7 +443,18 @@ export function openProjectModal(projectId: string, section: HTMLElement): void 
   }
 
   if (repoBtn) {
-    repoBtn.href = proj.repoUrl;
+    repoBtn.style.display = proj.repoUrl ? '' : 'none';
+    if (proj.repoUrl) repoBtn.href = proj.repoUrl;
+  }
+
+  const liveBtn = section.querySelector('#modal-live-btn') as HTMLAnchorElement | null;
+  if (liveBtn) {
+    liveBtn.style.display = proj.liveUrl ? '' : 'none';
+    if (proj.liveUrl) {
+      liveBtn.href = proj.liveUrl;
+      liveBtn.title = proj.liveLabel || 'Open';
+      liveBtn.setAttribute('aria-label', `${proj.liveLabel || 'Open'}: ${proj.title}`);
+    }
   }
 
   // Work In Progress Overlay & Blur Handling

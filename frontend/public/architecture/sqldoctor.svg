@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#F2F0EA" stroke-width="1.6"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#8FB8FF" stroke-width="1.6"/></marker><marker id="bs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0 L0 5 L10 10" fill="none" stroke="#8FB8FF" stroke-width="1.6"/></marker></defs>
+<rect width="1536" height="1024" fill="#000"/>
+<path d="M460 50 H600 M936 50 H1076" stroke="#F2F0EA" stroke-opacity="0.5" stroke-width="1.5"/><circle cx="604" cy="50" r="3.5" fill="#F2F0EA" fill-opacity="0.6"/><circle cx="932" cy="50" r="3.5" fill="#F2F0EA" fill-opacity="0.6"/>
+<text x="768" y="64" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="40" letter-spacing="4" fill="#F2F0EA">SQL Doctor</text>
+<rect x="158" y="90" width="1220" height="110" rx="10" fill="#000" stroke="#F2F0EA" stroke-opacity="0.6" stroke-width="1.6"/>
+<text x="768" y="122" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#F2F0EA" fill-opacity="1">INPUTS</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><ellipse cx="230" cy="151" rx="18" ry="6"/><path d="M212 151 V179 A18 6 0 0 0 248 179 V151 M212 165 A18 6 0 0 0 248 165"/></g>
+<text x="270" y="160" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Slow Query</text>
+<text x="270" y="186" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">PostgreSQL 17</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><path d="M616 153 H646 M616 165 H646 M616 177 H638"/></g>
+<text x="670" y="160" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Schema + Data</text>
+<text x="670" y="186" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">Docker sandbox</text>
+<path d="M570 140 V185" stroke="#F2F0EA" stroke-opacity="0.3"/>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><path d="M1012 147 V183 H1048"/><path d="M1018 173 L1027 163 L1034 169 L1045 153" /></g>
+<text x="1070" y="160" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Workload</text>
+<text x="1070" y="186" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">HypoPG what-if</text>
+<path d="M970 140 V185" stroke="#F2F0EA" stroke-opacity="0.3"/>
+<path d="M768 200 V255 H400 V290" fill="none" stroke="#F2F0EA" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M768 255 H1130 V290" fill="none" stroke="#8FB8FF" stroke-width="1.8" marker-end="url(#b)"/>
+<rect x="108" y="290" width="590" height="600" rx="10" fill="#000" stroke="#F2F0EA" stroke-opacity="0.9" stroke-width="1.6"/>
+<text x="403" y="345" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" letter-spacing="5" fill="#F2F0EA" fill-opacity="1">PROPOSE</text>
+<text x="403" y="378" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">LLM Agent</text>
+<rect x="200" y="410" width="410" height="86" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="280" y="449.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Gemini API Agent</text>
+<text x="280" y="477.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">reads plan + schema</text>
+<path d="M242 433.0 L246 449.0 L262 453.0 L246 457.0 L242 473.0 L238 457.0 L222 453.0 L238 449.0 Z" fill="#F2F0EA"/>
+<path d="M405 496 V530" fill="none" stroke="#F2F0EA" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="200" y="530" width="410" height="86" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="280" y="569.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Candidate Rewrites</text>
+<text x="280" y="597.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">query rewrites + indexes</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><circle cx="242" cy="559.0" r="5"/><circle cx="229" cy="585.0" r="5"/><circle cx="255" cy="585.0" r="5"/><path d="M239 563.0 L231 580.0 M245 563.0 L253 580.0"/></g>
+<path d="M405 616 V650" fill="none" stroke="#F2F0EA" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="140" y="650" width="526" height="200" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.5" stroke-width="1.6"/>
+<text x="403" y="684" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="5" fill="#F2F0EA" fill-opacity="1">SHIPPED AS</text>
+<rect x="160" y="705" width="150" height="120" rx="6" fill="#000" stroke="#F2F0EA" stroke-opacity="0.4" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="235" y="760" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">CLI</text>
+<text x="235" y="790" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">sqld</text>
+<rect x="328" y="705" width="150" height="120" rx="6" fill="#000" stroke="#F2F0EA" stroke-opacity="0.4" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="403" y="760" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">MCP</text>
+<text x="403" y="790" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">server</text>
+<rect x="496" y="705" width="150" height="120" rx="6" fill="#000" stroke="#F2F0EA" stroke-opacity="0.4" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="571" y="760" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Receipts</text>
+<text x="571" y="790" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">replayable SQL</text>
+<rect x="824" y="290" width="600" height="600" rx="10" fill="#000" stroke="#8FB8FF" stroke-opacity="0.9" stroke-width="1.6"/>
+<text x="1124" y="345" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" letter-spacing="5" fill="#F2F0EA" fill-opacity="1">VERIFY</text>
+<text x="1124" y="378" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">Deterministic Verifier</text>
+<rect x="910" y="405" width="420" height="78" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="990" y="440.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Enumeration</text>
+<text x="990" y="468.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">small-domain exhaustive checks</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><path d="M938 432.0 H968 M938 444.0 H968 M938 456.0 H960"/></g>
+<path d="M1120 483 V503" fill="none" stroke="#8FB8FF" stroke-width="1.8" marker-end="url(#b)"/>
+<rect x="910" y="503" width="420" height="78" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="990" y="538.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Seeded Fuzzing</text>
+<text x="990" y="566.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">randomised data, reproducible</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><rect x="935" y="525.0" width="34" height="34" rx="5"/><circle cx="945" cy="535.0" r="2.5" fill="#F2F0EA"/><circle cx="959" cy="549.0" r="2.5" fill="#F2F0EA"/><circle cx="952" cy="542.0" r="2.5" fill="#F2F0EA"/></g>
+<path d="M1120 581 V601" fill="none" stroke="#8FB8FF" stroke-width="1.8" marker-end="url(#b)"/>
+<rect x="910" y="601" width="420" height="78" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="990" y="636.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">AST Mutation</text>
+<text x="990" y="664.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">perturb + compare results</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><circle cx="952" cy="626.0" r="5"/><circle cx="939" cy="652.0" r="5"/><circle cx="965" cy="652.0" r="5"/><path d="M949 630.0 L941 647.0 M955 630.0 L963 647.0"/></g>
+<path d="M1010 679 V720" fill="none" stroke="#8FB8FF" stroke-width="1.8" marker-end="url(#b)"/>
+<path d="M1230 679 V720" fill="none" stroke="#8FB8FF" stroke-width="1.8" marker-end="url(#b)"/>
+<rect x="860" y="720" width="240" height="84" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="940" y="758.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Accept</text>
+<text x="940" y="786.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">30/30, 0 false rej.</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2.2"><circle cx="902" cy="762.0" r="18"/><path d="M894 762.0 L900 769.0 L912 755.0"/></g>
+<rect x="1140" y="720" width="250" height="84" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="1220" y="758.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Reject</text>
+<text x="1220" y="786.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">50/50, 0 false acc.</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2.2"><circle cx="1182" cy="762.0" r="18"/><path d="M1175 755.0 L1189 769.0 M1189 755.0 L1175 769.0"/></g>
+<text x="1124" y="850" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">failures shrunk to minimal counterexamples</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><rect x="1106" y="858" width="36" height="28" stroke-opacity="0.4"/><rect x="1114" y="864" width="20" height="16" stroke-opacity="0.7"/><rect x="1120" y="869" width="8" height="6"/></g>
+<path d="M1100 872 H761 V453 H614" fill="none" stroke="#8FB8FF" stroke-width="1.8" stroke-dasharray="6 6" marker-end="url(#b)"/>
+<text x="761" y="438" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="15" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">feedback</text>
+<rect x="108" y="918" width="1320" height="80" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.5" stroke-width="1.6"/>
+<text x="328.0" y="965" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="0" fill="#F2F0EA" fill-opacity="0.9">129 tests · strict mypy · CI</text>
+<text x="768.0" y="965" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="0" fill="#F2F0EA" fill-opacity="0.9">Gemini-as-judge: 3 false accepts</text>
+<path d="M548.0 935 V980" stroke="#F2F0EA" stroke-opacity="0.3"/>
+<text x="1208.0" y="965" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="0" fill="#F2F0EA" fill-opacity="0.9">No-fuzz ablation: 13</text>
+<path d="M988.0 935 V980" stroke="#F2F0EA" stroke-opacity="0.3"/>
+</svg>

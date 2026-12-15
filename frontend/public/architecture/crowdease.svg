@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" width="1536" height="1024">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#F2F0EA" stroke-width="1.6"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#8FB8FF" stroke-width="1.6"/></marker><marker id="bs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0 L0 5 L10 10" fill="none" stroke="#8FB8FF" stroke-width="1.6"/></marker></defs>
+<rect width="1536" height="1024" fill="#000"/>
+<path d="M460 50 H600 M936 50 H1076" stroke="#F2F0EA" stroke-opacity="0.5" stroke-width="1.5"/><circle cx="604" cy="50" r="3.5" fill="#F2F0EA" fill-opacity="0.6"/><circle cx="932" cy="50" r="3.5" fill="#F2F0EA" fill-opacity="0.6"/>
+<text x="768" y="64" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="40" letter-spacing="4" fill="#F2F0EA">CrowdEase</text>
+<rect x="158" y="90" width="1220" height="110" rx="10" fill="#000" stroke="#F2F0EA" stroke-opacity="0.6" stroke-width="1.6"/>
+<text x="768" y="122" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#F2F0EA" fill-opacity="1">SITES</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><rect x="212" y="153" width="28" height="24" rx="3"/><path d="M240 160 L250 154 V176 L240 170"/></g>
+<text x="270" y="160" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Site A</text>
+<text x="270" y="186" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">CCTV streams</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><rect x="612" y="153" width="28" height="24" rx="3"/><path d="M640 160 L650 154 V176 L640 170"/></g>
+<text x="670" y="160" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Site B</text>
+<text x="670" y="186" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">CCTV streams</text>
+<path d="M570 140 V185" stroke="#F2F0EA" stroke-opacity="0.3"/>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><rect x="1012" y="153" width="28" height="24" rx="3"/><path d="M1040 160 L1050 154 V176 L1040 170"/></g>
+<text x="1070" y="160" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Site N</text>
+<text x="1070" y="186" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">CCTV streams</text>
+<path d="M970 140 V185" stroke="#F2F0EA" stroke-opacity="0.3"/>
+<path d="M403 200 V290" fill="none" stroke="#F2F0EA" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="108" y="290" width="590" height="600" rx="10" fill="#000" stroke="#F2F0EA" stroke-opacity="0.9" stroke-width="1.6"/>
+<text x="403" y="345" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" letter-spacing="5" fill="#F2F0EA" fill-opacity="1">EDGE</text>
+<text x="403" y="378" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">On-site, real time</text>
+<rect x="200" y="410" width="410" height="86" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="280" y="449.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">YOLOv11 + TensorRT</text>
+<text x="280" y="477.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">people detection</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><path d="M224 445.0 V435.0 H234 M250 435.0 H260 V445.0 M260 461.0 V471.0 H250 M234 471.0 H224 V461.0"/><circle cx="242" cy="449.0" r="4"/><path d="M235 463.0 Q242 453.0 249 463.0"/></g>
+<path d="M405 496 V530" fill="none" stroke="#F2F0EA" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="200" y="530" width="410" height="86" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="280" y="569.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Count + Occupancy</text>
+<text x="280" y="597.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">per-zone aggregates</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><path d="M224 555.0 V591.0 H260"/><path d="M230 581.0 L239 571.0 L246 577.0 L257 561.0" /></g>
+<path d="M405 616 V650" fill="none" stroke="#F2F0EA" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="200" y="650" width="410" height="86" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="280" y="689.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Local Model Update</text>
+<text x="280" y="717.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">federated client</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><path d="M242 677.0 L260 686.0 L242 695.0 L224 686.0 Z M224 694.0 L242 703.0 L260 694.0 M224 702.0 L242 711.0 L260 702.0"/></g>
+<rect x="140" y="770" width="526" height="96" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="403" y="810" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">raw video never leaves the site</text>
+<text x="403" y="840" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="17" letter-spacing="0" fill="#B8B6AE" fill-opacity="1">&lt;50 ms latency</text>
+<path d="M761 280 V900" stroke="#F2F0EA" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="3 9"/>
+<text x="761" y="272" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="14" letter-spacing="3" fill="#F2F0EA" fill-opacity="0.6">PRIVACY BOUNDARY</text>
+<path d="M610 573 H910" fill="none" stroke="#8FB8FF" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="760" y="560" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="15" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">analytics only</text>
+<path d="M612 693 H908" fill="none" stroke="#8FB8FF" stroke-width="1.8" stroke-dasharray="6 6" marker-start="url(#bs)" marker-end="url(#b)"/>
+<text x="760" y="680" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="15" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">weights only</text>
+<text x="760" y="716" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="13" letter-spacing="0" fill="#8FB8FF" fill-opacity="0.7">global model</text>
+<rect x="824" y="290" width="600" height="560" rx="10" fill="#000" stroke="#8FB8FF" stroke-opacity="0.9" stroke-width="1.6"/>
+<text x="1124" y="345" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" letter-spacing="5" fill="#F2F0EA" fill-opacity="1">CLOUD</text>
+<text x="1124" y="378" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">Forecast + Aggregate</text>
+<rect x="910" y="530" width="420" height="86" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="990" y="569.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Occupancy Forecast</text>
+<text x="990" y="597.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">Transformer + LSTM + XGBoost</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><path d="M934 555.0 V591.0 H970"/><path d="M940 581.0 L949 571.0 L956 577.0 L967 561.0" /></g>
+<rect x="910" y="650" width="420" height="86" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="990" y="689.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Federated Aggregation</text>
+<text x="990" y="717.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">shared model, no shared data</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><path d="M952 677.0 L970 686.0 L952 695.0 L934 686.0 Z M934 694.0 L952 703.0 L970 694.0 M934 702.0 L952 711.0 L970 702.0"/></g>
+<rect x="910" y="410" width="420" height="86" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.55" stroke-width="1.6"/>
+<text x="990" y="449.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="0" fill="#F2F0EA" fill-opacity="1">Multi-site Dashboard</text>
+<text x="990" y="477.0" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">live counts + alerts</text>
+<g stroke="#F2F0EA" fill="none" stroke-width="2"><path d="M938 441.0 H968 M938 453.0 H968 M938 465.0 H960"/></g>
+<path d="M1120 530 V496" fill="none" stroke="#8FB8FF" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="1124" y="790" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="0" fill="#8FB8FF" fill-opacity="1">sites improve each other's models</text>
+<rect x="108" y="918" width="1320" height="80" rx="8" fill="#000" stroke="#F2F0EA" stroke-opacity="0.5" stroke-width="1.6"/>
+<text x="328.0" y="965" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="0" fill="#F2F0EA" fill-opacity="0.9">95% less bandwidth</text>
+<text x="768.0" y="965" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="0" fill="#F2F0EA" fill-opacity="0.9">&lt;50 ms edge latency</text>
+<path d="M548.0 935 V980" stroke="#F2F0EA" stroke-opacity="0.3"/>
+<text x="1208.0" y="965" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="0" fill="#F2F0EA" fill-opacity="0.9">IEEE · WcCST-26</text>
+<path d="M988.0 935 V980" stroke="#F2F0EA" stroke-opacity="0.3"/>
+</svg>
