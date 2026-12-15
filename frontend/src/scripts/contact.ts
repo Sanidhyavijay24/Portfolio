@@ -110,7 +110,7 @@ export function initContactSection(): void {
         &copy; 2026 Sanidhya Vijay. All rights reserved.
       </div>
       <div class="footer-credit">
-        Designed &amp; built with Bun, TypeScript, and Hono.
+        Designed &amp; built with Bun, TypeScript, and HTML Canvas.
       </div>
     </footer>
   `;

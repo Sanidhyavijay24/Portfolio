@@ -33,28 +33,8 @@
 }
 
 /* Header Row (05 // RECOGNITION) */
-.recognition-section .section-header-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 44px;
-}
 
-.recognition-section .section-header-tag {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: #7A7A74;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
 
-.recognition-section .section-header-line {
-  flex: 1;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.1);
-}
 
 /* Two-Column Main Grid Split */
 .recognition-grid {

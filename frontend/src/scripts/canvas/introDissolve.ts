@@ -63,6 +63,8 @@ const LINE_HEIGHT = 30;
 const FONT_STRING = `${FONT_SIZE}px Inter`;
 const PARAGRAPH_GAP = LINE_HEIGHT;
 const STAGGER_PER_CHAR = 5;
+// Cap on the total stagger so longer intro text doesn't make the assembly drag on
+const MAX_TOTAL_STAGGER_MS = 2600;
 const PARTICLE_DURATION_BASE = 900;
 const PARTICLE_DURATION_VARIANCE = 400;
 
@@ -85,6 +87,8 @@ export class IntroDissolveEngine {
   private width = 0;
   private height = 0;
   private rafId = 0;
+  private paused = false;
+  private running = false;
   private onComplete: (() => void) | null = null;
 
   // DOM Paragraph Bounds for text clearance masking
@@ -219,6 +223,7 @@ export class IntroDissolveEngine {
     }
 
     // 1. Character Particles (converge to text targets)
+    const stagger = Math.min(STAGGER_PER_CHAR, MAX_TOTAL_STAGGER_MS / Math.max(1, this.targets.length));
     for (let i = 0; i < this.targets.length; i++) {
       const t = this.targets[i];
       const zone = spawnZones[Math.floor(Math.random() * spawnZones.length)];
@@ -226,7 +231,7 @@ export class IntroDissolveEngine {
       const sx = zone.x + Math.random() * zone.w + (Math.random() - 0.5) * 80;
       const sy = zone.y + Math.random() * zone.h + (Math.random() - 0.5) * 80;
 
-      const delay = i * STAGGER_PER_CHAR;
+      const delay = i * stagger;
       const duration = PARTICLE_DURATION_BASE + Math.random() * PARTICLE_DURATION_VARIANCE;
 
       this.particles.push({
@@ -290,6 +295,7 @@ export class IntroDissolveEngine {
   public start(): void {
     if (this.animationStarted) return;
     this.animationStarted = true;
+    this.running = true;
     this.startTime = performance.now();
     this.tick(this.startTime);
   }
@@ -300,6 +306,7 @@ export class IntroDissolveEngine {
   public skipToEnd(): void {
     this.animationStarted = true;
     this.animationComplete = true;
+    this.running = true;
     if (this.onComplete) this.onComplete();
     this.tick(performance.now());
   }
@@ -460,9 +467,17 @@ export class IntroDissolveEngine {
       if (this.onComplete) this.onComplete();
     }
 
-    // Continue animation loop continuously for background residue drift
-    this.rafId = requestAnimationFrame(this.tick);
+    // Continue animation loop for background residue drift (stops while off-screen)
+    this.rafId = this.paused ? 0 : requestAnimationFrame(this.tick);
   };
+
+  /** Pause / resume the residue drift loop (used when the section leaves the viewport). */
+  public setPaused(paused: boolean): void {
+    this.paused = paused;
+    if (!paused && this.running && !this.rafId) {
+      this.rafId = requestAnimationFrame(this.tick);
+    }
+  }
 
   public destroy(): void {
     if (this.rafId) cancelAnimationFrame(this.rafId);

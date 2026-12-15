@@ -13,6 +13,8 @@ import { initProjectsSection } from './projects';
 import { initExploringSection } from './exploring';
 import { initRecognitionSection } from './recognition';
 import { initContactSection } from './contact';
+import { observeVisibility } from './visibility';
+import { initSectionIndex } from './sectionIndex';
 
 document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
@@ -26,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const wave = new MathematicalWaveEngine(ctx);
   const neuralGraph = new NeuralGraphEngine(ctx);
 
-  function resizeCanvas() {
+  const resizeCanvas = (): void => {
     const parent = canvas.parentElement;
     if (!parent) return;
     const width = parent.clientWidth;
@@ -41,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     stipple.resize(width, height);
     wave.resize(width, height);
     neuralGraph.resize(width, height);
-  }
+  };
 
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
@@ -74,13 +76,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // Layer 3: Interactive Neural Network Graphs
     neuralGraph.render(time);
 
-    requestAnimationFrame(renderLoop);
+    heroRafId = heroVisible ? requestAnimationFrame(renderLoop) : 0;
   }
 
-  requestAnimationFrame(renderLoop);
+  // Pause the hero loop while the hero is scrolled out of view
+  let heroVisible = true;
+  let heroRafId = requestAnimationFrame(renderLoop);
+  observeVisibility(canvas, (visible) => {
+    heroVisible = visible;
+    if (visible && !heroRafId) heroRafId = requestAnimationFrame(renderLoop);
+  });
 
   // Initialize Header Intro Animations
-  initAnimations();
+  const lenis = initAnimations();
 
   // Initialize Intro Section (dissolve transition + hover sketches)
   initIntroSection();
@@ -99,4 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Contact Section (Direct contact & closing site footer)
   initContactSection();
+
+  // Fixed 01–06 section index (needs all sections built first)
+  initSectionIndex(lenis);
 });

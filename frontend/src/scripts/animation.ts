@@ -6,7 +6,7 @@
 import Lenis from 'lenis';
 import gsap from 'gsap';
 
-export function initAnimations() {
+export function initAnimations(): Lenis {
   // 1. Initialize Lenis Smooth Scroll
   const lenis = new Lenis({
     duration: 1.2,
@@ -76,4 +76,6 @@ export function initAnimations() {
       gsap.to(card, { scale: 1.0, duration: 0.3, ease: 'power2.out' });
     });
   });
+
+  return lenis;
 }

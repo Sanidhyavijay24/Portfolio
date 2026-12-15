@@ -8,13 +8,17 @@
 
 import { IntroDissolveEngine } from './canvas/introDissolve';
 import { IntroSketchManager } from './canvas/introSketches';
+import { createSectionHeader } from './sectionHeader';
+import { observeVisibility } from './visibility';
 
 // ─── Constants ──────────────────────────────────────────────────────
 
 // NOTE: keep in sync with INTRO_TEXT_P1 / INTRO_TEXT_P2 in canvas/introDissolve.ts
 const INTRO_P1 = `I'm a final-year Computer Science (Data Science) student at Manipal University Jaipur, and an AI Engineer Intern at Review.Ai since February 2026. Most days I'm making LLM features faster, building evaluation pipelines, and tuning RAG systems until the numbers actually move.`;
 
-const INTRO_P2_BEFORE_PINN = `Outside work, I tend to disappear down engineering rabbit holes. Most recently I built SQL Doctor, a PostgreSQL optimizer whose LLM suggestions have to survive a deterministic verifier. I've also built a `;
+const INTRO_P2_BEFORE_SQLD = `Outside work, I tend to disappear down engineering rabbit holes. Most recently I built `;
+const INTRO_SQLD = `SQL Doctor`;
+const INTRO_P2_BEFORE_PINN = `, a PostgreSQL optimizer whose LLM suggestions have to survive a deterministic verifier. I've also built a `;
 const INTRO_PINN = `physics-informed neural network`;
 const INTRO_P2_AFTER_PINN_BEFORE_AIRFOIL = ` to simulate urban wind flow, worked on `;
 const INTRO_AIRFOIL = `reverse-designing airfoils`;
@@ -34,6 +38,7 @@ const INTRO_P2_AFTER_TRACER = ` after getting tired of debugging them blind. I l
 function buildIntroDOMContent(container: HTMLElement): {
   textColumn: HTMLElement;
   sketchPanel: HTMLElement;
+  svgPanel: HTMLElement;
 } {
   container.innerHTML = '';
 
@@ -41,15 +46,14 @@ function buildIntroDOMContent(container: HTMLElement): {
   const grid = document.createElement('div');
   grid.className = 'intro-content-grid';
 
+  // Shared section header as a full-width first grid row
+  const header = createSectionHeader('01 // ABOUT');
+  header.classList.add('intro-header-row');
+  grid.appendChild(header);
+
   // ─ Left Column: Text ─
   const textColumn = document.createElement('div');
   textColumn.className = 'intro-text-column';
-
-  // Section tag
-  const tag = document.createElement('div');
-  tag.className = 'intro-section-tag';
-  tag.textContent = '01 // ABOUT';
-  textColumn.appendChild(tag);
 
   // Paragraph 1 (no hoverable spans)
   const p1 = document.createElement('p');
@@ -60,6 +64,14 @@ function buildIntroDOMContent(container: HTMLElement): {
   // Paragraph 2 (with hoverable spans for sketches)
   const p2 = document.createElement('p');
   p2.className = 'intro-paragraph';
+
+  p2.appendChild(document.createTextNode(INTRO_P2_BEFORE_SQLD));
+
+  const sqldSpan = document.createElement('span');
+  sqldSpan.className = 'intro-hover-phrase';
+  sqldSpan.setAttribute('data-sketch', 'SQL Doctor');
+  sqldSpan.textContent = INTRO_SQLD;
+  p2.appendChild(sqldSpan);
 
   p2.appendChild(document.createTextNode(INTRO_P2_BEFORE_PINN));
 
@@ -152,6 +164,12 @@ export function initIntroSection(): void {
 
     // Bind hover sketches and start auto-cycle now that DOM text is visible
     sketchManager.bindSpans(textColumn);
+  });
+
+  // Stop both intro animation loops while the section is off-screen
+  observeVisibility(introSection, (visible) => {
+    dissolveEngine.setPaused(!visible);
+    sketchManager.setPaused(!visible);
   });
 
   const isMobile = window.innerWidth <= 768;

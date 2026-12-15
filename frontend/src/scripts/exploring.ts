@@ -1,4 +1,5 @@
 import { ExploringAutomataEngine } from './canvas/exploringAutomata';
+import { observeVisibility } from './visibility';
 
 export interface ExploringItem {
   id: string;
@@ -87,11 +88,18 @@ export function initExploringSection(): void {
   window.addEventListener('resize', handleResize);
   handleResize();
 
+  // Animation loop, paused while the section is off-screen
+  let visible = true;
+  let rafId = 0;
   function animLoop(time: number) {
     engine.render(time);
-    requestAnimationFrame(animLoop);
+    rafId = visible ? requestAnimationFrame(animLoop) : 0;
   }
-  requestAnimationFrame(animLoop);
+  rafId = requestAnimationFrame(animLoop);
+  observeVisibility(section, (v) => {
+    visible = v;
+    if (v && !rafId) rafId = requestAnimationFrame(animLoop);
+  });
 
   const container = document.createElement('div');
   container.className = 'exploring-container';

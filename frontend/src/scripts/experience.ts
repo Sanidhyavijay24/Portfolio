@@ -11,12 +11,14 @@
  */
 
 import { initExperienceGrid, triggerGridReveal } from './canvas/experienceGrid';
+import { createSectionHeader } from './sectionHeader';
 
 // ─── Content Specification ──────────────────────────────────────────
 
 export interface ExperienceRole {
   title: string;
   date?: string;
+  highlights?: { value: string; label: string }[];
   bullets: string[];
   skills?: string[];
 }
@@ -36,6 +38,11 @@ const EXPERIENCE_DATA = {
     roles: [
       {
         title: 'AI engineer intern',
+        highlights: [
+          { value: '−49%', label: 'time-to-first-token' },
+          { value: '66→82%', label: 'RAG retrieval hit rate' },
+          { value: '700+', label: 'AI tools benchmarked' }
+        ],
         bullets: [
           'Reduced AI chat time-to-first-token by 49% (9.85s → 5.07s) through application-level performance optimization.',
           'Solo-built Pace, a voice-following teleprompter for English and Hinglish, as a web app and Windows desktop overlay, with a fuzzy-matching alignment engine that tolerates noisy transcripts; used by a small group of Instagram and other creators.',
@@ -69,10 +76,7 @@ export function buildExperienceDOM(container: HTMLElement): void {
   wrapper.className = 'experience-container';
 
   // Section Header
-  const tag = document.createElement('div');
-  tag.className = 'experience-section-tag';
-  tag.textContent = EXPERIENCE_DATA.headerTag;
-  wrapper.appendChild(tag);
+  wrapper.appendChild(createSectionHeader(EXPERIENCE_DATA.headerTag));
 
   // Timeline Layout
   const layout = document.createElement('div');
@@ -181,6 +185,25 @@ export function buildExperienceDOM(container: HTMLElement): void {
       date.className = 'role-date';
       date.textContent = role.date;
       block.appendChild(date);
+    }
+
+    // Metric callouts (strongest numbers first, before the bullets)
+    if (role.highlights && role.highlights.length > 0) {
+      const hl = document.createElement('div');
+      hl.className = 'role-highlights';
+      role.highlights.forEach((h) => {
+        const item = document.createElement('div');
+        item.className = 'role-highlight';
+        const v = document.createElement('span');
+        v.className = 'role-highlight-value';
+        v.textContent = h.value;
+        const l = document.createElement('span');
+        l.className = 'role-highlight-label';
+        l.textContent = h.label;
+        item.append(v, l);
+        hl.appendChild(item);
+      });
+      block.appendChild(hl);
     }
 
     const ul = document.createElement('ul');

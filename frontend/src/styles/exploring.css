@@ -32,28 +32,8 @@
 }
 
 /* Header Row */
-.exploring-section .section-header-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 48px;
-}
 
-.exploring-section .section-header-tag {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: #8A8A82;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
 
-.exploring-section .section-header-line {
-  flex: 1;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.1);
-}
 
 /* Vertical List (Full Width Rows with Hairline Dividers) */
 .exploring-list {

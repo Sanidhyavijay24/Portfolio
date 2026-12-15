@@ -11,6 +11,7 @@
  */
 
 import { initProjectsFlowCanvas, ProjectsFlowEngine } from './canvas/projectsFlow';
+import { createSectionHeader } from './sectionHeader';
 
 export interface ProjectData {
   id: string;
@@ -32,6 +33,7 @@ export interface ProjectData {
   repoUrl?: string;
   liveUrl?: string;
   liveLabel?: string; // e.g. 'Live demo', 'IEEE paper'
+  metric?: string; // headline number shown on the card art window
   initialRotation: number; // degrees for dealt animation
 }
 
@@ -64,6 +66,7 @@ const PROJECTS_DATA: ProjectData[] = [
     repoUrl: 'https://github.com/Sanidhyavijay24/sqlD',
     liveUrl: 'https://sanidhyavijay24.github.io/sqlD/',
     liveLabel: 'Live showcase',
+    metric: '50/50 bad rewrites caught · 0 false accepts',
     initialRotation: -4
   },
   {
@@ -78,9 +81,9 @@ const PROJECTS_DATA: ProjectData[] = [
     primaryTech: 'TENSORFLOW',
     fullTech: ['TensorFlow', 'ONNX', 'scikit-learn', 'Bun / Hono', 'Render'],
     tags: ['TensorFlow', 'ONNX', 'PCA', 'Ensemble', 'Bun / Hono', 'Render'],
-    asciiImg: './ascii/aeroml.png',
+    asciiImg: './ascii/aeroml.webp',
     svgDiagram: './aeroml.svg',
-    architectureImg: './architecture/aeroml.png',
+    architectureImg: './architecture/aeroml.webp',
     previewImgs: ['./preview/aeroml_1.png', './preview/aeroml_2.png'],
     detailBullets: [
       'Trained a 3-seed TensorFlow ensemble on 6,000+ XFOIL-simulated airfoils to predict max L/D, max lift, and min drag across Reynolds and Mach conditions.',
@@ -94,6 +97,7 @@ const PROJECTS_DATA: ProjectData[] = [
     repoUrl: 'https://github.com/Sanidhyavijay24/AeroML',
     liveUrl: 'https://aeroml-xg8f.onrender.com/',
     liveLabel: 'Live demo',
+    metric: 'R² 0.91 · seconds, not minutes',
     initialRotation: 3
   },
   {
@@ -121,6 +125,7 @@ const PROJECTS_DATA: ProjectData[] = [
     ],
     liveUrl: 'https://ieeexplore.ieee.org/document/11496296',
     liveLabel: 'IEEE paper',
+    metric: '95% less bandwidth · <50 ms',
     initialRotation: -3
   },
   {
@@ -135,9 +140,9 @@ const PROJECTS_DATA: ProjectData[] = [
     primaryTech: 'PYTORCH',
     fullTech: ['PyTorch', 'PINNs', 'Navier-Stokes', '3D Wind Sim', 'CUDA'],
     tags: ['PyTorch', 'PINNs', 'SIREN', 'Autodiff', 'Navier-Stokes', '3D Wind Sim'],
-    asciiImg: './ascii/urbanpinn.png',
+    asciiImg: './ascii/urbanpinn.webp',
     svgDiagram: './urbanpinn.svg',
-    architectureImg: './architecture/urbanpinn.png',
+    architectureImg: './architecture/urbanpinn.webp',
     previewImgs: ['./preview/urbanpinn_1.png', './preview/urbanpinn_2.png'],
     detailBullets: [
       'Inputs: building geometry (CAD), city footprints, terrain, and inflow wind conditions define the domain and its boundary constraints.',
@@ -149,6 +154,7 @@ const PROJECTS_DATA: ProjectData[] = [
       'Provides rapid wind field estimation without expensive CFD simulations.'
     ],
     repoUrl: 'https://github.com/Sanidhyavijay24/UrbanPINN',
+    metric: '~1.2 km² · no CFD mesh',
     initialRotation: 4
   },
   {
@@ -162,9 +168,9 @@ const PROJECTS_DATA: ProjectData[] = [
     primaryTech: 'C / POSTGRES',
     fullTech: ['C', 'PostgreSQL', 'SQL Triggers', 'Temporal Database', 'System Architecture'],
     tags: ['C', 'PostgreSQL', 'Triggers', 'Node / Python / Go SDKs'],
-    asciiImg: './ascii/pgtime.png',
+    asciiImg: './ascii/pgtime.webp',
     svgDiagram: './pgtime.svg',
-    architectureImg: './architecture/pgtime.png',
+    architectureImg: './architecture/pgtime.webp',
     diagramCaption: 'FIG. 05 — write path: a C trigger on the base table captures the prior row version, assigns it a valid time range, and appends it to an immutable history table; a time-travel query interface reads across both without touching application logic.',
     previewImgs: ['./preview/pgtime_1.png', './preview/pgtime_2.png'],
     detailBullets: [
@@ -177,6 +183,7 @@ const PROJECTS_DATA: ProjectData[] = [
       'Append-only history means nothing is ever silently overwritten — useful anywhere reconstructing past state matters: debugging, audit trails, or recovering from a bad update without a full backup restore.'
     ],
     repoUrl: 'https://github.com/Sanidhyavijay24/PGTime',
+    metric: '1 attach() call · 0 app changes',
     initialRotation: -5
   },
   {
@@ -190,9 +197,9 @@ const PROJECTS_DATA: ProjectData[] = [
     primaryTech: 'PYTHON',
     fullTech: ['Python', 'LLM Tracing', 'Multi-Agent', 'Blame Algorithm', 'Observability'],
     tags: ['Python', 'Cascade-Weighted Blame', 'Execution Tracing', 'Multi-Agent'],
-    asciiImg: './ascii/traceback-ai.png',
+    asciiImg: './ascii/traceback-ai.webp',
     svgDiagram: './traceback-ai.svg',
-    architectureImg: './architecture/traceback-ai.png',
+    architectureImg: './architecture/traceback-ai.svg',
     previewImgs: ['./preview/tracebackai_1.png', './preview/tracebackai_2.png'],
     detailBullets: [
       'Cascade-weighted blame algorithm assigning failure responsibility across multi-agent execution graphs.',
@@ -224,22 +231,12 @@ export function buildProjectsDOM(section: HTMLElement): void {
   container.className = 'projects-container';
 
   // Section Header Block (Tag + Reseed Control)
-  const headerBlock = document.createElement('div');
-  headerBlock.className = 'projects-header-block';
-
-  const tag = document.createElement('div');
-  tag.className = 'projects-section-tag';
-  tag.textContent = '03 // PROJECTS';
-  headerBlock.appendChild(tag);
-
   const reseedBtn = document.createElement('button');
   reseedBtn.className = 'projects-reseed-btn';
   reseedBtn.id = 'projects-reseed-btn';
   reseedBtn.setAttribute('aria-label', 'Regenerate vector flow field background');
   reseedBtn.innerHTML = `reseed &#8635;`;
-  headerBlock.appendChild(reseedBtn);
-
-  container.appendChild(headerBlock);
+  container.appendChild(createSectionHeader('03 // PROJECTS', reseedBtn));
 
   // Cards Stage Grid
   const stage = document.createElement('div');
@@ -292,6 +289,7 @@ export function buildProjectsDOM(section: HTMLElement): void {
         [ ASCII ART PORTRAIT ]
       </div>
       ${proj.status === 'IN PROGRESS' ? '<div class="card-work-badge">WORKING ON IT</div>' : ''}
+      ${proj.metric ? `<div class="card-metric-badge">${proj.metric.replace(/</g, '&lt;')}</div>` : ''}
     `;
     card.appendChild(artWindow);
 
@@ -420,7 +418,7 @@ export function openProjectModal(projectId: string, section: HTMLElement): void 
   if (title) title.textContent = proj.title;
 
   if (diagramImg) {
-    const primaryArchSrc = proj.architectureImg || `/architecture/${proj.id}.png`;
+    const primaryArchSrc = proj.architectureImg || `./architecture/${proj.id}.webp`;
     diagramImg.src = primaryArchSrc;
     diagramImg.alt = `${proj.title} System Architecture Diagram`;
     // Fallback to SVG diagram if PNG is missing

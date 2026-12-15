@@ -51,15 +51,6 @@
 }
 
 /* Section tag */
-.intro-section-tag {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: rgba(245, 245, 247, 0.4);
-  text-transform: uppercase;
-  margin-bottom: 2.5rem;
-}
 
 /* Paragraph text */
 .intro-paragraph {
@@ -218,9 +209,6 @@
     gap: 1.5rem;
   }
 
-  .intro-section-tag {
-    margin-bottom: 1.5rem;
-  }
 
   .intro-paragraph {
     font-size: 15.5px;
@@ -273,4 +261,10 @@
     width: 160px !important;
     height: 160px !important;
   }
+}
+
+/* Shared section header spans all intro columns */
+.intro-content-grid > .intro-header-row {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
 }

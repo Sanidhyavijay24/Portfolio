@@ -36,15 +36,6 @@
 
 /* ─── Header Block ───────────────────────────────────────────────── */
 
-.experience-section-tag {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: #8A8A82;
-  text-transform: uppercase;
-  margin-bottom: 2.5rem;
-}
 
 /* ─── Two-Column Timeline Layout ─────────────────────────────────── */
 
@@ -293,5 +284,66 @@
 
   .secondary-desc {
     max-width: 100%;
+  }
+}
+
+/* ─── Metric Callouts ─────────────────────────────────────────── */
+.role-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 14px 0;
+}
+
+.role-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 132px;
+  padding: 9px 14px 10px 12px;
+  border-left: 1px solid rgba(242, 240, 234, 0.55);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0));
+}
+
+.role-highlight-value {
+  font-family: var(--font-section);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #F2F0EA;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.role-highlight-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #8A8A82;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.role-highlights {
+  transition: opacity 0.5s ease, transform 0.5s var(--ease-out-expo);
+}
+
+.experience-section.anim-pending .role-highlights {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@media (max-width: 768px) {
+  .role-highlight {
+    min-width: 0;
+    flex: 1 1 30%;
+    padding: 8px 10px;
+  }
+
+  .role-highlight-value {
+    font-size: 18px;
+  }
+
+  .role-highlight-label {
+    font-size: 9px;
   }
 }
