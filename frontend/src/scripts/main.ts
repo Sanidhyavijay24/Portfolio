@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Projects Section (stamp wall & field journal)
   initProjectsSection(lenis);
 
-  // Initialize Currently Exploring Section (quiet status list & entrance animation)
+  // Initialize Currently Exploring Section (latent space map)
   initExploringSection();
 
   // Initialize Recognition Section (Publication & Kaggle credentials)

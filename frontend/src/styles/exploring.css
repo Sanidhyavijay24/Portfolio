@@ -1,9 +1,11 @@
 /**
  * @file exploring.css
- * @description Styles for Section 04 // CURRENTLY EXPLORING vertical status list
+ * @description Styles for Section 04 // CURRENTLY EXPLORING: the latent space map,
+ * its info panel and readout, and the topic legend underneath.
  */
 
 .exploring-section {
+  --accent: #C9412A;
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -13,174 +15,277 @@
   box-sizing: border-box;
 }
 
-.exploring-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
 .exploring-container {
   position: relative;
-  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
   width: 100%;
 }
 
-/* Header Row */
+.exploring-intro {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #8A8A82;
+  letter-spacing: 0.04em;
+  margin: 18px 0 28px;
+}
 
+/* ─── Map ────────────────────────────────────────────────────────── */
 
+.latent-map {
+  position: relative;
+  height: clamp(460px, 62vh, 640px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  background: #070708;
+  overflow: hidden;
+}
 
-/* Vertical List (Full Width Rows with Hairline Dividers) */
-.exploring-list {
-  display: flex;
-  flex-direction: column;
+.latent-canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: manipulation;
 }
 
-.exploring-row {
-  display: grid;
-  grid-template-columns: 140px 56px 1fr;
-  gap: 24px;
-  align-items: start;
-  padding: 32px 0;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+.latent-axis {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #4d4d48;
+  pointer-events: none;
 }
 
-.exploring-row.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.latent-axis-y {
+  left: 18px;
+  top: 16px;
 }
 
-/* Left Status Block */
-.exploring-status-block {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-top: 6px;
+.latent-axis-x {
+  right: 18px;
+  bottom: 16px;
 }
 
-.exploring-status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #8A8A82;
-  opacity: 0.5;
-  flex-shrink: 0;
-}
-
-/* Active Status: Soft opacity breathe (~2.5s cycle, low amplitude, no glow/blur) */
-.exploring-status-dot.is-active {
-  background: #F2F0EA;
-  opacity: 0.35;
-  animation: activeBreathe 2.5s ease-in-out infinite;
-}
-
-@keyframes activeBreathe {
-  0%, 100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.95;
-  }
-}
-
-.exploring-status-label {
+.latent-readout {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 500;
   color: #8A8A82;
-  letter-spacing: 0.08em;
-  text-transform: lowercase;
+  pointer-events: none;
 }
 
-/* Specimen Icon Box */
-.exploring-icon-box {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.latent-readout b {
   color: #F2F0EA;
-  opacity: 0.45;
-  transition: opacity 0.25s ease;
+  font-weight: 500;
 }
 
-.exploring-icon-box svg {
-  width: 32px;
-  height: 32px;
+/* ─── Info panel ─────────────────────────────────────────────────── */
+
+.latent-stage {
+  position: relative;
+}
+
+.latent-panel {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 320px;
+  max-height: calc(100% - 36px);
+  overflow-y: auto;
+  padding: 22px 22px 20px;
+  background: rgba(8, 8, 10, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  backdrop-filter: blur(6px);
+}
+
+.latent-panel-label {
   display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: #8A8A82;
 }
 
-.exploring-row:hover .exploring-icon-box {
-  opacity: 0.95;
-}
-
-/* Content Column (Title & Description) */
-.exploring-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.exploring-title {
-  font-family: var(--font-section);
+.latent-panel-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
   font-size: 23px;
-  font-weight: 600;
-  color: #F2F0EA;
-  margin: 0 0 8px 0;
-  line-height: 1.25;
-  letter-spacing: 0.01em;
-  transition: color 0.2s ease;
+  line-height: 1.15;
+  margin: 12px 0 10px;
 }
 
-.exploring-row:hover .exploring-title {
-  color: #FFFFFF;
+.latent-status {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3px 7px;
+  margin-bottom: 14px;
 }
 
-.exploring-desc {
-  font-family: var(--font-body);
+.latent-panel-desc {
   font-size: 13.5px;
-  color: #C9C7BE;
   line-height: 1.6;
-  margin: 0;
-  max-width: 840px;
+  color: #c2c0b9;
 }
 
-/* Responsive Single-Column Collapse for Mobile Screens */
-@media (max-width: 768px) {
+.latent-panel-hint {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  color: #8A8A82;
+  margin-top: 14px;
+}
+
+.latent-ideas {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.9;
+  color: #c2c0b9;
+}
+
+.latent-ideas li::before {
+  content: '○ ';
+  color: var(--accent);
+}
+
+.latent-back {
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #F2F0EA;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  padding: 6px 11px;
+  cursor: pointer;
+}
+
+.latent-back:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ─── Legend ─────────────────────────────────────────────────────── */
+
+.latent-legend {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.latent-key {
+  display: grid;
+  grid-template-columns: 8px auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  row-gap: 4px;
+  align-items: center;
+  text-align: left;
+  padding: 11px 12px;
+  font-family: var(--font-mono);
+  color: #F2F0EA;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.latent-key:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.latent-key[aria-pressed='true'] {
+  border-color: #F2F0EA;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.latent-key:focus-visible,
+.latent-back:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.latent-key-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F2F0EA;
+}
+
+.latent-key-code {
+  font-size: 11px;
+  color: #8A8A82;
+}
+
+.latent-key-name {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.latent-key-status {
+  grid-column: 2 / 4;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b6b66;
+}
+
+.latent-key.is-placeholder {
+  border-style: dashed;
+}
+
+.latent-key.is-placeholder .latent-key-dot {
+  background: transparent;
+  border: 1px solid var(--accent);
+}
+
+.latent-key.is-placeholder .latent-key-name {
+  color: #8A8A82;
+}
+
+/* ─── Narrow screens ─────────────────────────────────────────────── */
+
+@media (max-width: 880px) {
   .exploring-section {
     padding: 60px 20px;
   }
 
-  .exploring-row {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 24px 0;
+  .latent-map {
+    height: 420px;
   }
 
-  .exploring-icon-box {
-    margin-bottom: 4px;
-  }
-}
-
-/* Respect Prefers-Reduced-Motion */
-@media (prefers-reduced-motion: reduce) {
-  .exploring-row {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .latent-axis-y {
+    display: none;
   }
 
-  .exploring-status-dot.is-active {
-    animation: none !important;
-    opacity: 0.7 !important;
+  /* The panel moves under the map so it never covers the clusters */
+  .latent-panel {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-top: 12px;
+    background: #08080a;
+    backdrop-filter: none;
+  }
+
+  .latent-legend {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

@@ -1,180 +1,226 @@
-import { ExploringAutomataEngine } from './canvas/exploringAutomata';
+/**
+ * @file exploring.ts
+ * @description Currently Exploring section (04): topics drawn as clusters in a 2D latent
+ * space (canvas/latentMap.ts), with an info panel and a legend row that doubles as the
+ * keyboard and touch way in. Placeholder entries render as unexplored regions until filled in.
+ * @module frontend/scripts
+ */
+
+import { LatentMap, type LatentCluster } from './canvas/latentMap';
+import { createSectionHeader } from './sectionHeader';
 import { observeVisibility } from './visibility';
 
-export interface ExploringItem {
+export interface ExploringTopic {
   id: string;
-  title: string;
-  status: 'researching' | 'building' | 'active';
-  description: string;
-  svgIcon: string;
+  code: string;
+  /** A placeholder has no text fields; its landmarks are ideas not started yet. */
+  placeholder?: boolean;
+  title?: string;
+  status?: 'researching' | 'building' | 'active';
+  description?: string;
+  /** Sub-concepts labelled inside the cluster when zoomed in. */
+  landmarks?: string[];
+  /** Cluster centre and spread in map coordinates (0..1). The info panel covers the top right. */
+  pos: { x: number; y: number; sx: number; sy: number };
+  points: number;
 }
 
-export const EXPLORING_ITEMS: ExploringItem[] = [
+export const EXPLORING_TOPICS: ExploringTopic[] = [
   {
-    id: 'circuit-discovery',
-    title: 'Circuit discovery in a tiny transformer',
+    id: 'tabular_foundation_models',
+    code: '01',
+    title: 'Tabular foundation models',
     status: 'researching',
-    description: "Training a small transformer to 'grok' (a + b) mod 113, then reverse-engineering the circuit it actually learned, using TransformerLens.",
-    // Specimen 1: Modular-arithmetic clock face (circle with tick marks & radial nodes for mod 113)
-    svgIcon: `
-      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="18" cy="18" r="13" stroke-dasharray="2 2" />
-        <circle cx="18" cy="5" r="1.5" fill="currentColor" />
-        <circle cx="29.26" cy="11.5" r="1.5" fill="currentColor" />
-        <circle cx="29.26" cy="24.5" r="1.5" fill="currentColor" />
-        <circle cx="18" cy="31" r="1.5" fill="currentColor" />
-        <circle cx="6.74" cy="24.5" r="1.5" fill="currentColor" />
-        <circle cx="6.74" cy="11.5" r="1.5" fill="currentColor" />
-        <path d="M18 18 L18 5 M18 18 L29.26 11.5 M18 18 L6.74 24.5" stroke-opacity="0.6" />
-        <circle cx="18" cy="18" r="2" fill="currentColor" />
-      </svg>
-    `
+    description: 'Testing in-context models like TabPFN and KumoRFM against tuned XGBoost on Kaggle Playground datasets: where a model that never trains on the task keeps up, and where gradient boosting still wins.',
+    landmarks: ['TabPFN', 'KumoRFM', 'in-context learning', 'synthetic priors', 'XGBoost baseline'],
+    pos: { x: 0.18, y: 0.3, sx: 0.07, sy: 0.055 },
+    points: 420
   },
   {
-    id: 'research-agent',
+    id: 'research_agent',
+    code: '02',
     title: 'An autonomous ML research agent',
     status: 'building',
-    description: 'An agent harness that turns a Kaggle competition into structured, evidence-driven experimentation — reproducible baselines, hypothesis-driven improvements, ensembles under a compute budget. First target: Kaggle Playground Series S6E7.',
-    // Specimen 2: Single-line looping arrow / iterative refresh cycle icon
-    svgIcon: `
-      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M 18 7 C 24.075 7 29 11.925 29 18 C 29 24.075 24.075 29 18 29 C 13.2 29 9.1 25.9 7.6 21.5" />
-        <path d="M 7.6 21.5 L 5 25 M 7.6 21.5 L 12 23" />
-        <path d="M 18 7 C 14.5 7 11.4 8.6 9.4 11.2" />
-        <circle cx="18" cy="18" r="3" stroke-dasharray="1.5 1.5" />
-      </svg>
-    `
+    description: 'An agent harness that turns a Kaggle competition into structured, evidence-driven experimentation: reproducible baselines, hypothesis-driven improvements, ensembles under a compute budget. First target: Kaggle Playground Series S6E7.',
+    landmarks: ['reproducible baselines', 'hypotheses', 'ensembles', 'compute budget', 'Playground S6E7'],
+    pos: { x: 0.44, y: 0.38, sx: 0.06, sy: 0.08 },
+    points: 360
   },
   {
-    id: 'esa-unlearning',
-    title: 'ESA machine unlearning challenge',
+    id: 'llm_evals',
+    code: '03',
+    title: 'When to trust an LLM judge',
+    status: 'building',
+    description: 'A test bench that puts LLM judges next to deterministic checks on tasks with known answers, to map where judges drift, disagree with themselves, or accept outputs that are confidently wrong.',
+    landmarks: ['LLM-as-judge', 'calibration', 'self-consistency', 'deterministic checks', 'counterexamples'],
+    pos: { x: 0.25, y: 0.71, sx: 0.08, sy: 0.05 },
+    points: 380
+  },
+  {
+    id: 'model_quantization',
+    code: '04',
+    title: 'Quantizing models for the edge',
     status: 'active',
-    description: "Competing in a Kaggle challenge on 'neural debris removal' — running pruning, masked-loss, and real astronomical streak data experiments to de-poison a RetinaNet detector.",
-    // Specimen 3: Satellite silhouette with solar arrays & scattered angular debris fragments
-    svgIcon: `
-      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Central Satellite Body & Wings -->
-        <rect x="14" y="14" width="8" height="8" rx="1" />
-        <path d="M6 18 L14 18 M22 18 L30 18" />
-        <path d="M6 15 L6 21 M30 15 L30 21" />
-        <!-- Debris fragments -->
-        <path d="M9 8 L11 7 L10 10 Z" fill="currentColor" fill-opacity="0.4" />
-        <path d="M26 9 L28 10 L25 12 Z" fill="currentColor" fill-opacity="0.4" />
-        <path d="M24 26 L27 27 L25 29 Z" fill="currentColor" fill-opacity="0.4" />
-        <circle cx="10" cy="27" r="1" fill="currentColor" />
-      </svg>
-    `
+    description: 'Taking small vision and tabular models down to INT8 and 4-bit with ONNX Runtime and TensorRT, and measuring how much accuracy each step costs against the latency and memory it saves on small devices.',
+    landmarks: ['INT8', '4-bit weights', 'ONNX Runtime', 'TensorRT', 'accuracy vs latency'],
+    pos: { x: 0.53, y: 0.75, sx: 0.05, sy: 0.05 },
+    points: 280
+  },
+  {
+    id: 'unexplored',
+    code: '05',
+    placeholder: true,
+    landmarks: [
+      'time-series foundation models',
+      'verifier-guided agents',
+      'conformal prediction',
+      'code-switched speech',
+      'text-to-SQL evals',
+      'neural operators',
+      'LLM latency',
+      'rerankers'
+    ],
+    pos: { x: 0.82, y: 0.77, sx: 0.065, sy: 0.06 },
+    points: 170
   }
 ];
+
+/** Both clusters grew out of Kaggle work, so a trail of points joins them. */
+const BRIDGE: [number, number] = [0, 1];
+
+function panelHTML(t: ExploringTopic | null): string {
+  if (!t) {
+    return `
+      <span class="latent-panel-label">LATENT SPACE</span>
+      <p class="latent-panel-hint">The dense clusters are what I'm working on now. The faint red region holds ideas I haven't started yet.</p>
+      <p class="latent-panel-hint">Click a cluster, or pick one below.</p>`;
+  }
+  if (t.placeholder) {
+    return `
+      <span class="latent-panel-label">REGION ${t.code} · UNEXPLORED</span>
+      <h3 class="latent-panel-title">Ideas I haven't started</h3>
+      <p class="latent-panel-desc">Topics queued up for later. One of them becomes the next cluster.</p>
+      <ul class="latent-ideas">${(t.landmarks ?? []).map((l) => `<li>${l}</li>`).join('')}</ul>
+      <button type="button" class="latent-back" data-back>← full map</button>`;
+  }
+  return `
+    <span class="latent-panel-label">CLUSTER ${t.code}</span>
+    <h3 class="latent-panel-title">${t.title}</h3>
+    <span class="latent-status">${t.status}</span>
+    <p class="latent-panel-desc">${t.description}</p>
+    <button type="button" class="latent-back" data-back>← full map</button>`;
+}
 
 export function initExploringSection(): void {
   const section = document.getElementById('exploring-section');
   if (!section) return;
-
-  // Clear & Build DOM Structure
   section.innerHTML = '';
-
-  // Background Canvas: Cellular Automata Grid
-  const canvas = document.createElement('canvas');
-  canvas.id = 'exploring-canvas';
-  canvas.className = 'exploring-canvas';
-  section.appendChild(canvas);
-
-  const engine = new ExploringAutomataEngine(canvas);
-
-  const handleResize = () => {
-    engine.resize(section.clientWidth, section.clientHeight);
-  };
-  window.addEventListener('resize', handleResize);
-  handleResize();
-
-  // Animation loop, paused while the section is off-screen
-  let visible = true;
-  let rafId = 0;
-  function animLoop(time: number) {
-    engine.render(time);
-    rafId = visible ? requestAnimationFrame(animLoop) : 0;
-  }
-  rafId = requestAnimationFrame(animLoop);
-  observeVisibility(section, (v) => {
-    visible = v;
-    if (v && !rafId) rafId = requestAnimationFrame(animLoop);
-  });
 
   const container = document.createElement('div');
   container.className = 'exploring-container';
+  container.appendChild(createSectionHeader('04 // CURRENTLY EXPLORING'));
 
-  // Header Row
-  const headerRow = document.createElement('div');
-  headerRow.className = 'section-header-row';
-  headerRow.innerHTML = `
-    <span class="section-header-tag">[ 04 // CURRENTLY EXPLORING ]</span>
-    <div class="section-header-line"></div>
-  `;
-  container.appendChild(headerRow);
+  const intro = document.createElement('p');
+  intro.className = 'exploring-intro';
+  intro.textContent = "everything I'm reading and building, embedded in two dimensions. move the probe around; click a cluster to zoom in.";
+  container.appendChild(intro);
 
-  // Vertical List Container
-  const list = document.createElement('div');
-  list.className = 'exploring-list';
+  const map = document.createElement('div');
+  map.className = 'latent-map';
+  map.innerHTML = `
+    <canvas class="latent-canvas" aria-hidden="true"></canvas>
+    <span class="latent-axis latent-axis-y" aria-hidden="true">UMAP-2 ↑</span>
+    <span class="latent-axis latent-axis-x" aria-hidden="true">UMAP-1 →</span>
+    <div class="latent-readout" aria-hidden="true"></div>`;
+  // The panel sits beside the map (not inside it) so narrow screens can drop it underneath
+  const stage = document.createElement('div');
+  stage.className = 'latent-stage';
+  const panel = document.createElement('aside');
+  panel.className = 'latent-panel';
+  panel.setAttribute('aria-live', 'polite');
+  stage.append(map, panel);
+  container.appendChild(stage);
 
-  EXPLORING_ITEMS.forEach((item) => {
-    const row = document.createElement('div');
-    row.className = 'exploring-row';
-    row.setAttribute('data-id', item.id);
-
-    const isActive = item.status === 'active';
-
-    row.innerHTML = `
-      <!-- Left Status Block -->
-      <div class="exploring-status-block">
-        <span class="exploring-status-dot ${isActive ? 'is-active' : ''}"></span>
-        <span class="exploring-status-label">${item.status}</span>
-      </div>
-
-      <!-- Specimen Icon Box -->
-      <div class="exploring-icon-box" title="${item.title}">
-        ${item.svgIcon}
-      </div>
-
-      <!-- Content Column (Title & Description) -->
-      <div class="exploring-content">
-        <h3 class="exploring-title">${item.title}</h3>
-        <p class="exploring-desc">${item.description}</p>
-      </div>
-    `;
-
-    list.appendChild(row);
-  });
-
-  container.appendChild(list);
+  const legend = document.createElement('div');
+  legend.className = 'latent-legend';
+  legend.setAttribute('role', 'group');
+  legend.setAttribute('aria-label', 'Topics');
+  legend.innerHTML = EXPLORING_TOPICS.map((t, i) => `
+    <button type="button" class="latent-key${t.placeholder ? ' is-placeholder' : ''}" data-index="${i}" aria-pressed="false">
+      <span class="latent-key-dot" aria-hidden="true"></span>
+      <span class="latent-key-code">${t.code}</span>
+      <span class="latent-key-name">${t.placeholder ? 'unexplored' : t.id}</span>
+      <span class="latent-key-status">${t.placeholder ? `${t.landmarks?.length ?? 0} ideas` : t.status}</span>
+    </button>`).join('');
+  container.appendChild(legend);
   section.appendChild(container);
 
-  // One-time Entrance Animation via IntersectionObserver (~0.25 threshold, unobserve after firing)
-  const rows = section.querySelectorAll('.exploring-row');
+  const canvas = map.querySelector('canvas') as HTMLCanvasElement;
+  const readout = map.querySelector('.latent-readout') as HTMLElement;
 
-  // Check prefers-reduced-motion
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clusters: LatentCluster[] = EXPLORING_TOPICS.map((t) => ({
+    label: t.placeholder ? `unexplored · ${t.code}` : t.id,
+    x: t.pos.x,
+    y: t.pos.y,
+    sx: t.pos.sx,
+    sy: t.pos.sy,
+    points: t.points,
+    placeholder: !!t.placeholder,
+    landmarks: t.landmarks ?? []
+  }));
 
-  if (prefersReducedMotion) {
-    rows.forEach((r) => r.classList.add('is-visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          rows.forEach((r, idx) => {
-            setTimeout(() => {
-              r.classList.add('is-visible');
-            }, idx * 120);
-          });
-          obs.unobserve(entry.target);
-        }
+  let lastReadout = '';
+  const engine = new LatentMap(canvas, clusters, {
+    bridge: BRIDGE,
+    onSelect: (i) => {
+      panel.innerHTML = panelHTML(i >= 0 ? EXPLORING_TOPICS[i] : null);
+      legend.querySelectorAll<HTMLElement>('.latent-key').forEach((k) => {
+        k.setAttribute('aria-pressed', String(Number(k.dataset.index) === i));
       });
     },
-    { threshold: 0.25 }
-  );
+    onReadout: (html) => {
+      if (html !== lastReadout) readout.innerHTML = lastReadout = html;
+    }
+  });
+  panel.innerHTML = panelHTML(null);
 
-  observer.observe(section);
+  legend.addEventListener('click', (e) => {
+    const key = (e.target as HTMLElement).closest<HTMLElement>('.latent-key');
+    if (!key) return;
+    const i = Number(key.dataset.index);
+    engine.select(key.getAttribute('aria-pressed') === 'true' ? -1 : i);
+  });
+  panel.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-back]')) engine.select(-1);
+  });
+  section.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') engine.select(-1);
+  });
+
+  new ResizeObserver(() => engine.resize(map.clientWidth, map.clientHeight)).observe(map);
+  engine.resize(map.clientWidth, map.clientHeight);
+
+  // Render loop, paused while the section is off-screen
+  let visible = false;
+  let rafId = 0;
+  const loop = (now: number): void => {
+    engine.render(now);
+    rafId = visible ? requestAnimationFrame(loop) : 0;
+  };
+  observeVisibility(section, (v) => {
+    visible = v;
+    if (v && !rafId) rafId = requestAnimationFrame(loop);
+  });
+
+  // The fitting animation starts once the map is properly in view
+  const fitObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((en) => en.isIntersecting)) {
+        fitObserver.disconnect();
+        engine.fit();
+      }
+    },
+    { threshold: 0.35 }
+  );
+  fitObserver.observe(map);
 }
