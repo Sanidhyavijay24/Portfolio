@@ -56,6 +56,15 @@ document.addEventListener('DOMContentLoaded', () => {
     stipple.setMouse(x, y);
   });
 
+  // One-off entrance: the stipple grows out of its two corners, the waves draw in from the
+  // left, then the networks fade up. Timed to land just after the header stagger.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let introStart = -1;
+  const ramp = (elapsed: number, start: number, length: number): number => {
+    const t = Math.min(1, Math.max(0, (elapsed - start) / length));
+    return 1 - Math.pow(1 - t, 3);
+  };
+
   // Main 60FPS Canvas Render Loop
   function renderLoop(time: number) {
     if (!ctx) return;
@@ -67,14 +76,38 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, width, height);
 
+    if (introStart < 0) introStart = time;
+    const elapsed = reduceMotion ? Infinity : time - introStart;
+    const entering = elapsed < 1700;
+
     // Layer 1: Stipple Granular Dither Noise
+    ctx.save();
+    if (entering) {
+      const r = ramp(elapsed, 0, 1500) * Math.hypot(width * 0.6, height * 0.8);
+      ctx.beginPath();
+      ctx.arc(0, height, r, 0, Math.PI * 2);
+      ctx.moveTo(width + r, 0);
+      ctx.arc(width, 0, r, 0, Math.PI * 2);
+      ctx.clip();
+    }
     stipple.render(time);
+    ctx.restore();
 
     // Layer 2: Dynamic Mathematical Wave Trajectories
+    ctx.save();
+    if (entering) {
+      ctx.beginPath();
+      ctx.rect(0, 0, ramp(elapsed, 250, 1300) * width, height);
+      ctx.clip();
+    }
     wave.render(time);
+    ctx.restore();
 
     // Layer 3: Interactive Neural Network Graphs
+    ctx.save();
+    if (entering) ctx.globalAlpha = ramp(elapsed, 800, 800);
     neuralGraph.render(time);
+    ctx.restore();
 
     heroRafId = heroVisible ? requestAnimationFrame(renderLoop) : 0;
   }

@@ -67,6 +67,20 @@ export function initAnimations(): Lenis {
     delay: 0.5
   });
 
+  // Formula cards come into focus once the hero canvas has started drawing in.
+  // Only opacity and filter are tweened, since the cards' CSS transition owns transform.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.from('.formula-card', {
+      opacity: 0,
+      filter: 'blur(6px)',
+      duration: 0.9,
+      ease: 'power2.out',
+      stagger: 0.12,
+      delay: 0.7,
+      clearProps: 'filter'
+    });
+  }
+
   // 4. Formula Interactive Hover Ripple
   document.querySelectorAll('.formula-card').forEach(card => {
     card.addEventListener('mouseenter', () => {
