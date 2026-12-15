@@ -1,30 +1,24 @@
 /**
  * @file projects.css
- * @description Styles for the Projects section (03 // PROJECTS) —
- * Tall ticket-style project cards in a fixed row, dealt-card entrance animation,
- * interactive centered expanded popup with dimmed background, and responsive mobile layout.
+ * @description Styles for the Projects section (03 // PROJECTS):
+ * a wall of perforated stamps pasted at slight angles, and the field journal
+ * overlay that opens from a stamp (two-page spread on wide screens, swipeable
+ * single page on narrow ones).
  */
 
 /* ─── Section Container ──────────────────────────────────────────── */
 
 .projects-section {
+  --paper: #EFEBE2;
+  --accent: #C9412A;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-hand: 'Caveat', cursive;
   position: relative;
   width: 100%;
   background-color: #08080a;
   padding: 5rem max(48px, 6%);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
-}
-
-/* Background Flow Canvas sits behind cards */
-.projects-flow-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
 }
 
 .projects-container {
@@ -34,11 +28,7 @@
   z-index: 2;
 }
 
-/* ─── Header Block ───────────────────────────────────────────────── */
-
-
-
-/* Unobtrusive Regenerate Control */
+/* Re-paste control (sits in the section header row) */
 .projects-reseed-btn {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -68,627 +58,1041 @@
   outline-offset: 2px;
 }
 
-/* ─── Cards Stage & Row Grid ─────────────────────────────────────── */
+.projects-intro {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #8A8A82;
+  letter-spacing: 0.04em;
+  margin: 18px 0 34px;
+}
 
-.projects-cards-stage {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+/* ─── The Wall ───────────────────────────────────────────────────── */
+
+/* Positions are fractions of the wall width (--xf, --yf, --wf) so the
+   collage keeps its composition as the container narrows. */
+.stamp-wall {
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 1176 / 700;
+}
+
+.stamp-wrap {
+  --sw: calc(var(--wf) * 100cqw);
+  position: absolute;
+  left: calc(var(--xf) * 100%);
+  top: calc(var(--yf) * 100cqw);
+  width: var(--sw);
+  height: calc(var(--sw) * var(--ar));
+  font-size: calc(var(--sw) / 30);
+  transform: translate(var(--jx, 0px), var(--jy, 0px)) rotate(var(--rot));
+  transition: transform 0.45s var(--ease-out-expo), filter 0.45s var(--ease-out-expo), opacity 0.3s ease;
+  filter: drop-shadow(0 0.5em 0.7em rgba(0, 0, 0, 0.55)) drop-shadow(0 0.1em 0.15em rgba(0, 0, 0, 0.4));
+  cursor: pointer;
+  outline: none;
+}
+
+.stamp-wall:hover .stamp-wrap:not(:hover):not(:focus-visible) {
+  opacity: 0.55;
+}
+
+.stamp-wrap:hover,
+.stamp-wrap:focus-visible {
+  z-index: 30;
+  transform: translate(var(--jx, 0px), calc(var(--jy, 0px) - 10px)) rotate(0deg) scale(1.05);
+  filter: drop-shadow(0 1.6em 1.6em rgba(0, 0, 0, 0.65)) drop-shadow(0 0.2em 0.3em rgba(0, 0, 0, 0.4));
+}
+
+.stamp-wrap.is-open {
+  visibility: hidden;
+}
+
+.stamp-hover-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -2.6em;
+  transform: translate(-50%, -4px);
+  font-family: var(--font-mono);
+  font-size: max(10px, 0.75em);
+  letter-spacing: 0.14em;
+  color: #F2F0EA;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.stamp-wrap:hover .stamp-hover-tag,
+.stamp-wrap:focus-visible .stamp-hover-tag {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Paste-in entrance: stamps drop onto the wall one after another */
+.stamp-wall .stamp-wrap,
+.stamp-wall .stamp-air-label,
+.stamp-wall .stamp-wall-note {
+  animation: stamp-paste 0.7s var(--ease-out-expo) both;
+  animation-delay: var(--d, 600ms);
+}
+
+.stamp-wall.anim-pending .stamp-wrap,
+.stamp-wall.anim-pending .stamp-air-label,
+.stamp-wall.anim-pending .stamp-wall-note {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes stamp-paste {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+    scale: 1.08;
+  }
+}
+
+/* ─── Stamp Body ─────────────────────────────────────────────────── */
+
+/* Perforated edge: a dot grid punched out of the border, solid in the middle.
+   Shadows go on the wrapper as drop-shadow because the mask clips box-shadow. */
+.stamp {
+  --r: 0.36em;
+  --g: 1em;
+  position: absolute;
+  inset: 0;
+  padding: 0.9em;
+  background: var(--paper);
+  -webkit-mask:
+    radial-gradient(var(--r) at 50% 50%, #0000 97%, #000) calc(var(--g) / -2) calc(var(--g) / -2) / var(--g) var(--g) round,
+    linear-gradient(#000 0 0) center / calc(100% - var(--g)) calc(100% - var(--g)) no-repeat;
+  mask:
+    radial-gradient(var(--r) at 50% 50%, #0000 97%, #000) calc(var(--g) / -2) calc(var(--g) / -2) / var(--g) var(--g) round,
+    linear-gradient(#000 0 0) center / calc(100% - var(--g)) calc(100% - var(--g)) no-repeat;
+}
+
+.stamp-grain {
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  mix-blend-mode: multiply;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.stamp-face {
   position: relative;
   width: 100%;
-  align-items: stretch;
-  transition: opacity 0.3s ease, filter 0.3s ease;
+  height: 100%;
+  overflow: hidden;
 }
 
-/* When a card is expanded, non-active cards dim to ~35% opacity */
-.projects-cards-stage.has-expanded .project-card:not(.is-expanded) {
-  opacity: 0.35;
-  filter: grayscale(0.4);
-  cursor: pointer;
+.stamp-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.projects-cards-stage.has-expanded .project-card:not(.is-expanded):hover {
-  opacity: 0.65;
-  filter: grayscale(0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+.stamp-scene .f1 { fill: var(--c1); }
+.stamp-scene .f2 { fill: var(--c2); }
+.stamp-scene .f3 { fill: var(--c3); }
+.stamp-scene .fi { fill: var(--ink); }
+.stamp-scene .si { stroke: var(--ink); fill: none; }
+.stamp-scene .s3 { stroke: var(--c3); fill: none; }
+.stamp-scene .sa { stroke: var(--accent); fill: none; }
+
+/* Template: side bands (after the 1973 Nepal issue) */
+.tpl-band .stamp-face {
+  display: grid;
+  grid-template-columns: 17% 1fr 17%;
+  background: var(--band);
+  color: var(--bandText);
 }
 
-/* ─── Ticket-Style Card (Collapsed State) ────────────────────────── */
+.stamp-band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6em 0 0.7em;
+  min-height: 0;
+}
 
-.project-card {
+.stamp-band-code {
+  font-family: var(--font-mono);
+  font-size: 0.62em;
+  letter-spacing: 0.08em;
+}
+
+.stamp-vname {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-header);
+  font-size: 2.7em;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.stamp-vsub {
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 0.58em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.stamp-denom {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 1.55em;
+  line-height: 0.9;
+  text-align: center;
+}
+
+.stamp-denom small,
+.stamp-denom-over small,
+.stamp-p-denom small {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.36em;
+  letter-spacing: 0.1em;
+  margin-top: 0.3em;
+  text-transform: uppercase;
+}
+
+.stamp-scene-box {
   position: relative;
-  background: rgba(18, 20, 26, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-  padding: 20px 18px 12px 18px;
+  overflow: hidden;
+}
+
+.stamp-scene-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.55em;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+/* Template: name in the paper margin (after the 2001 Kazakhstan issue) */
+.tpl-margin .stamp-face {
+  display: grid;
+  grid-template-columns: 2.1em 1fr;
+  grid-template-rows: 1fr 1.7em;
+  background: var(--paper);
+  color: var(--band);
+}
+
+.stamp-mname {
+  grid-row: 1 / 3;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 580px;
-  cursor: pointer;
-  user-select: none;
-  outline: none;
-  transition: border-color 0.25s ease, transform 0.25s ease, opacity 0.3s ease, filter 0.3s ease;
+  align-items: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 0.2em 0;
 }
 
-.project-card:hover {
-  border-color: rgba(255, 255, 255, 0.32);
+.stamp-mname .big {
+  font-family: var(--font-header);
+  font-size: 2.1em;
+  letter-spacing: 0.06em;
+  line-height: 1;
 }
 
-.project-card:focus-visible {
-  border-color: #F2F0EA;
-  outline: 2px solid rgba(255, 255, 255, 0.4);
-  outline-offset: 2px;
+.stamp-mname .small {
+  font-family: var(--font-mono);
+  font-size: 0.55em;
+  letter-spacing: 0.16em;
 }
 
-/* Card Header Bar */
-.card-header-bar {
+.tpl-margin .stamp-scene-box {
+  margin-left: 0.4em;
+}
+
+.stamp-denom-over {
+  position: absolute;
+  top: 0.35em;
+  right: 0.5em;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 2.2em;
+  line-height: 0.9;
+  color: var(--ink);
+  text-align: right;
+}
+
+.stamp-mfoot {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-left: 0.4em;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  color: #8A8A82;
-  letter-spacing: 0.05em;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
-  margin-bottom: 14px;
-}
-
-.card-header-tag {
-  color: #A8A69E;
-}
-
-.card-header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.card-github-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #F2F0EA;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  box-shadow: 0 0 8px rgba(242, 240, 234, 0.15);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
-}
-
-.card-github-btn:hover {
-  transform: scale(1.1);
-  background: #F2F0EA;
-  color: #0E0F14;
-  border-color: #FFFFFF;
-  box-shadow: 0 0 14px rgba(242, 240, 234, 0.45);
-}
-
-.card-sparkle-icon {
-  width: 14px;
-  height: 14px;
-  fill: #F2F0EA;
-  flex-shrink: 0;
-}
-
-/* Title Block */
-.card-title-block {
-  margin-bottom: 14px;
-}
-
-.card-subtitle {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 600;
-  color: #8A8A82;
-  letter-spacing: 0.08em;
+  font-size: 0.6em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin-bottom: 6px;
-  display: block;
 }
 
-.card-title {
-  font-family: var(--font-section);
-  font-size: 21px;
-  font-weight: 700;
-  color: #F2F0EA;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
-  transition: color 0.2s ease;
+/* Template: flat poster (after the museum posters and bookmarks) */
+.tpl-poster .stamp-face {
+  background: linear-gradient(var(--sky), var(--c1));
+  color: var(--ink);
 }
 
-.project-card:hover .card-title {
-  color: #FFFFFF;
-}
-
-/* Art Window Slot (ASCII Art Portrait Image Slot) */
-.card-art-window {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: #0A0A0A;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
-  overflow: hidden;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card-ascii-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Collapsed Card Work Badge (Creative WORKING ON IT tag) */
-.card-work-badge {
+.stamp-p-top {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  background: rgba(14, 15, 20, 0.9);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-radius: 3px;
-  padding: 5px 12px;
+  top: 0.8em;
+  left: 0.9em;
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: #F2F0EA;
+  font-size: 0.58em;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
-  pointer-events: none;
-  z-index: 5;
 }
 
-/* Body Text (Shifted down for balanced vertical centering) */
-.card-body-text {
-  font-size: 12.5px;
-  color: #C9C7BE;
-  line-height: 1.55;
-  flex-grow: 1;
-  margin-top: 16px;
-  margin-bottom: 20px;
-}
-
-/* Collapsed Ticket Card Tech Tags */
-.card-tags-row {
+.stamp-p-head {
+  position: absolute;
+  top: 1.9em;
+  left: 0.9em;
+  max-width: 50%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 4px;
+  flex-direction: column;
+  gap: 0.5em;
 }
 
-.card-tech-tag {
+.stamp-p-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 2.15em;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.stamp-p-sub {
+  font-family: var(--font-mono);
+  font-size: 0.58em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  max-width: 90%;
+}
+
+.stamp-p-denom {
+  position: absolute;
+  left: 0.7em;
+  bottom: 0.65em;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 2em;
+  line-height: 0.9;
+}
+
+/* ─── Paste-ups: tape, postmarks, labels ─────────────────────────── */
+
+.stamp-tape {
+  position: absolute;
+  width: 5.2em;
+  height: 1.5em;
+  z-index: 3;
+  pointer-events: none;
+  background: rgba(232, 221, 192, 0.62);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  clip-path: polygon(3% 8%, 9% 0, 15% 9%, 22% 1%, 30% 7%, 70% 3%, 78% 9%, 86% 0, 93% 8%, 100% 2%, 97% 50%, 100% 98%, 92% 91%, 85% 100%, 77% 92%, 30% 97%, 22% 90%, 14% 100%, 7% 92%, 0 97%, 3% 50%);
+}
+
+.stamp-decor {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.stamp-postmark {
+  display: block;
+  width: 9.5em;
+  color: var(--accent);
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+}
+
+.stamp-air-label {
+  position: absolute;
+  left: 26%;
+  top: 52cqw;
+  z-index: 1;
+  padding: 0.55em 1em;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: #17181C;
+  background: var(--paper);
+  rotate: -7deg;
+  border: 6px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, var(--accent) 0 8px, var(--paper) 8px 14px, #17181C 14px 22px, var(--paper) 22px 28px) 6;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  --d: 700ms;
+}
+
+.stamp-wall-note {
+  position: absolute;
+  left: 76%;
+  top: 52cqw;
+  z-index: 1;
+  width: 190px;
+  padding: 14px 16px 16px;
+  rotate: 3deg;
+  background: #EFE9DC;
+  color: #2a2a30;
+  font-family: var(--font-hand);
+  font-size: 22px;
+  line-height: 1.05;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+  --d: 800ms;
+}
+
+.stamp-wall-note small {
+  display: block;
+  margin-top: 8px;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: #8A8A82;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-  padding: 2px 7px;
-  letter-spacing: 0.02em;
-  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  letter-spacing: 0.12em;
+  color: #6b6b72;
 }
 
-.project-card:hover .card-tech-tag {
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #C9C7BE;
-}
+/* ─── Journal Overlay ────────────────────────────────────────────── */
 
-/* Side-by-side Preview Thumbs Row (Shifted downwards near bottom edge) */
-.card-previews-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: auto;
-  margin-bottom: 0;
-  width: 100%;
-}
-
-.card-preview-thumb {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: transparent;
-  border: none;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-.card-preview-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  filter: opacity(0.88) brightness(1.05);
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.project-card:hover .card-preview-img {
-  transform: scale(1.05);
-  filter: opacity(1) brightness(1.25);
-}
-
-/* ─── Expanded State Popup Modal ─────────────────────────────────── */
-
-.project-modal-overlay {
+.journal {
+  --paper: #EFEBE2;
+  --accent: #C9412A;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-hand: 'Caveat', cursive;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(6, 6, 6, 0.65);
-  backdrop-filter: blur(4px);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1.5rem;
+  inset: 0;
+  z-index: 1000;
+  visibility: hidden;
+}
+
+.journal.on {
+  visibility: visible;
+}
+
+.journal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 4, 5, 0.84);
+  backdrop-filter: blur(5px);
   opacity: 0;
-  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.journal.on .journal-backdrop {
+  opacity: 1;
+}
+
+.journal .book-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 2400px;
+  opacity: 0;
   transition: opacity 0.3s ease;
 }
 
-.project-modal-overlay.is-open {
+.journal.on .book-stage {
   opacity: 1;
-  pointer-events: auto;
 }
 
-.project-modal-card {
-  position: relative;
-  width: min(96%, 1650px);
-  max-height: 90vh;
-  background: #0E0F14;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 4px;
-  padding: 22px 28px 28px 20px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE / Edge */
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85);
-  transform: scale(0.96) translateY(12px);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.journal .book {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--W) * 2);
+  height: var(--H);
+  margin-left: calc(var(--W) * -1);
+  margin-top: calc(var(--H) / -2 - 22px);
+  transform-style: preserve-3d;
+  transform-origin: 75% 50%;
+  transition: transform 0.7s var(--ease-out-expo);
+  font-size: calc(var(--W) / 34);
 }
 
-/* Hide WebKit Scrollbars completely (Chrome, Safari, Edge) */
-.project-modal-card::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
+.journal .book.no-anim,
+.journal .book.no-anim * {
+  transition: none !important;
 }
 
-.project-modal-overlay.is-open .project-modal-card {
-  transform: scale(1) translateY(0);
+.journal .page,
+.journal .leaf,
+.journal .cover {
+  position: absolute;
+  top: 0;
+  width: var(--W);
+  height: var(--H);
 }
 
-/* Two-Column Body Split */
-.modal-body-split {
-  display: grid;
-  grid-template-columns: 62% 38%;
-  gap: 28px;
-  align-items: start;
+.journal .page.recto {
+  left: var(--W);
 }
 
-.modal-col-left {
-  display: flex;
-  flex-direction: column;
+.journal .cover,
+.journal .leaf.fwd {
+  left: var(--W);
+  transform-origin: left center;
 }
 
-.modal-col-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding-left: 24px;
-  padding-right: 16px;
-  border-left: 1px dashed rgba(255, 255, 255, 0.1);
+.journal .leaf.bwd {
+  left: 0;
+  transform-origin: right center;
 }
 
-/* Right Column Header Row (Title + Actions) */
-.modal-right-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 20px;
-  padding-bottom: 14px;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
-  gap: 16px;
+.journal .cover,
+.journal .leaf {
+  transform-style: preserve-3d;
+  transition: transform 0.95s var(--ease-in-out-cubic);
 }
 
-.modal-title-block {
-  flex: 1;
+.journal .book.open .cover {
+  transform: rotateY(-180deg);
 }
 
-.modal-subtitle {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  color: #8A8A82;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-  display: block;
-}
-
-.modal-title {
-  font-family: var(--font-section);
-  font-size: 32px;
-  font-weight: 700;
-  color: #F2F0EA;
-  line-height: 1.1;
-}
-
-/* Header Action Controls (GitHub Icon + Close Button) */
-.modal-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-  padding-left: 12px;
-  margin-right: 8px;
-  position: relative;
-  z-index: 30;
-}
-
-/* ─── In-Progress Modal Blur & Overlay ───────────────────────────── */
-
-.project-modal-card.is-in-progress .modal-body-split {
-  filter: blur(12px) opacity(0.25);
-  pointer-events: none;
-  user-select: none;
-  transition: filter 0.3s ease, opacity 0.3s ease;
-}
-
-.modal-work-overlay {
+.journal .side {
   position: absolute;
   inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(6, 6, 6, 0.45);
-  backdrop-filter: blur(8px);
-  border-radius: 4px;
-  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
 }
 
-.modal-work-badge {
+.journal .side.back {
+  transform: rotateY(180deg);
+}
+
+/* Cover */
+.journal .cover-front {
+  border-radius: 3px 10px 10px 3px;
+  background: var(--c1);
+  background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 5px);
+  box-shadow: inset 6px 0 10px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 18px 40px rgba(0, 0, 0, 0.6);
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 24px 40px;
-  background: rgba(14, 15, 20, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 4px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(242, 240, 234, 0.1);
-  text-align: center;
-  pointer-events: auto;
-}
-
-.work-title {
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: #F2F0EA;
-  text-transform: uppercase;
-}
-
-.work-sub {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: #8A8A82;
-  letter-spacing: 0.1em;
-}
-
-/* Standout Creative GitHub Button */
-.modal-github-btn {
-  position: relative;
-  display: flex;
-  align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 4px;
-  background: rgba(242, 240, 234, 0.08);
-  border: 1px solid rgba(242, 240, 234, 0.35);
-  color: #F2F0EA;
-  box-shadow: 0 0 12px rgba(242, 240, 234, 0.12);
-  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  gap: 1.2em;
 }
 
-.modal-github-btn:hover {
-  background: #F2F0EA;
-  color: #0E0F14;
-  border-color: #F2F0EA;
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 0 20px rgba(242, 240, 234, 0.4);
-}
-
-/* Tactile Close Control Button */
-.modal-close-btn {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #C9C7BE;
-  font-family: var(--font-mono);
-  font-size: 20px;
-  width: 38px;
-  height: 38px;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.modal-close-btn:hover {
-  border-color: #F2F0EA;
-  color: #F2F0EA;
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-1px);
-}
-
-/* Modal Embedded Architecture Diagram (Flushed to Top-Left Edge & Enlarged) */
-.modal-diagram-container {
-  width: 100%;
-  aspect-ratio: 16 / 9.5;
-  max-height: 480px;
-  background: #060606;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 3px;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.modal-diagram-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-/* Modal Body Text */
-.modal-body-text {
-  font-size: 14px;
-  color: #C9C7BE;
-  line-height: 1.65;
-  margin-bottom: 16px;
-}
-
-/* // DETAILS Bullet List */
-.modal-details-section {
-  margin-bottom: 24px;
-}
-
-.modal-details-title {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: #8A8A82;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.modal-details-list {
-  margin: 0;
-  padding-left: 18px;
-  color: #C9C7BE;
-  font-size: 13.5px;
-  line-height: 1.75;
-  list-style-type: disc;
-}
-
-.modal-details-list li {
-  margin-bottom: 10px;
-}
-
-.modal-details-list li::marker {
-  color: #5A5A54;
-}
-
-/* ─── Dealt Entrance Animation Initial States ─────────────────────── */
-
-.projects-section.anim-pending .project-card {
-  opacity: 0;
-}
-
-/* ─── Responsive Breakdown ─────────────────────────────────────────── */
-
-@media (max-width: 1024px) {
-  .projects-cards-stage {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
-}
-
-@media (max-width: 900px) {
-  .project-modal-card {
-    width: 95%;
-    padding: 24px 20px;
-    max-height: 90vh;
-  }
-
-  .modal-header-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .modal-header-meta {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .modal-body-split {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .modal-col-right {
-    padding-left: 0;
-    border-left: none;
-    border-top: 1px dashed rgba(255, 255, 255, 0.1);
-    padding-top: 20px;
-  }
-}
-
-@media (max-width: 768px) {
-  .projects-section {
-    padding: 3.5rem 1.5rem;
-  }
-
-  .projects-cards-stage {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .project-card {
-    min-height: auto;
-  }
-
-  .modal-title {
-    font-size: 24px;
-  }
-}
-
-/* Headline metric badge on the card art window (bottom-left) */
-.card-metric-badge {
+.journal .cover-front::before {
+  content: '';
   position: absolute;
-  left: 8px;
-  bottom: 8px;
-  max-width: calc(100% - 16px);
-  padding: 4px 9px;
-  background: rgba(8, 8, 10, 0.82);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 2px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #F2F0EA;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  inset: 0;
+  background: var(--grain);
+  background-size: 200px;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
   pointer-events: none;
-  z-index: 5;
+}
+
+/* Elastic band */
+.journal .cover-front::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 9%;
+  width: 4.5%;
+  background: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+.journal .cover-label {
+  position: absolute;
+  top: 1.6em;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  letter-spacing: 0.4em;
+}
+
+.journal .cover-stamp {
+  position: relative;
+  transform: rotate(-3deg);
+}
+
+.journal .cover-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 2.6em;
+  line-height: 1;
+  text-align: center;
+  padding: 0 1em;
+}
+
+.journal .cover-no {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  letter-spacing: 0.3em;
+}
+
+.stamp-static {
+  position: relative;
+  filter: drop-shadow(0 0.4em 0.5em rgba(0, 0, 0, 0.35));
+}
+
+/* Pages */
+.journal .paper {
+  background: #F4EFE4;
+  color: #26262c;
+}
+
+.journal .paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  background-size: 220px;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.journal .verso-side {
+  border-radius: 8px 2px 2px 8px;
+}
+
+/* Gutter shading */
+.journal .verso-side::after,
+.journal .recto-side::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.journal .verso-side::after {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 10%);
+}
+
+.journal .recto-side {
+  border-radius: 2px 8px 8px 2px;
+}
+
+.journal .recto-side::after {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 10%);
+}
+
+/* Page edges stacked under the right-hand page */
+.journal .page.recto {
+  box-shadow: 1px 1px 0 #d9d2c2, 2px 2px 0 #cbc3b1, 3px 3px 0 #ddd6c7, 4px 4px 0 #c4bba8, 0 20px 40px rgba(0, 0, 0, 0.55);
+  border-radius: 2px 8px 8px 2px;
+}
+
+.journal .pg {
+  position: absolute;
+  inset: 0;
+  padding: 2.4em 2.4em 2em;
+  display: flex;
+  flex-direction: column;
+}
+
+.journal .pg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6a6760;
+}
+
+.journal .pg-foot {
+  margin-top: auto;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  letter-spacing: 0.2em;
+  color: #8a867c;
+}
+
+.journal .verso-stamp {
+  position: relative;
+  align-self: center;
+  margin: 2.2em 0 0.6em;
+  transform: rotate(-4deg);
+}
+
+.journal .verso-stamp .stamp-tape {
+  width: 4.4em;
+  height: 1.3em;
+}
+
+.journal .hand-note {
+  font-family: var(--font-hand);
+  font-size: 1.85em;
+  color: #3A3B41;
+  transform: rotate(-2deg);
+  margin: 0.2em 0 0.5em 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.journal .hand-note svg {
+  width: 2.2em;
+  height: 1.4em;
+}
+
+.journal .verso-fig {
+  margin-top: 0.2em;
+}
+
+/* The sketches are drawn light-on-dark for the site; inverted they read as pencil on paper */
+.journal .verso-fig img {
+  width: 100%;
+  display: block;
+  filter: invert(1) contrast(1.1);
+  mix-blend-mode: multiply;
+}
+
+.journal .recto-side .pg {
+  padding-left: 3.4em;
+}
+
+/* Red margin rule */
+.journal .recto-side .pg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.3em;
+  width: 1px;
+  background: rgba(201, 65, 42, 0.35);
+}
+
+.journal .rubber {
+  font-family: var(--font-header);
+  font-size: 1.5em;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  padding: 0.05em 0.45em 0;
+  transform: rotate(-7deg);
+  opacity: 0.85;
+}
+
+.journal .rubber.wip {
+  color: #17181C;
+  border-color: #17181C;
+}
+
+.journal .r-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 2.9em;
+  line-height: 1;
+  margin: 0.55em 0 0.35em;
+  color: #1c1c22;
+  letter-spacing: -0.01em;
+}
+
+.journal .r-desc {
+  font-size: 1.02em;
+  line-height: 1.5;
+  color: #3c3b40;
+}
+
+.journal .r-label {
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  letter-spacing: 0.22em;
+  color: #8a867c;
+  margin: 1.3em 0 0.1em;
+}
+
+.journal .r-notes {
+  list-style: none;
+  font-size: 0.94em;
+  line-height: 1.75em;
+  color: #2f2f35;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.75em - 1px), rgba(23, 24, 28, 0.12) calc(1.75em - 1px), rgba(23, 24, 28, 0.12) 1.75em);
+}
+
+.journal .r-notes li {
+  padding-left: 1.1em;
+  position: relative;
+}
+
+.journal .r-notes li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: #9a958a;
+}
+
+.journal .r-metrics {
+  display: flex;
+  gap: 1.6em;
+  margin: 1.1em 0 0.9em;
+}
+
+.journal .r-metrics div {
+  display: flex;
+  flex-direction: column;
+}
+
+.journal .r-metrics b {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 1.8em;
+  line-height: 1;
+  color: #1c1c22;
+}
+
+.journal .r-metrics span {
+  font-family: var(--font-mono);
+  font-size: 0.62em;
+  letter-spacing: 0.08em;
+  color: #77736a;
+  margin-top: 0.3em;
+  text-transform: uppercase;
+}
+
+.journal .r-spacer {
+  height: 1em;
+}
+
+.journal .r-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+
+.journal .r-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.66em;
+  padding: 0.25em 0.6em;
+  background: #E7E0D0;
+  border: 1px solid #d3cab6;
+  color: #45433d;
+}
+
+.journal .r-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin-top: 1.3em;
+}
+
+.journal .r-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.75em 1.15em;
+  font-family: var(--font-mono);
+  font-size: max(11px, 0.8em);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #17181C;
+  background: transparent;
+  border: 1.5px solid #17181C;
+  border-radius: 3px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.journal .r-link.primary {
+  background: #17181C;
+  color: var(--paper);
+}
+
+.journal .r-link:hover {
+  background: #17181C;
+  color: var(--paper);
+}
+
+.journal .r-link.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.journal .r-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.journal-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #8A8A82;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.5s;
+}
+
+.journal.on.opened .journal-controls {
+  opacity: 1;
+}
+
+.journal-controls button {
+  white-space: nowrap;
+  font: inherit;
+  color: #F2F0EA;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 7px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.journal-controls button:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.journal-controls button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.journal-count {
+  min-width: 74px;
+  text-align: center;
+  letter-spacing: 0.14em;
+}
+
+/* ─── Narrow screens: loose column + single swipeable page ───────── */
+
+@media (max-width: 880px) {
+  .projects-section {
+    padding: 3.5rem 1.5rem 4.5rem;
+  }
+
+  .stamp-wall {
+    container-type: normal;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 10px 0 40px;
+  }
+
+  .stamp-wrap {
+    --sw: min(var(--wpx), 84vw);
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+
+  .stamp-wrap:nth-child(odd) {
+    margin-left: 6vw;
+  }
+
+  .stamp-wrap:nth-child(even) {
+    margin-right: 6vw;
+  }
+
+  .stamp-wall-note,
+  .stamp-air-label {
+    display: none;
+  }
+
+  .stamp-wall:hover .stamp-wrap:not(:hover) {
+    opacity: 1;
+  }
+
+  .journal .book {
+    width: var(--W);
+    margin-left: calc(var(--W) / -2);
+    transform-origin: 50% 50%;
+  }
+
+  .journal .m-pages {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+    scrollbar-width: none;
+  }
+
+  .journal .m-pages::-webkit-scrollbar {
+    display: none;
+  }
+
+  .journal .m-page {
+    position: relative;
+    flex: 0 0 100%;
+    height: 100%;
+    scroll-snap-align: start;
+  }
+
+  .journal .m-page .pg {
+    overflow-y: auto;
+  }
+
+  .journal .m-hint {
+    position: absolute;
+    right: 1.4em;
+    bottom: 1.1em;
+    z-index: 2;
+    font-family: var(--font-hand);
+    font-size: 1.35em;
+    color: #3A3B41;
+    pointer-events: none;
+  }
+
+  .journal .m-dots {
+    position: absolute;
+    left: 50%;
+    bottom: -18px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+  }
+
+  .journal .m-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .journal .m-dots i.on {
+    background: #F2F0EA;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-wall .stamp-wrap,
+  .stamp-wall .stamp-air-label,
+  .stamp-wall .stamp-wall-note {
+    animation: none;
+  }
+
+  .stamp-wrap,
+  .journal .book,
+  .journal .cover,
+  .journal .leaf {
+    transition-duration: 0.01ms !important;
+  }
 }

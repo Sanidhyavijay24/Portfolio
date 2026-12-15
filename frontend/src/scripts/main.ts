@@ -96,8 +96,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Experience Section (credentials timeline & entrance animation)
   initExperienceSection();
 
-  // Initialize Projects Section (dealt ticket cards & interactive popup)
-  initProjectsSection();
+  // Initialize Projects Section (stamp wall & field journal)
+  initProjectsSection(lenis);
 
   // Initialize Currently Exploring Section (quiet status list & entrance animation)
   initExploringSection();
