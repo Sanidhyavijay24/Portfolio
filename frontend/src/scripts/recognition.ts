@@ -51,7 +51,7 @@ export function initRecognitionSection(): void {
   const headerRow = document.createElement('div');
   headerRow.className = 'section-header-row';
   headerRow.innerHTML = `
-    <span class="section-header-tag">[ 05 // RECOGNITION ]</span>
+    <h2 class="section-header-tag">[ 05 // RECOGNITION ]</h2>
     <div class="section-header-line"></div>
   `;
   container.appendChild(headerRow);

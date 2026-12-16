@@ -8,7 +8,7 @@ export function createSectionHeader(label: string, trailing?: HTMLElement): HTML
   const row = document.createElement('div');
   row.className = 'section-header-row';
 
-  const tag = document.createElement('span');
+  const tag = document.createElement('h2');
   tag.className = 'section-header-tag';
   tag.textContent = `[ ${label} ]`;
   row.appendChild(tag);

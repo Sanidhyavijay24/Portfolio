@@ -143,4 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Fixed 01–06 section index (needs all sections built first)
   initSectionIndex(lenis);
+
+  // Sections are live now; drop the marker that hides the build's prerendered copy
+  document.querySelectorAll('[data-prerendered]').forEach((el) => el.removeAttribute('data-prerendered'));
 });

@@ -10,6 +10,8 @@
 }
 
 .section-header-tag {
+  margin: 0;
+  line-height: normal;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
@@ -34,6 +36,14 @@
   .section-header-tag {
     font-size: 11px;
   }
+}
+
+/* ─── Prerendered markup ──────────────────────────────────────────
+   The build copies rendered sections into index.html for crawlers. Keep that copy invisible
+   (but holding its space) until main.ts swaps in the live sections. */
+
+[data-prerendered] > * {
+  visibility: hidden;
 }
 
 /* ─── Fixed Section Index (01–06) ──────────────────────────────── */

@@ -16,7 +16,7 @@ export function initContactSection(): void {
   container.innerHTML = `
     <!-- Section Header (06 // CONTACT) -->
     <div class="section-header-row contact-anim-header">
-      <span class="section-header-tag">[ 06 // CONTACT ]</span>
+      <h2 class="section-header-tag">[ 06 // CONTACT ]</h2>
       <div class="section-header-line"></div>
     </div>
 
