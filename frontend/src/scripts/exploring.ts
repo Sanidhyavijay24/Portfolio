@@ -27,7 +27,7 @@ export interface ExploringTopic {
 
 export const EXPLORING_TOPICS: ExploringTopic[] = [
   {
-    id: 'tabular_foundation_models',
+    id: 'tabular_fms',
     code: '01',
     title: 'Tabular foundation models',
     status: 'researching',
