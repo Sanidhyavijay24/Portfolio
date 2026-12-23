@@ -100,9 +100,9 @@ function stippleHTML(): string {
   return `<svg class="project-stipple" width="0" height="0" aria-hidden="true"><defs>${tiles.join('')}</defs></svg>`;
 }
 
-/** The tiles are shared by every machine, so they go into the section once. */
+/** The tiles are shared by every drawing on the page, so whichever section loads first adds them. */
 export function addStipple(section: HTMLElement): void {
-  if (!section.querySelector('.project-stipple')) section.insertAdjacentHTML('afterbegin', stippleHTML());
+  if (!document.querySelector('.project-stipple')) section.insertAdjacentHTML('afterbegin', stippleHTML());
 }
 
 // ─── Markup ─────────────────────────────────────────────────────────

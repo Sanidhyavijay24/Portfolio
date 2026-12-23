@@ -1,314 +1,284 @@
-export interface KaggleNotebook {
+/**
+ * @file recognition.ts
+ * @description Recognition section (05 // RECOGNITION): an open display cabinet
+ * (machines/cabinet.js) with one drawn piece per credential, a list of the pieces and the
+ * details of the chosen one. The cabinet tours its pieces until the visitor picks one.
+ * @module frontend/scripts/recognition
+ */
+
+import { createSectionHeader } from './sectionHeader';
+import { addStipple } from './machines/stage';
+
+interface Credential {
+  /** Matches data-piece in the drawing. */
+  id: string;
+  name: string;
+  tag: string;
+  kicker: string;
   title: string;
-  meta: string;
-  upvotes: number;
-  url: string;
+  text?: string;
+  /** Second line in monospace: a stack or an identifier. */
+  mono?: string;
+  /** [name, value, link] */
+  rows?: [string, string, string?][];
+  link?: [label: string, url: string];
 }
 
-export const FEATURED_NOTEBOOKS: KaggleNotebook[] = [
+const KAGGLE = 'https://www.kaggle.com/sanidhyavijay24';
+const NOTEBOOK = 'https://www.kaggle.com/code/sanidhyavijay24';
+
+/** The Kaggle numbers are also drawn into the cabinet: update RANK and PILE in cabinet.js with them. */
+const CREDENTIALS: Credential[] = [
   {
-    title: 'NDR_trial1',
-    meta: 'Score: 229.2314 · Updated 1 month ago',
-    upvotes: 57,
-    url: 'https://www.kaggle.com/code/sanidhyavijay24/ndr-trial1'
+    id: 'paper',
+    name: 'Edge-cloud paper',
+    tag: 'IEEE',
+    kicker: 'Publication · Lead author',
+    title: 'Privacy-Preserving Edge–Cloud Framework',
+    text: 'WcCST 2026',
+    mono: 'doi.org/10.1109/WcCST67302.2026.11496296',
+    link: ['Read on IEEE Xplore', 'https://ieeexplore.ieee.org/document/11496296']
   },
   {
-    title: '🧪 Arrhenius Kinetics + TTA [0.09831]',
-    meta: 'Score: 0.09831 · Updated 8 months ago',
-    upvotes: 47,
-    url: 'https://www.kaggle.com/code/sanidhyavijay24/arrhenius-kinetics-tta-0-09831'
+    id: 'pgtime',
+    name: 'pgtime',
+    tag: 'Author',
+    kicker: 'Open source · Author',
+    title: 'pgtime',
+    text: 'C-based temporal table extension for PostgreSQL with no app changes',
+    mono: 'C / PostgreSQL',
+    link: ['Repository', 'https://github.com/Sanidhyavijay24/pgtime']
   },
   {
-    title: '[9.946] ROGII: Geostat, Softmax NCC Hybrid',
-    meta: 'Score: 9.946 · Updated 3 months ago',
-    upvotes: 34,
-    url: 'https://www.kaggle.com/code/sanidhyavijay24/9-946-rogii-geostat-softmax-ncc-hybrid'
+    id: 'xgboost',
+    name: 'XGBoost',
+    tag: 'Contributor',
+    kicker: 'Open source · Contributor',
+    title: 'XGBoost',
+    text: 'Gradient boosting framework · R/Python integration',
+    mono: 'C++ / CUDA',
+    link: ['Repository', 'https://github.com/dmlc/xgboost']
   },
   {
-    title: 'Adaptive_blending | AUC 0.95410',
-    meta: 'AUC: 0.9541 · Updated 5 months ago',
-    upvotes: 24,
-    url: 'https://www.kaggle.com/code/sanidhyavijay24/adaptive-blending-auc-0-95410'
+    id: 'inventree',
+    name: 'InvenTree',
+    tag: 'Contributor',
+    kicker: 'Open source · Contributor',
+    title: 'InvenTree',
+    text: 'Inventory management system · bug squashing',
+    mono: 'Python / Django',
+    link: ['Repository', 'https://github.com/inventree/InvenTree']
   },
   {
-    title: '📋 MedGemma 1.5: Longitudinal X-Ray Analysis',
-    meta: 'Medical VLM · Updated 7 months ago',
-    upvotes: 23,
-    url: 'https://www.kaggle.com/code/sanidhyavijay24/medgemma-1-5-longitudinal-x-ray-analysis'
+    id: 'rank',
+    name: 'Kaggle rank',
+    tag: 'Top 2%',
+    kicker: 'Kaggle · Notebooks Expert',
+    title: '1,300 of 62,000',
+    text: 'Notebooks Expert, top 2%. Highest ever: #1,293.',
+    link: ['Kaggle profile', KAGGLE]
+  },
+  {
+    id: 'medals',
+    name: 'Kaggle medals',
+    tag: '7 bronze',
+    kicker: 'Kaggle · Medals',
+    title: 'Seven bronze',
+    text: '295 upvotes · 241 forks',
+    link: ['Kaggle profile', KAGGLE]
+  },
+  {
+    id: 'notebooks',
+    name: 'Top notebooks',
+    tag: '185 upvotes',
+    kicker: 'Kaggle · Thickness is upvotes',
+    title: 'Five top notebooks',
+    rows: [
+      ['NDR_trial1', '57', `${NOTEBOOK}/ndr-trial1`],
+      ['Arrhenius Kinetics + TTA', '47', `${NOTEBOOK}/arrhenius-kinetics-tta-0-09831`],
+      ['ROGII: Geostat, Softmax NCC Hybrid', '34', `${NOTEBOOK}/9-946-rogii-geostat-softmax-ncc-hybrid`],
+      ['Adaptive_blending', '24', `${NOTEBOOK}/adaptive-blending-auc-0-95410`],
+      ['MedGemma 1.5: Longitudinal X-Ray Analysis', '23', `${NOTEBOOK}/medgemma-1-5-longitudinal-x-ray-analysis`]
+    ]
+  },
+  { id: 'trilytics', name: 'Trilytics 2025', tag: 'Finalist', kicker: 'Competition', title: 'Trilytics 2025', text: 'National Finalist' },
+  {
+    id: 'certificates',
+    name: 'Certificates',
+    tag: 'IBM, AWS',
+    kicker: 'Certifications',
+    title: 'Four certificates',
+    rows: [
+      ['Python for Data Science', 'IBM'],
+      ['Data Analysis with Python', 'IBM'],
+      ['Databases and SQL', 'IBM'],
+      ['Cloud Foundations', 'AWS']
+    ]
   }
 ];
+
+/** How long the tour stays on each piece. */
+const STAY_MS = 4200;
+
+// ─── Markup ─────────────────────────────────────────────────────────
+
+const anchor = (url: string, label: string): string => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+
+function detailHTML(c: Credential, chosen: boolean): string {
+  const rows = c.rows?.map(([name, value, url]) => `<li>${url ? anchor(url, name) : `<span>${name}</span>`}<b>${value}</b></li>`).join('');
+  return `
+    <div class="cabinet-detail${chosen ? ' is-on' : ''}" data-detail="${c.id}">
+      <p class="cabinet-kicker">${c.kicker}</p>
+      <h3>${c.title}</h3>
+      ${c.text ? `<p>${c.text}</p>` : ''}
+      ${c.mono ? `<p class="cabinet-mono">${c.mono}</p>` : ''}
+      ${rows ? `<ul class="cabinet-rows">${rows}</ul>` : ''}
+      ${c.link ? `<p class="cabinet-link">${anchor(c.link[1], `${c.link[0]} ↗`)}</p>` : ''}
+    </div>`;
+}
+
+function buildRecognitionDOM(section: HTMLElement): void {
+  section.innerHTML = '';
+  section.appendChild(createSectionHeader('05 // RECOGNITION'));
+
+  const layout = document.createElement('div');
+  layout.className = 'cabinet-layout';
+  layout.innerHTML = `
+    <div>
+      <div class="project-machine cabinet"></div>
+      <p class="cabinet-hint">Choose a piece to pick it up.</p>
+    </div>
+    <div class="cabinet-side">
+      <div class="cabinet-details">${CREDENTIALS.map((c, i) => detailHTML(c, i === 0)).join('')}</div>
+      <div class="cabinet-list" role="group" aria-label="Pieces in the cabinet">
+        ${CREDENTIALS.map((c, i) => `<button type="button" data-item="${c.id}" aria-pressed="${i === 0}"><span>${c.name}</span><i>${c.tag}</i></button>`).join('')}
+      </div>
+    </div>`;
+  section.appendChild(layout);
+}
+
+// ─── Pieces with a mechanism of their own ───────────────────────────
+
+type Dial = { c: number[]; x: number[]; y: number[] };
+
+/** Returns what to play when a piece is chosen, keyed by piece. */
+function mechanisms(cabinet: HTMLElement, dial: Dial, calm: boolean): Record<string, () => void> {
+  const player = (ms: number, draw: (t: number) => void) => {
+    let rafId = 0;
+    return (): void => {
+      cancelAnimationFrame(rafId);
+      if (calm) return;
+      let from = 0;
+      const step = (now: number): void => {
+        from ||= now;
+        const t = Math.min(1, (now - from) / ms);
+        draw(1 - (1 - t) ** 3);
+        if (t < 1) rafId = requestAnimationFrame(step);
+      };
+      rafId = requestAnimationFrame(step);
+    };
+  };
+
+  const carriage = cabinet.querySelector('[data-carriage]') as SVGGElement;
+  const [dx, dy] = [Number(carriage.dataset.dx), Number(carriage.dataset.dy)];
+  const climb = (t: number): void => carriage.setAttribute('transform', `translate(${dx * (1 - t)} ${dy * (1 - t)})`);
+
+  // The clock winds back twelve hours and lands on ten past ten again
+  const hands = cabinet.querySelector('[data-hands]') as SVGPathElement;
+  const wind = (t: number): void => {
+    const minutes = 610 - 720 * (t % 1);
+    const hand = (turns: number, length: number): string => {
+      const x = Math.sin(turns * Math.PI * 2) * length;
+      const y = -Math.cos(turns * Math.PI * 2) * length;
+      return `M${dial.c}L${dial.c[0] + dial.x[0] * x + dial.y[0] * y} ${dial.c[1] + dial.x[1] * x + dial.y[1] * y}`;
+    };
+    hands.setAttribute('d', hand(minutes / 60, 13) + hand(minutes / 720, 8));
+  };
+  wind(1);
+
+  return { rank: player(1500, climb), pgtime: player(2600, wind) };
+}
+
+// ─── Init ───────────────────────────────────────────────────────────
 
 export function initRecognitionSection(): void {
   const section = document.getElementById('recognition-section');
   if (!section) return;
+  buildRecognitionDOM(section);
 
-  section.innerHTML = '';
+  const cabinet = section.querySelector('.cabinet') as HTMLElement;
+  const buttons = [...section.querySelectorAll<HTMLElement>('[data-item]')];
+  const details = [...section.querySelectorAll<HTMLElement>('[data-detail]')];
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pieces: SVGElement[] = [];
+  let play: Record<string, () => void> = {};
+  let chosen = 0;
+  let touring = !calm;
+  let inView = false;
+  let timer = 0;
 
-  const container = document.createElement('div');
-  container.className = 'recognition-container';
+  const show = (index: number): void => {
+    chosen = index;
+    const { id } = CREDENTIALS[index];
+    pieces.forEach((p) => p.classList.toggle('is-on', p.dataset.piece === id));
+    details.forEach((d) => d.classList.toggle('is-on', d.dataset.detail === id));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.item === id)));
+    play[id]?.();
+  };
+  const pick = (id: string | undefined): void => {
+    endTour();
+    const index = CREDENTIALS.findIndex((c) => c.id === id);
+    if (index !== chosen) show(index);
+  };
 
-  // Section Header (05 // RECOGNITION)
-  const headerRow = document.createElement('div');
-  headerRow.className = 'section-header-row';
-  headerRow.innerHTML = `
-    <h2 class="section-header-tag">[ 05 // RECOGNITION ]</h2>
-    <div class="section-header-line"></div>
-  `;
-  container.appendChild(headerRow);
+  const tour = (): void => {
+    window.clearTimeout(timer);
+    if (!touring || !inView || !pieces.length) return;
+    timer = window.setTimeout(() => {
+      show((chosen + 1) % CREDENTIALS.length);
+      tour();
+    }, STAY_MS);
+  };
+  const endTour = (): void => {
+    touring = false;
+    window.clearTimeout(timer);
+  };
 
-  // Main 2-Column Grid
-  const grid = document.createElement('div');
-  grid.className = 'recognition-grid';
+  buttons.forEach((b) => b.addEventListener('click', () => pick(b.dataset.item)));
+  section.addEventListener('focusin', endTour);
 
-  // LEFT COLUMN: Publication + Open Source Cards
-  const colLeft = document.createElement('div');
-  colLeft.className = 'recognition-col-left';
+  const draw = async (): Promise<void> => {
+    try {
+      const { DIAL, figure } = await import('./machines/cabinet.js');
+      addStipple(section);
+      cabinet.innerHTML = figure();
+      pieces = [...cabinet.querySelectorAll<SVGElement>('[data-piece]')];
+      pieces.forEach((p) => p.addEventListener('click', () => pick(p.dataset.piece)));
+      play = mechanisms(cabinet, DIAL, calm);
+      show(chosen);
+      tour();
+    } catch (err) {
+      console.error('Could not load the cabinet', err);
+    }
+  };
 
-  colLeft.innerHTML = `
-    <div class="recognition-pub-wrapper">
-      <div class="recognition-eyebrow">// PUBLICATION &middot; LEAD AUTHOR</div>
-
-      <a href="https://ieeexplore.ieee.org/document/11496296" target="_blank" rel="noopener noreferrer" class="recognition-paper-link" title="View IEEE Publication on IEEE Xplore">
-        <div class="recognition-paper-frame">
-          <!-- Paper Preview Image with Fallback Mockup -->
-          <img class="recognition-paper-img" src="./publication/wccst-2026-p1.svg" alt="IEEE WcCST 2026 Paper First Page" onerror="this.src='./publication/wccst-2026-p1.png';this.onerror=function(){this.style.display='none';this.nextElementSibling.style.display='flex';};" />
-          <div class="recognition-paper-mockup" style="display:none;">
-            <div class="paper-line header-line-1"></div>
-            <div class="paper-line header-line-2"></div>
-            <div class="paper-cols-grid">
-              <div class="paper-col">
-                <div class="paper-line"></div>
-                <div class="paper-line w-92"></div>
-                <div class="paper-line w-96"></div>
-                <div class="paper-line w-80"></div>
-                <div class="paper-line w-90"></div>
-              </div>
-              <div class="paper-col">
-                <div class="paper-line"></div>
-                <div class="paper-line w-88"></div>
-                <div class="paper-line w-94"></div>
-                <div class="paper-line w-82"></div>
-                <div class="paper-line w-91"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Larger, clearer corner brackets (26px, 1.3px stroke, #6A6A64) -->
-          <svg class="recognition-corner-tr" width="26" height="26" viewBox="0 0 26 26">
-            <path d="M2,24 L2,4 Q2,2 4,2 L24,2" fill="none" stroke="#6A6A64" stroke-width="1.3" />
-          </svg>
-          <svg class="recognition-corner-bl" width="26" height="26" viewBox="0 0 26 26">
-            <path d="M24,2 L24,22 Q24,24 22,24 L2,24" fill="none" stroke="#6A6A64" stroke-width="1.3" />
-          </svg>
-
-          <span class="recognition-read-tag">read &rarr;</span>
-        </div>
-
-        <div class="recognition-paper-info">
-          <div class="recognition-paper-title">Privacy-Preserving Edge&ndash;Cloud Framework</div>
-          <div class="recognition-paper-meta">WcCST 2026<br>doi.org/10.1109/WcCST67302.2026.11496296</div>
-        </div>
-      </a>
-    </div>
-
-    <!-- Open Source & Codebase Block -->
-    <div class="recognition-os-block">
-      <div class="recognition-eyebrow os-block-title">// OPEN SOURCE &amp; CODEBASE</div>
-
-      <!-- Top Row Pair: pgtime & XGBoost -->
-      <div class="os-top-row">
-        <!-- Maintained Project Card: pgtime -->
-        <a href="https://github.com/Sanidhyavijay24/pgtime" target="_blank" rel="noopener noreferrer" class="os-card os-card-author" title="View pgtime repository on GitHub">
-          <div class="os-card-header">
-            <span class="os-card-name">pgtime</span>
-            <span class="os-badge os-badge-author">AUTHOR</span>
-          </div>
-          <div class="os-card-desc">C-based temporal table extension for PostgreSQL with no app changes</div>
-          <div class="os-card-tags">
-            <span class="os-tag">C</span>
-            <span class="os-tag">PostgreSQL</span>
-          </div>
-        </a>
-
-        <!-- Contributor Project 1: XGBoost -->
-        <a href="https://github.com/dmlc/xgboost" target="_blank" rel="noopener noreferrer" class="os-card" title="View XGBoost repository on GitHub">
-          <div class="os-card-header">
-            <span class="os-card-name">XGBoost</span>
-            <span class="os-badge os-badge-contrib">CONTRIBUTOR</span>
-          </div>
-          <div class="os-card-desc">Gradient boosting framework &middot; R/Python integration</div>
-          <div class="os-card-tags">
-            <span class="os-tag">C++</span>
-            <span class="os-tag">CUDA</span>
-          </div>
-        </a>
-      </div>
-
-      <!-- Middle Bottom: InvenTree centered below pgtime & XGBoost -->
-      <div class="os-mid-row">
-        <!-- Contributor Project 2: InvenTree -->
-        <a href="https://github.com/inventree/InvenTree" target="_blank" rel="noopener noreferrer" class="os-card os-card-mid" title="View InvenTree repository on GitHub">
-          <div class="os-card-header">
-            <span class="os-card-name">InvenTree</span>
-            <span class="os-badge os-badge-contrib">CONTRIBUTOR</span>
-          </div>
-          <div class="os-card-desc">Inventory management system &middot; bug squashing</div>
-          <div class="os-card-tags">
-            <span class="os-tag">Python</span>
-            <span class="os-tag">Django</span>
-          </div>
-        </a>
-      </div>
-    </div>
-
-    <!-- Honors & Certifications Block -->
-    <div class="recognition-honors-block">
-      <div class="recognition-eyebrow os-block-title">// HONORS &amp; CERTIFICATIONS</div>
-      <div class="honors-row">
-        <span class="honors-title">National Finalist &middot; Trilytics 2025</span>
-        <span class="os-badge os-badge-author">COMPETITION</span>
-      </div>
-      <div class="honors-certs">
-        <span class="os-tag">Python for Data Science &middot; IBM</span>
-        <span class="os-tag">Data Analysis with Python &middot; IBM</span>
-        <span class="os-tag">Databases and SQL &middot; IBM</span>
-        <span class="os-tag">Cloud Foundations &middot; AWS</span>
-      </div>
-    </div>
-  `;
-
-  // DIVIDER: Vertical Hairline with Perpendicular Tick Marks
-  const divider = document.createElement('div');
-  divider.className = 'recognition-divider';
-  divider.innerHTML = `
-    <svg width="1" height="560" viewBox="0 0 1 560">
-      <line x1="0" y1="0" x2="0" y2="560" stroke="#232320" stroke-width="1" />
-      <line x1="-4" y1="50" x2="4" y2="50" stroke="#3A3A36" stroke-width="1" />
-      <line x1="-4" y1="220" x2="4" y2="220" stroke="#3A3A36" stroke-width="1" />
-      <line x1="-4" y1="390" x2="4" y2="390" stroke="#3A3A36" stroke-width="1" />
-      <line x1="-4" y1="510" x2="4" y2="510" stroke="#3A3A36" stroke-width="1" />
-    </svg>
-  `;
-
-  // RIGHT COLUMN: Kaggle Scoreboard + Featured Notebooks
-  const colRight = document.createElement('div');
-  colRight.className = 'recognition-col-right';
-
-  // Compute Rank Percentile Position (1,300 / 62,000 ≈ 2.1%)
-  const rankVal = 1300;
-  const rankTotal = 62000;
-  const rankPct = ((rankVal / rankTotal) * 100).toFixed(1); // "2.1"
-
-  // Build 7 medal SVG circles (17x17px, stroke #CD7F32 bronze)
-  const medalCirclesHtml = Array.from({ length: 7 })
-    .map(
-      (_, i) => `
-        <span class="medal-mark" style="transition-delay: ${i * 40 + 350}ms;">
-          <svg width="17" height="17" viewBox="0 0 14 14">
-            <circle cx="7" cy="7" r="5.5" fill="rgba(205, 127, 50, 0.15)" stroke="#CD7F32" stroke-width="1.3" />
-          </svg>
-        </span>
-      `
-    )
-    .join('');
-
-  // Build Featured Notebooks HTML list
-  const notebooksListHtml = FEATURED_NOTEBOOKS.map(
-    (nb) => `
-      <a class="notebook-row" href="${nb.url}" target="_blank" rel="noopener noreferrer" title="View Kaggle Notebook: ${nb.title}">
-        <div class="notebook-info">
-          <span class="notebook-title">${nb.title}</span>
-          <span class="notebook-meta">${nb.meta}</span>
-        </div>
-        <div class="notebook-badges">
-          <span class="notebook-upvote" title="${nb.upvotes} upvotes">▲ ${nb.upvotes}</span>
-          <span class="notebook-medal-icon" title="Bronze Medal">
-            <svg width="15" height="15" viewBox="0 0 14 14">
-              <circle cx="7" cy="7" r="5.5" fill="rgba(205, 127, 50, 0.18)" stroke="#CD7F32" stroke-width="1.3" />
-            </svg>
-          </span>
-        </div>
-      </a>
-    `
-  ).join('');
-
-  colRight.innerHTML = `
-    <div class="recognition-eyebrow">// KAGGLE SCOREBOARD</div>
-
-    <div class="recognition-rank-block">
-      <span class="recognition-rank-num">1,300</span>
-      <span class="recognition-rank-sub">/ 62,000 &middot; notebooks expert &middot; top 2%</span>
-    </div>
-
-    <!-- Rank Position Ruler: Real computed percentile marker -->
-    <div class="recognition-ruler-block">
-      <div class="recognition-ruler-track">
-        <div class="ruler-line-bg"></div>
-        <div class="ruler-line-top5"></div>
-        <div class="ruler-marker-line" style="left: ${rankPct}%;"></div>
-        <svg class="ruler-marker-triangle" width="10" height="10" viewBox="0 0 10 10" style="left: ${rankPct}%;">
-          <path d="M5,0 L9,9 L1,9 Z" fill="#F2F0EA" />
-        </svg>
-        <span class="ruler-label-min">0</span>
-        <span class="ruler-label-top5">top 5%</span>
-        <span class="ruler-label-max">62,000</span>
-      </div>
-    </div>
-
-    <!-- Medals Mantle Shelf Row (17px circles) -->
-    <div class="recognition-medals-eyebrow">MEDALS</div>
-    <div class="recognition-medals-row">
-      ${medalCirclesHtml}
-      <span class="recognition-medals-count">&times; 7 bronze</span>
-    </div>
-
-    <div class="recognition-activity-sub">295 upvotes &middot; 241 forks &middot; highest ever: #1,293</div>
-
-    <!-- Featured Kaggle Notebooks Showcase Feed -->
-    <div class="recognition-notebooks-block">
-      <div class="recognition-notebooks-header">// TOP FEATURED NOTEBOOKS</div>
-      <div class="recognition-notebooks-list">
-        ${notebooksListHtml}
-      </div>
-    </div>
-  `;
-
-  grid.appendChild(colLeft);
-  grid.appendChild(divider);
-  grid.appendChild(colRight);
-
-  container.appendChild(grid);
-
-  // Large Faint Sparkle Glyph Watermark in Far Bottom-Right Empty Space of Section (~160x160px, 4% opacity)
-  const watermarkSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  watermarkSvg.setAttribute('class', 'recognition-sparkle-watermark');
-  watermarkSvg.setAttribute('viewBox', '0 0 100 100');
-  watermarkSvg.innerHTML = `<path d="M 50 5 L 53.5 43.94 L 88.97 27.5 L 57 50 L 88.97 72.5 L 53.5 56.06 L 50 95 L 46.5 56.06 L 11.03 72.5 L 43 50 L 11.03 27.5 L 46.5 43.94 Z" fill="#F2F0EA" />`;
-  section.appendChild(watermarkSvg);
-
-  section.appendChild(container);
-
-  // Entrance Animation via IntersectionObserver (~0.08 threshold, unobserve after firing)
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (prefersReducedMotion) {
-    colLeft.classList.add('is-visible');
-    colRight.classList.add('is-visible');
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          colLeft.classList.add('is-visible');
-          colRight.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
+  // Fetched shortly before the section scrolls into view, which also keeps the drawing out of the
+  // build's prerendered copy
+  const approach = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((en) => en.isIntersecting)) return;
+      approach.disconnect();
+      void draw();
     },
-    { threshold: 0.08 }
+    { rootMargin: '600px 0px' }
   );
+  approach.observe(section);
 
-  observer.observe(section);
+  new IntersectionObserver(
+    (entries) => {
+      inView = entries[entries.length - 1].isIntersecting;
+      tour();
+    },
+    { threshold: 0.35 }
+  ).observe(cabinet);
 }
