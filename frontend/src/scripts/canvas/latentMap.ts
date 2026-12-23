@@ -204,17 +204,17 @@ export class LatentMap {
 
   // ─── Render ───────────────────────────────────────────────────────
 
-  render(now: number): void {
+  render(now: number, steps = 1): void {
     const { ctx, w, h } = this;
     if (!w) return;
-    this.time += this.reduced ? 0 : 0.01;
+    this.time += this.reduced ? 0 : 0.01 * steps;
 
     let fit = 1;
     if (!this.fitDone) {
       fit = this.fitStart < 0 ? 0 : Math.min(1, (now - this.fitStart) / FIT_MS);
       if (fit >= 1) this.fitDone = true;
     }
-    const k = this.reduced ? 1 : 0.08;
+    const k = this.reduced ? 1 : 1 - 0.92 ** steps;
     this.cam.x += (this.target.x - this.cam.x) * k;
     this.cam.y += (this.target.y - this.cam.y) * k;
     this.cam.s += (this.target.s - this.cam.s) * k;

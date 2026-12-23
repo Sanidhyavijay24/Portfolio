@@ -13,7 +13,7 @@ import { initProjectsSection } from './projects';
 import { initExploringSection } from './exploring';
 import { initRecognitionSection } from './recognition';
 import { initContactSection } from './contact';
-import { observeVisibility } from './visibility';
+import { ambientSteps, observeVisibility } from './visibility';
 import { initSectionIndex } from './sectionIndex';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -45,7 +45,11 @@ document.addEventListener('DOMContentLoaded', () => {
     neuralGraph.resize(width, height);
   };
 
-  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+    // With reduced motion there is no loop to repaint the cleared canvas
+    if (reduceMotion) renderLoop(performance.now());
+  });
   resizeCanvas();
 
   // Mouse movement listener for interactive stipple particle aura
@@ -60,15 +64,23 @@ document.addEventListener('DOMContentLoaded', () => {
   // left, then the networks fade up. Timed to land just after the header stagger.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let introStart = -1;
+  let lastDraw = -Infinity;
   const ramp = (elapsed: number, start: number, length: number): number => {
     const t = Math.min(1, Math.max(0, (elapsed - start) / length));
     return 1 - Math.pow(1 - t, 3);
   };
 
-  // Main 60FPS Canvas Render Loop
+  // Main 60FPS Canvas Render Loop (a single still frame with reduced motion)
   function renderLoop(time: number) {
     if (!ctx) return;
-    
+
+    const steps = ambientSteps(time, lastDraw);
+    if (!steps && !reduceMotion) {
+      heroRafId = heroVisible ? requestAnimationFrame(renderLoop) : 0;
+      return;
+    }
+    lastDraw = time;
+
     const parent = canvas.parentElement;
     const width = parent ? parent.clientWidth : window.innerWidth;
     const height = parent ? parent.clientHeight : window.innerHeight;
@@ -90,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.arc(width, 0, r, 0, Math.PI * 2);
       ctx.clip();
     }
-    stipple.render(time);
+    stipple.render(time, steps);
     ctx.restore();
 
     // Layer 2: Dynamic Mathematical Wave Trajectories
@@ -106,10 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Layer 3: Interactive Neural Network Graphs
     ctx.save();
     if (entering) ctx.globalAlpha = ramp(elapsed, 800, 800);
-    neuralGraph.render(time);
+    neuralGraph.render(steps);
     ctx.restore();
 
-    heroRafId = heroVisible ? requestAnimationFrame(renderLoop) : 0;
+    heroRafId = heroVisible && !reduceMotion ? requestAnimationFrame(renderLoop) : 0;
   }
 
   // Pause the hero loop while the hero is scrolled out of view
@@ -117,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let heroRafId = requestAnimationFrame(renderLoop);
   observeVisibility(canvas, (visible) => {
     heroVisible = visible;
-    if (visible && !heroRafId) heroRafId = requestAnimationFrame(renderLoop);
+    if (visible && !heroRafId && !reduceMotion) heroRafId = requestAnimationFrame(renderLoop);
   });
 
   // Initialize Header Intro Animations
@@ -130,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initExperienceSection();
 
   // Initialize Projects Section (six working machines)
-  initProjectsSection();
+  initProjectsSection(lenis);
 
   // Initialize Currently Exploring Section (latent space map)
   initExploringSection();

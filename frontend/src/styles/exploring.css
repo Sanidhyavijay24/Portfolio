@@ -9,7 +9,7 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  padding: 90px 48px 100px 48px;
+  padding: 90px var(--gutter) 100px;
   background: #060606;
   color: #F2F0EA;
   box-sizing: border-box;
@@ -108,7 +108,7 @@
 .latent-panel-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: #8A8A82;
 }
@@ -241,10 +241,10 @@
 
 .latent-key-status {
   grid-column: 2 / 4;
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #6b6b66;
+  color: #8A8A82;
 }
 
 .latent-key.is-placeholder {
@@ -264,7 +264,7 @@
 
 @media (max-width: 880px) {
   .exploring-section {
-    padding: 60px 20px;
+    padding: 60px var(--gutter);
   }
 
   .latent-map {

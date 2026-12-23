@@ -106,7 +106,7 @@ export function initRecognitionSection(): void {
 
         <div class="recognition-paper-info">
           <div class="recognition-paper-title">Privacy-Preserving Edge&ndash;Cloud Framework</div>
-          <div class="recognition-paper-meta">WcCST 2026 &middot; doi.org/10.1109/WcCST67302.2026</div>
+          <div class="recognition-paper-meta">WcCST 2026<br>doi.org/10.1109/WcCST67302.2026.11496296</div>
         </div>
       </a>
     </div>
@@ -123,7 +123,7 @@ export function initRecognitionSection(): void {
             <span class="os-card-name">pgtime</span>
             <span class="os-badge os-badge-author">AUTHOR</span>
           </div>
-          <div class="os-card-desc">C-based temporal table extension for PostgreSQL with zero app-level overhead</div>
+          <div class="os-card-desc">C-based temporal table extension for PostgreSQL with no app changes</div>
           <div class="os-card-tags">
             <span class="os-tag">C</span>
             <span class="os-tag">PostgreSQL</span>

@@ -13,8 +13,9 @@ Official portfolio of **Sanidhya Vijay**, Machine Learning & AI Specialist.
 
 ## Local Development
 1. Ensure [Bun](https://bun.sh) is installed.
-2. Install dependencies:
+2. Install dependencies (they live in `frontend/`):
    ```bash
+   cd frontend
    bun install
    ```
 3. Start the local development server:

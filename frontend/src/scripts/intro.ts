@@ -32,7 +32,7 @@ const INTRO_P2_AFTER_TRACER = ` after getting tired of debugging them blind. I l
 
 /**
  * Build the two-column intro layout:
- *   Left column: section tag + paragraphs with hoverable spans
+ *   Left column: section tag + paragraphs whose project names link to their machines
  *   Right column: sketch panel (managed by IntroSketchManager)
  */
 function buildIntroDOMContent(container: HTMLElement): {
@@ -55,55 +55,60 @@ function buildIntroDOMContent(container: HTMLElement): {
   const textColumn = document.createElement('div');
   textColumn.className = 'intro-text-column';
 
-  // Paragraph 1 (no hoverable spans)
+  // Paragraph 1 (no links)
   const p1 = document.createElement('p');
   p1.className = 'intro-paragraph';
   p1.textContent = INTRO_P1;
   textColumn.appendChild(p1);
 
-  // Paragraph 2 (with hoverable spans for sketches)
+  // Paragraph 2 (hovering or focusing a link shows its sketch)
   const p2 = document.createElement('p');
   p2.className = 'intro-paragraph';
 
   p2.appendChild(document.createTextNode(INTRO_P2_BEFORE_SQLD));
 
-  const sqldSpan = document.createElement('span');
-  sqldSpan.className = 'intro-hover-phrase';
-  sqldSpan.setAttribute('data-sketch', 'SQL Doctor');
-  sqldSpan.textContent = INTRO_SQLD;
-  p2.appendChild(sqldSpan);
+  const sqldLink = document.createElement('a');
+  sqldLink.href = '#sqldoctor';
+  sqldLink.className = 'intro-hover-phrase';
+  sqldLink.setAttribute('data-sketch', 'SQL Doctor');
+  sqldLink.textContent = INTRO_SQLD;
+  p2.appendChild(sqldLink);
 
   p2.appendChild(document.createTextNode(INTRO_P2_BEFORE_PINN));
 
-  const pinnSpan = document.createElement('span');
-  pinnSpan.className = 'intro-hover-phrase';
-  pinnSpan.setAttribute('data-sketch', 'physics-informed neural network');
-  pinnSpan.textContent = INTRO_PINN;
-  p2.appendChild(pinnSpan);
+  const pinnLink = document.createElement('a');
+  pinnLink.href = '#urbanpinn';
+  pinnLink.className = 'intro-hover-phrase';
+  pinnLink.setAttribute('data-sketch', 'physics-informed neural network');
+  pinnLink.textContent = INTRO_PINN;
+  p2.appendChild(pinnLink);
 
   p2.appendChild(document.createTextNode(INTRO_P2_AFTER_PINN_BEFORE_AIRFOIL));
 
-  const airfoilSpan = document.createElement('span');
-  airfoilSpan.className = 'intro-hover-phrase';
-  airfoilSpan.setAttribute('data-sketch', 'reverse-designing airfoils');
-  airfoilSpan.textContent = INTRO_AIRFOIL;
-  p2.appendChild(airfoilSpan);
+  const airfoilLink = document.createElement('a');
+  airfoilLink.href = '#aeroml';
+  airfoilLink.className = 'intro-hover-phrase';
+  airfoilLink.setAttribute('data-sketch', 'reverse-designing airfoils');
+  airfoilLink.textContent = INTRO_AIRFOIL;
+  p2.appendChild(airfoilLink);
 
   p2.appendChild(document.createTextNode(INTRO_P2_AFTER_AIRFOIL_BEFORE_PG));
 
-  const pgSpan = document.createElement('span');
-  pgSpan.className = 'intro-hover-phrase';
-  pgSpan.setAttribute('data-sketch', 'PostgreSQL extension');
-  pgSpan.textContent = INTRO_PG;
-  p2.appendChild(pgSpan);
+  const pgLink = document.createElement('a');
+  pgLink.href = '#pgtime';
+  pgLink.className = 'intro-hover-phrase';
+  pgLink.setAttribute('data-sketch', 'PostgreSQL extension');
+  pgLink.textContent = INTRO_PG;
+  p2.appendChild(pgLink);
 
   p2.appendChild(document.createTextNode(INTRO_P2_AFTER_PG_BEFORE_TRACER));
 
-  const tracerSpan = document.createElement('span');
-  tracerSpan.className = 'intro-hover-phrase';
-  tracerSpan.setAttribute('data-sketch', 'tracer for LLM agents');
-  tracerSpan.textContent = INTRO_TRACER;
-  p2.appendChild(tracerSpan);
+  const tracerLink = document.createElement('a');
+  tracerLink.href = '#traceback-ai';
+  tracerLink.className = 'intro-hover-phrase';
+  tracerLink.setAttribute('data-sketch', 'tracer for LLM agents');
+  tracerLink.textContent = INTRO_TRACER;
+  p2.appendChild(tracerLink);
 
   p2.appendChild(document.createTextNode(INTRO_P2_AFTER_TRACER));
 

@@ -7,7 +7,7 @@
 .recognition-section {
   position: relative;
   width: 100%;
-  padding: 90px 48px 100px 48px;
+  padding: 90px var(--gutter) 100px;
   background: #08080a;
   color: #F2F0EA;
   box-sizing: border-box;
@@ -72,9 +72,9 @@
 
 .recognition-eyebrow {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
-  color: #7A7A74;
+  color: #8A8A82;
   letter-spacing: 0.08em;
   margin-bottom: 14px;
   text-transform: uppercase;
@@ -195,7 +195,7 @@
   bottom: 14px;
   right: 14px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   color: #8A8A82;
   letter-spacing: 0.05em;
   transition: color 0.2s ease;
@@ -228,8 +228,8 @@
 
 .recognition-paper-meta {
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: #7A7A74;
+  font-size: 11.5px;
+  color: #8A8A82;
   margin-top: 4px;
   letter-spacing: 0.02em;
   text-align: center;
@@ -254,7 +254,7 @@
 
 .os-top-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   width: 100%;
   margin-bottom: 10px;
@@ -293,6 +293,8 @@
 
 .os-card-header {
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
   justify-content: space-between;
   align-items: center;
   width: 100%;
@@ -308,10 +310,10 @@
 
 .os-badge {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 2px 6px;
+  letter-spacing: 0.05em;
+  padding: 2px 5px;
   border-radius: 2px;
   text-transform: uppercase;
 }
@@ -337,14 +339,15 @@
 
 .os-card-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 2px;
 }
 
 .os-tag {
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  color: #6A6A64;
+  font-size: 11px;
+  color: #8A8A82;
   background: rgba(255, 255, 255, 0.03);
   padding: 1px 5px;
   border-radius: 2px;
@@ -457,7 +460,7 @@
 .recognition-rank-sub {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #7A7A74;
+  color: #8A8A82;
   letter-spacing: 0.02em;
 }
 
@@ -494,7 +497,7 @@
   position: absolute;
   top: 2px;
   width: 1px;
-  height: 20px;
+  height: 12px;
   background: #F2F0EA;
   transform: translateX(-50%);
 }
@@ -510,18 +513,17 @@
   top: 16px;
   left: 0;
   font-family: var(--font-mono);
-  font-size: 9px;
-  color: #5A5A54;
+  font-size: 11px;
+  color: #8A8A82;
 }
 
 .ruler-label-top5 {
   position: absolute;
   top: 16px;
   left: 5%;
-  transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 9px;
-  color: #6A6A64;
+  font-size: 11px;
+  color: #8A8A82;
 }
 
 .ruler-label-max {
@@ -529,15 +531,15 @@
   top: 16px;
   right: 0;
   font-family: var(--font-mono);
-  font-size: 9px;
-  color: #5A5A54;
+  font-size: 11px;
+  color: #8A8A82;
 }
 
 /* Medal Eyebrow & Shelf Baseline */
 .recognition-medals-eyebrow {
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: #7A7A74;
+  font-size: 11px;
+  color: #8A8A82;
   letter-spacing: 0.05em;
   margin-bottom: 8px;
 }
@@ -577,8 +579,8 @@
 
 .recognition-activity-sub {
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: #5A5A54;
+  font-size: 11.5px;
+  color: #8A8A82;
   margin-bottom: 28px;
 }
 
@@ -590,9 +592,9 @@
 
 .recognition-notebooks-header {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
-  color: #7A7A74;
+  color: #8A8A82;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 14px;
@@ -608,6 +610,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
   padding: 10px 12px;
   background: rgba(14, 15, 20, 0.6);
   border: 0.5px solid #1C1C19;
@@ -643,17 +646,19 @@
 
 .notebook-meta {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: #7A7A74;
+  font-size: 11px;
+  color: #8A8A82;
 }
 
 .notebook-badges {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 8px;
 }
 
 .notebook-upvote {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -697,11 +702,11 @@
 /* Responsive Collapse below ~900px */
 @media (max-width: 900px) {
   .recognition-section {
-    padding: 60px 20px;
+    padding: 60px var(--gutter);
   }
 
   .recognition-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
 
@@ -788,7 +793,5 @@
 }
 
 .honors-certs .os-tag {
-  font-size: 10px;
   padding: 3px 7px;
-  color: #8A8A82;
 }

@@ -21,6 +21,8 @@ type SketchRenderer = (
 interface SketchConfig {
   phrase: string;
   render: SketchRenderer;
+  /** Moment in the animation, in ms, that best stands alone as a still (reduced motion). */
+  still: number;
 }
 
 // ─── SVG Paths for the 4 Projects ───────────────────────────────────
@@ -664,11 +666,11 @@ function renderVerifierGate(ctx: CanvasRenderingContext2D, w: number, h: number,
 // ─── Sketch Configs ─────────────────────────────────────────────────
 
 const SKETCH_CONFIGS: SketchConfig[] = [
-  { phrase: 'SQL Doctor', render: renderVerifierGate },
-  { phrase: 'physics-informed neural network', render: renderVelocityField },
-  { phrase: 'reverse-designing airfoils', render: renderAirfoil },
-  { phrase: 'PostgreSQL extension', render: renderHistoryFork },
-  { phrase: 'tracer for LLM agents', render: renderAgentTracer }
+  { phrase: 'SQL Doctor', render: renderVerifierGate, still: 1200 },
+  { phrase: 'physics-informed neural network', render: renderVelocityField, still: 4000 },
+  { phrase: 'reverse-designing airfoils', render: renderAirfoil, still: 4760 },
+  { phrase: 'PostgreSQL extension', render: renderHistoryFork, still: 6460 },
+  { phrase: 'tracer for LLM agents', render: renderAgentTracer, still: 5568 }
 ];
 
 const SKETCH_LABELS: Record<string, string> = {
@@ -704,6 +706,7 @@ export class IntroSketchManager {
   private loopStarted = false;
   private cycleTimerId = 0;
   private isManualHover = false;
+  private calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   private sketchSize = 220;
   private boundSpans: Map<HTMLElement, number> = new Map();
@@ -768,25 +771,9 @@ export class IntroSketchManager {
 
       span.addEventListener('mouseenter', () => this.onManualEnter(i));
       span.addEventListener('mouseleave', () => this.onManualLeave());
-
-      span.addEventListener('touchstart', (e) => {
-        e.preventDefault();
-        if (this.isManualHover && this.activeIndex === i) {
-          this.onManualLeave();
-        } else {
-          this.onManualEnter(i);
-        }
-      }, { passive: false });
+      span.addEventListener('focus', () => this.onManualEnter(i));
+      span.addEventListener('blur', () => this.onManualLeave());
     }
-
-    document.addEventListener('touchstart', (e) => {
-      if (!this.isManualHover) return;
-      let isSketchSpan = false;
-      this.boundSpans.forEach((_, spanEl) => {
-        if (spanEl.contains(e.target as Node)) isSketchSpan = true;
-      });
-      if (!isSketchSpan) this.onManualLeave();
-    });
 
     this.highlightPhrase(0);
     this.startCycle();
@@ -810,6 +797,7 @@ export class IntroSketchManager {
 
   private startCycle(): void {
     this.stopCycle();
+    if (this.calm) return;
     this.cycleTimerId = window.setInterval(() => {
       if (this.isManualHover) return;
       const next = (this.activeIndex + 1) % SKETCH_CONFIGS.length;
@@ -828,8 +816,21 @@ export class IntroSketchManager {
 
   private transitionTo(index: number): void {
     if (index === this.activeIndex && this.nextIndex === -1 && !this.crossfading) return;
+    if (this.calm) {
+      this.show(index);
+      this.drawSketch(SKETCH_CONFIGS[index].still);
+      return;
+    }
     this.nextIndex = index;
     this.crossfading = true;
+  }
+
+  /** Swaps the sketch, highlighted phrase, label and diagram together. */
+  private show(index: number): void {
+    this.activeIndex = index;
+    this.activeSketch = SKETCH_CONFIGS[index];
+    this.highlightPhrase(index);
+    if (this.svgImgEl) this.svgImgEl.src = SVG_PATHS[index];
   }
 
   // ─── Phrase & Visual Sync ─────────────────────────────────────
@@ -856,6 +857,10 @@ export class IntroSketchManager {
   // ─── Render Loop ──────────────────────────────────────────────
 
   private startRenderLoop(): void {
+    if (this.calm) {
+      this.drawSketch(this.activeSketch.still);
+      return;
+    }
     this.loopStarted = true;
     if (this.rafId || this.paused) return;
     this.renderLoop(performance.now());
@@ -869,6 +874,13 @@ export class IntroSketchManager {
     }
   }
 
+  private drawSketch(time: number): void {
+    this.sketchCtx.clearRect(0, 0, this.sketchSize, this.sketchSize);
+    this.sketchCtx.globalAlpha = Math.max(0, Math.min(1, this.fadeAlpha));
+    this.activeSketch.render(this.sketchCtx, this.sketchSize, this.sketchSize, time);
+    this.sketchCtx.globalAlpha = 1;
+  }
+
   private renderLoop = (time: number): void => {
     if (this.crossfading) {
       if (this.nextIndex !== -1) {
@@ -876,15 +888,7 @@ export class IntroSketchManager {
         this.fadeAlpha -= (16 / CROSSFADE_MS);
         if (this.fadeAlpha <= 0) {
           this.fadeAlpha = 0;
-          this.activeIndex = this.nextIndex;
-          this.activeSketch = SKETCH_CONFIGS[this.activeIndex];
-          this.highlightPhrase(this.activeIndex);
-
-          // Update SVG diagram image in sync
-          if (this.svgImgEl) {
-            this.svgImgEl.src = SVG_PATHS[this.activeIndex];
-          }
-
+          this.show(this.nextIndex);
           this.nextIndex = -1;
         }
       } else {
@@ -897,11 +901,7 @@ export class IntroSketchManager {
       }
     }
 
-    // Render Canvas Sketch
-    this.sketchCtx.clearRect(0, 0, this.sketchSize, this.sketchSize);
-    this.sketchCtx.globalAlpha = Math.max(0, Math.min(1, this.fadeAlpha));
-    this.activeSketch.render(this.sketchCtx, this.sketchSize, this.sketchSize, time);
-    this.sketchCtx.globalAlpha = 1;
+    this.drawSketch(time);
 
     this.sketchCanvas.style.opacity = String(Math.max(0, Math.min(1, this.fadeAlpha)));
 

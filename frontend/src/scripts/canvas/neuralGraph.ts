@@ -23,11 +23,29 @@ interface Pulse {
   speed: number;
 }
 
+/** Canvas shadows are slow, so each glowing dot is drawn once here and copied every frame. */
+function glowSprite(radius: number, blur: number, shadow: string): HTMLCanvasElement {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const half = radius + blur * 1.5;
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = Math.ceil(half * 2 * dpr);
+  const ctx = sprite.getContext('2d') as CanvasRenderingContext2D;
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = shadow;
+  ctx.shadowBlur = blur;
+  ctx.beginPath();
+  ctx.arc(sprite.width / 2, sprite.height / 2, radius * dpr, 0, Math.PI * 2);
+  ctx.fill();
+  return sprite;
+}
+
 export class NeuralGraphEngine {
   private ctx: CanvasRenderingContext2D;
   private width: number = 0;
   private height: number = 0;
   private networks: Array<{ nodes: Node[]; edges: Edge[]; pulses: Pulse[] }> = [];
+  private nodeSprite = glowSprite(5, 10, '#ffffff');
+  private pulseSprite = glowSprite(2.5, 8, '#00f0ff');
 
   constructor(ctx: CanvasRenderingContext2D) {
     this.ctx = ctx;
@@ -137,7 +155,12 @@ export class NeuralGraphEngine {
     return { nodes, edges, pulses };
   }
 
-  public render(time: number) {
+  private stamp(sprite: HTMLCanvasElement, x: number, y: number) {
+    const size = sprite.width / Math.min(window.devicePixelRatio || 1, 2);
+    this.ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size);
+  }
+
+  public render(steps = 1) {
     if (!this.ctx || !this.width || !this.height) return;
 
     this.networks.forEach(net => {
@@ -153,7 +176,7 @@ export class NeuralGraphEngine {
 
       // 2. Animate and Draw Activation Pulses
       net.pulses.forEach(p => {
-        p.progress += p.speed;
+        p.progress += p.speed * steps;
         if (p.progress > 1) {
           p.progress = 0;
         }
@@ -161,32 +184,11 @@ export class NeuralGraphEngine {
         const px = p.edge.from.x + (p.edge.to.x - p.edge.from.x) * p.progress;
         const py = p.edge.from.y + (p.edge.to.y - p.edge.from.y) * p.progress;
 
-        this.ctx.beginPath();
-        this.ctx.fillStyle = '#ffffff';
-        this.ctx.shadowColor = '#00f0ff';
-        this.ctx.shadowBlur = 8;
-        this.ctx.arc(px, py, 2.5, 0, Math.PI * 2);
-        this.ctx.fill();
-        this.ctx.shadowBlur = 0;
+        this.stamp(this.pulseSprite, px, py);
       });
 
       // 3. Draw Network Vertices (Nodes)
-      net.nodes.forEach(n => {
-        // Outer glow
-        this.ctx.beginPath();
-        this.ctx.fillStyle = '#ffffff';
-        this.ctx.shadowColor = '#ffffff';
-        this.ctx.shadowBlur = 10;
-        this.ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-        this.ctx.fill();
-        this.ctx.shadowBlur = 0;
-
-        // Inner solid core
-        this.ctx.beginPath();
-        this.ctx.fillStyle = '#ffffff';
-        this.ctx.arc(n.x, n.y, n.radius * 0.6, 0, Math.PI * 2);
-        this.ctx.fill();
-      });
+      net.nodes.forEach(n => this.stamp(this.nodeSprite, n.x, n.y));
     });
   }
 }

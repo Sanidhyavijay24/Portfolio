@@ -81,9 +81,9 @@
   padding: 3px 0;
   text-decoration: none;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.12em;
-  color: #5A5A54;
+  color: #8A8A82;
   transition: color 0.25s ease;
 }
 

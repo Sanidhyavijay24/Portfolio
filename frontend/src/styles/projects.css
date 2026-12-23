@@ -14,7 +14,7 @@
   width: 100%;
   background-color: #08080a;
   color: var(--ink);
-  padding: 5rem max(48px, 6%);
+  padding: 5rem var(--gutter);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
@@ -131,6 +131,13 @@
 
 .project-links a:hover {
   border-color: var(--ink);
+}
+
+.project-live-note {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
 }
 
 .project-metrics {
@@ -474,7 +481,7 @@
 
 @media (max-width: 760px) {
   .projects-section {
-    padding: 4rem 20px;
+    padding: 4rem var(--gutter);
   }
 
   .projects-layout {

@@ -8,7 +8,7 @@
 
 import { LatentMap, type LatentCluster } from './canvas/latentMap';
 import { createSectionHeader } from './sectionHeader';
-import { observeVisibility } from './visibility';
+import { ambientSteps, observeVisibility } from './visibility';
 
 export interface ExploringTopic {
   id: string;
@@ -203,8 +203,13 @@ export function initExploringSection(): void {
   // Render loop, paused while the section is off-screen
   let visible = false;
   let rafId = 0;
+  let lastDraw = -Infinity;
   const loop = (now: number): void => {
-    engine.render(now);
+    const steps = ambientSteps(now, lastDraw);
+    if (steps) {
+      engine.render(now, steps);
+      lastDraw = now;
+    }
     rafId = visible ? requestAnimationFrame(loop) : 0;
   };
   observeVisibility(section, (v) => {

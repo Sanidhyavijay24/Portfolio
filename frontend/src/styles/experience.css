@@ -11,7 +11,7 @@
   position: relative;
   width: 100%;
   background-color: #060606;
-  padding: 5rem max(48px, 6%);
+  padding: 5rem var(--gutter);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -30,7 +30,7 @@
 .experience-container {
   position: relative;
   z-index: 2;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -194,7 +194,7 @@
 
 .skill-tag {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
   padding: 2px 8px;
   background: rgba(255, 255, 255, 0.04);
@@ -270,7 +270,7 @@
 
 @media (max-width: 768px) {
   .experience-section {
-    padding: 3.5rem 1.5rem;
+    padding: 3.5rem var(--gutter);
   }
 
   .experience-timeline-layout {
@@ -317,9 +317,9 @@
 
 .role-highlight-label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   color: #8A8A82;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -344,6 +344,7 @@
   }
 
   .role-highlight-label {
-    font-size: 9px;
+    font-size: 10px;
+    letter-spacing: 0;
   }
 }

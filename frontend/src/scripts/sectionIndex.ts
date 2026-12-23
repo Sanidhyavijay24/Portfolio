@@ -18,6 +18,7 @@ const SECTIONS: { id: string; num: string; label: string }[] = [
 ];
 
 export function initSectionIndex(lenis: Lenis): void {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nav = document.createElement('nav');
   nav.className = 'section-index';
   nav.setAttribute('aria-label', 'Section index');
@@ -37,7 +38,7 @@ export function initSectionIndex(lenis: Lenis): void {
     a.innerHTML = `<span class="section-index-label">${s.label}</span><span class="section-index-num">${s.num}</span><span class="section-index-tick" aria-hidden="true"></span>`;
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -8 });
+      lenis.scrollTo(target, { offset: -8, immediate: calm });
     });
 
     li.appendChild(a);

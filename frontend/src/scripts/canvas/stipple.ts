@@ -3,6 +3,8 @@
  * @description High-density corner stipple dither field with live organic pixel fading motion and occasional shooting star trails
  */
 
+import { isPhone } from '../visibility';
+
 interface StipplePixel {
   x: number;
   y: number;
@@ -57,8 +59,8 @@ export class StippleEngine {
     this.pixels = [];
     this.stars = [];
 
-    // Dense distribution: 2800 pixel dots per corner
-    const countPerCorner = 2800;
+    // A phone's hero is about a sixth of the desktop area, so it needs fewer dots
+    const countPerCorner = isPhone() ? 1800 : 2800;
 
     // 1. Bottom-Left Corner Cluster
     for (let i = 0; i < countPerCorner; i++) {
@@ -162,12 +164,12 @@ export class StippleEngine {
     });
   }
 
-  public render(time: number) {
+  public render(time: number, steps = 1) {
     if (!this.ctx || !this.width || !this.height) return;
 
     // 1. Spawning shooting stars occasionally (reduced frequency)
     const activeStars = this.stars.filter(s => s.active);
-    if (activeStars.length < 2 && Math.random() < 0.0035) {
+    if (activeStars.length < 2 && Math.random() < 0.0035 * steps) {
       this.spawnShootingStar();
     }
 
@@ -178,8 +180,8 @@ export class StippleEngine {
       const s = this.stars[i];
       if (!s.active) continue;
 
-      s.x += s.vx;
-      s.y += s.vy;
+      s.x += s.vx * steps;
+      s.y += s.vy * steps;
 
       // Deactivate star if it crosses bounds completely
       if (
@@ -212,12 +214,13 @@ export class StippleEngine {
 
     // 3. Render stipple pixels with twinkling, cursor glow, and shooting star trails
     this.ctx.fillStyle = '#ffffff';
+    const decay = 0.94 ** steps;
 
     for (let i = 0; i < this.pixels.length; i++) {
       const p = this.pixels[i];
 
       // Decay any existing lingering glow (simulates lingering wake effect)
-      p.glow *= 0.94;
+      p.glow *= decay;
 
       // Twin-frequency organic fading
       const fadeFactor = 0.25 + 0.75 * Math.sin(time * p.freq + p.phase);

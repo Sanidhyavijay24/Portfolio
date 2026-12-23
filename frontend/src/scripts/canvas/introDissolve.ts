@@ -301,14 +301,12 @@ export class IntroDissolveEngine {
   }
 
   /**
-   * Skip text assembly immediately for prefers-reduced-motion.
+   * Skip text assembly immediately (phones and prefers-reduced-motion). Nothing is left to draw.
    */
   public skipToEnd(): void {
     this.animationStarted = true;
     this.animationComplete = true;
-    this.running = true;
     if (this.onComplete) this.onComplete();
-    this.tick(performance.now());
   }
 
   /**
