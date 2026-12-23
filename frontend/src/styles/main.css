@@ -54,6 +54,8 @@
   right: 22px;
   transform: translate(8px, -50%);
   z-index: 50;
+  /* Keeps it readable over both the dark sections and the white contact band */
+  mix-blend-mode: difference;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s ease, transform 0.35s var(--ease-out-expo);
