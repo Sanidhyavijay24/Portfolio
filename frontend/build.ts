@@ -120,7 +120,9 @@ async function build(): Promise<void> {
     target: 'browser',
     format: 'esm',
     minify: true,
-    naming: 'main.js'
+    // The project machines are dynamic imports; each becomes a chunk fetched on demand
+    splitting: true,
+    naming: { entry: 'main.js', chunk: 'chunks/[name]-[hash].js' }
   });
 
   if (!buildResult.success) {

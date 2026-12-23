@@ -1,53 +1,36 @@
 /**
  * @file projects.ts
- * @description Projects section (03 // PROJECTS) as a wall of pasted stamps:
- * 1. Project data (single source for the stamps and the journal pages).
- * 2. Stamp wall builder: each project is a perforated stamp, pasted at a slight angle.
- * 3. "Re-paste" control that re-jitters the stamps.
- * 4. Paste-in entrance animation when the section scrolls into view.
- * 5. Clicking a stamp opens its field journal (journal.ts).
- * Respects prefers-reduced-motion.
+ * @description Projects section (03 // PROJECTS): six project names, each with a small working
+ * machine (machines/) that acts out what the project does, and its details alongside.
+ * Machines are separate chunks, fetched the first time their project is selected.
+ * The section moves on to the next project by itself until the visitor interacts with it.
  * @module frontend/scripts
  */
 
-import type Lenis from 'lenis';
 import { createSectionHeader } from './sectionHeader';
-import { lookFor, stampAspect, stampDecorHTML, stampHTML, stampVars, WALL_BASE } from './stamps';
-import { ProjectJournal } from './journal';
+import { addStipple, escapeHTML, machineHTML, mountMachine, type Machine, type MachineControl } from './machines/stage';
 
 export interface ProjectData {
   id: string;
-  code: string;
   title: string;
   /** One-line category, e.g. "Agentic query optimizer". */
   caption: string;
   desc: string;
   status: 'SHIPPED' | 'PUBLISHED' | 'IN PROGRESS';
-  /** Short notes for the journal page. */
   notes: string[];
-  /** Headline figures for the journal page: [value, label]. */
+  /** Headline figures: [value, label]. */
   metrics: [string, string][];
   tags: string[];
-  /** Hand-drawn system sketch shown in the journal. */
-  diagram: string;
-  /** Full architecture figure, linked from the journal. */
+  /** Full architecture figure, linked from the details. */
   architectureImg?: string;
   repoUrl?: string;
   liveUrl?: string;
   liveLabel?: string;
-  stamp: {
-    name: string; // big name printed on the stamp
-    denom: string; // headline number, printed where a stamp's value would be
-    unit: string;
-    sceneTitle?: string; // caption over the illustration (band layout)
-    note: string; // handwritten note in the journal
-  };
 }
 
 export const PROJECTS: ProjectData[] = [
   {
     id: 'sqldoctor',
-    code: '001',
     title: 'SQL Doctor',
     caption: 'Agentic query optimizer',
     desc: 'An agentic PostgreSQL optimizer: an LLM proposes query rewrites and indexes, and a deterministic verifier decides whether they are actually equivalent.',
@@ -60,16 +43,13 @@ export const PROJECTS: ProjectData[] = [
     ],
     metrics: [['50/50', 'bad rewrites rejected'], ['30/30', 'good ones accepted'], ['129', 'tests']],
     tags: ['Python', 'PostgreSQL 17', 'HypoPG', 'sqlglot', 'MCP', 'Gemini API'],
-    diagram: './sqldoctor.svg',
     architectureImg: './architecture/sqldoctor.svg',
     repoUrl: 'https://github.com/Sanidhyavijay24/sqlD',
     liveUrl: 'https://sanidhyavijay24.github.io/sqlD/',
-    liveLabel: 'Live showcase',
-    stamp: { name: 'SQL DOCTOR', denom: '50/50', unit: 'caught', sceneTitle: 'VERIFIER GATE', note: 'LLM proposes, verifier decides.' }
+    liveLabel: 'Live showcase'
   },
   {
     id: 'aeroml',
-    code: '002',
     title: 'AeroML',
     caption: 'Airfoil surrogate · inverse design',
     desc: 'A surrogate model trained on 6,000+ XFOIL-simulated airfoils: predicts performance from geometry, or searches backwards from a target performance to a geometry.',
@@ -82,16 +62,13 @@ export const PROJECTS: ProjectData[] = [
     ],
     metrics: [['0.91', 'test R² (L/D)'], ['6,000+', 'XFOIL airfoils'], ['3', 'seed ensemble']],
     tags: ['TensorFlow', 'ONNX', 'PCA', 'Ensemble', 'Bun / Hono', 'Render'],
-    diagram: './aeroml.svg',
     architectureImg: './architecture/aeroml.webp',
     repoUrl: 'https://github.com/Sanidhyavijay24/AeroML',
     liveUrl: 'https://aeroml-xg8f.onrender.com/',
-    liveLabel: 'Live demo',
-    stamp: { name: 'AEROML', denom: '0.91', unit: 'R²', note: 'seconds, not minutes.' }
+    liveLabel: 'Live demo'
   },
   {
     id: 'crowdease',
-    code: '003',
     title: 'CrowdEase',
     caption: 'Privacy-preserving crowd analytics',
     desc: 'Edge-based crowd analytics: real-time people detection and occupancy forecasting across multiple sites, without raw video ever leaving the site.',
@@ -104,15 +81,12 @@ export const PROJECTS: ProjectData[] = [
     ],
     metrics: [['95%', 'less bandwidth'], ['<50ms', 'latency'], ['IEEE', 'WcCST-26']],
     tags: ['YOLOv11', 'TensorRT', 'Transformer + LSTM', 'XGBoost', 'Federated'],
-    diagram: './crowdease.svg',
     architectureImg: './architecture/crowdease.svg',
     liveUrl: 'https://ieeexplore.ieee.org/document/11496296',
-    liveLabel: 'IEEE paper',
-    stamp: { name: 'CROWDEASE', denom: '95%', unit: 'less bandwidth', note: 'video never leaves the site.' }
+    liveLabel: 'IEEE paper'
   },
   {
     id: 'urbanpinn',
-    code: '004',
     title: 'UrbanPINN',
     caption: 'Physics-informed wind flow',
     desc: 'A physics-informed neural network simulating 3D wind flow across roughly 1.2 km² of midtown Manhattan, solving Navier–Stokes directly without a CFD mesh.',
@@ -125,14 +99,11 @@ export const PROJECTS: ProjectData[] = [
     ],
     metrics: [['~1.2km²', 'midtown Manhattan'], ['0', 'CFD meshes']],
     tags: ['PyTorch', 'PINNs', 'SIREN', 'Autodiff', 'Navier–Stokes'],
-    diagram: './urbanpinn.svg',
     architectureImg: './architecture/urbanpinn.webp',
-    repoUrl: 'https://github.com/Sanidhyavijay24/UrbanPINN',
-    stamp: { name: 'URBANPINN', denom: '1.2', unit: 'km²', note: 'no mesh. just physics.' }
+    repoUrl: 'https://github.com/Sanidhyavijay24/UrbanPINN'
   },
   {
     id: 'pgtime',
-    code: '005',
     title: 'PGTime',
     caption: 'Postgres time travel',
     desc: 'Automatic temporal tables for Postgres: one attach() call wires in a C trigger that records full row history, with no application changes.',
@@ -145,14 +116,11 @@ export const PROJECTS: ProjectData[] = [
     ],
     metrics: [['1', 'attach() call'], ['0', 'app changes'], ['3', 'SDKs']],
     tags: ['C', 'PostgreSQL', 'Triggers', 'Node / Python / Go'],
-    diagram: './pgtime.svg',
     architectureImg: './architecture/pgtime.webp',
-    repoUrl: 'https://github.com/Sanidhyavijay24/PGTime',
-    stamp: { name: 'PGTIME', denom: '1×', unit: 'attach()', sceneTitle: 'AS OF', note: 'one call. full history.' }
+    repoUrl: 'https://github.com/Sanidhyavijay24/PGTime'
   },
   {
     id: 'traceback-ai',
-    code: '006',
     title: 'Traceback AI',
     caption: 'LLM agent execution tracer',
     desc: 'An execution tracer for LLM agents, using a cascade-weighted blame algorithm to isolate which step in a multi-agent run actually caused a failure.',
@@ -164,34 +132,38 @@ export const PROJECTS: ProjectData[] = [
     ],
     metrics: [],
     tags: ['Python', 'Execution tracing', 'Multi-agent', 'Blame algorithm'],
-    diagram: './traceback-ai.svg',
-    repoUrl: 'https://github.com/Sanidhyavijay24/Traceback-AI',
-    stamp: { name: 'TRACEBACK AI', denom: 'β', unit: 'in progress', note: 'who actually broke it?' }
+    repoUrl: 'https://github.com/Sanidhyavijay24/Traceback-AI'
   }
 ];
 
-// ─── Wall ───────────────────────────────────────────────────────────
+const MACHINES: Record<string, () => Promise<{ default: Machine }>> = {
+  sqldoctor: () => import('./machines/sqldoctor.js'),
+  aeroml: () => import('./machines/aeroml.js'),
+  crowdease: () => import('./machines/crowdease.js'),
+  urbanpinn: () => import('./machines/urbanpinn.js'),
+  pgtime: () => import('./machines/pgtime.js'),
+  'traceback-ai': () => import('./machines/traceback.js')
+};
 
-const prefersReducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ─── Markup ─────────────────────────────────────────────────────────
 
-function stampWrapHTML(p: ProjectData, index: number): string {
-  const { pos, tpl } = lookFor(p);
-  const style = [
-    stampVars(p),
-    `--wf:${(pos.w / WALL_BASE).toFixed(4)}`,
-    `--wpx:${pos.w}px`,
-    `--xf:${pos.x}`,
-    `--yf:${(pos.y / WALL_BASE).toFixed(4)}`,
-    `--rot:${pos.rot}deg`,
-    `--ar:${stampAspect(p)}`,
-    `--d:${index * 90}ms`
-  ].join(';');
+const link = (url: string | undefined, label: string | undefined): string =>
+  url ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>` : '';
+
+function aboutHTML(p: ProjectData): string {
+  const metrics = p.metrics.map(([value, label]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join('');
   return `
-    <div class="stamp-wrap tpl-${tpl}" data-index="${index}" role="button" tabindex="0"
-         aria-haspopup="dialog" aria-label="Open the ${p.title} journal" style="${style}">
-      ${stampHTML(p)}${stampDecorHTML(p)}
-      <span class="stamp-hover-tag" aria-hidden="true">OPEN JOURNAL ↗</span>
-    </div>`;
+    <p class="project-desc">${escapeHTML(p.desc)}</p>
+    <div class="project-links">
+      ${link(p.liveUrl, p.liveLabel)}${link(p.repoUrl, 'Code')}${link(p.architectureImg, 'Architecture')}
+    </div>
+    ${metrics ? `<dl class="project-metrics">${metrics}</dl>` : ''}
+    ${p.status === 'IN PROGRESS' ? '<p class="project-wip">Still in progress.</p>' : ''}
+    <details class="project-more">
+      <summary>Notes and stack</summary>
+      <ul>${p.notes.map((n) => `<li>${escapeHTML(n)}</li>`).join('')}</ul>
+      <p>${p.tags.map(escapeHTML).join(' / ')}</p>
+    </details>`;
 }
 
 export function buildProjectsDOM(section: HTMLElement): void {
@@ -199,80 +171,130 @@ export function buildProjectsDOM(section: HTMLElement): void {
 
   const container = document.createElement('div');
   container.className = 'projects-container';
+  container.appendChild(createSectionHeader('03 // PROJECTS'));
 
-  const repaste = document.createElement('button');
-  repaste.className = 'projects-reseed-btn';
-  repaste.id = 'projects-repaste-btn';
-  repaste.setAttribute('aria-label', 'Re-paste the stamps at new angles');
-  repaste.innerHTML = 're-paste &#8635;';
-  container.appendChild(createSectionHeader('03 // PROJECTS', repaste));
+  const layout = document.createElement('div');
+  layout.className = 'projects-layout';
+  layout.innerHTML = `
+    <div class="project-tabs" role="tablist" aria-label="Projects" aria-orientation="vertical">
+      ${PROJECTS.map((p, i) => `
+        <button type="button" class="project-tab" role="tab" id="tab-${p.id}" data-project="${p.id}"
+                aria-controls="stage-${p.id}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">
+          <strong>${escapeHTML(p.title)}</strong><span>${escapeHTML(p.caption)}</span>
+        </button>`).join('')}
+    </div>
+    <div class="project-stages">
+      ${PROJECTS.map((p, i) => `<div class="project-stage" role="tabpanel" id="stage-${p.id}" aria-labelledby="tab-${p.id}" aria-busy="true"${i ? ' hidden' : ''}></div>`).join('')}
+    </div>
+    <div class="project-abouts">
+      ${PROJECTS.map((p, i) => `<div id="about-${p.id}"${i ? ' hidden' : ''}>${aboutHTML(p)}</div>`).join('')}
+    </div>`;
 
-  const intro = document.createElement('p');
-  intro.className = 'projects-intro';
-  intro.textContent = 'six projects, posted one at a time — pick a stamp to open its journal.';
-  container.appendChild(intro);
-
-  const wall = document.createElement('div');
-  wall.className = 'stamp-wall';
-  wall.id = 'stamp-wall';
-  wall.innerHTML =
-    PROJECTS.map((p, i) => stampWrapHTML(p, i)).join('') +
-    `<span class="stamp-air-label" aria-hidden="true">PAR AVION · BY AIR MAIL</span>
-     <p class="stamp-wall-note">every stamp here is a project.<br>click one to open its field journal ↗<small>Nº 001 – 006</small></p>`;
-
-  container.appendChild(wall);
+  container.appendChild(layout);
   section.appendChild(container);
-}
-
-/** Re-jitter every stamp's angle and offset (rotation stays near its base angle). */
-function repasteStamps(wall: HTMLElement): void {
-  wall.querySelectorAll<HTMLElement>('.stamp-wrap').forEach((el) => {
-    const p = PROJECTS[Number(el.dataset.index)];
-    const base = lookFor(p).pos.rot;
-    el.style.setProperty('--rot', `${(base + (Math.random() * 6 - 3)).toFixed(2)}deg`);
-    el.style.setProperty('--jx', `${(Math.random() * 2.4 - 1.2).toFixed(2)}em`);
-    el.style.setProperty('--jy', `${(Math.random() * 2 - 1).toFixed(2)}em`);
-  });
 }
 
 // ─── Init ───────────────────────────────────────────────────────────
 
-export function initProjectsSection(lenis?: Lenis): void {
+/** Runs each machine plays before the section moves on to the next project. */
+const RUNS_PER_PROJECT = 2;
+
+export function initProjectsSection(): void {
   const section = document.getElementById('projects-section');
   if (!section) return;
-
   buildProjectsDOM(section);
-  const wall = section.querySelector<HTMLElement>('#stamp-wall');
-  if (!wall) return;
 
-  const stampEl = (i: number): HTMLElement | null => wall.querySelector<HTMLElement>(`.stamp-wrap[data-index="${i}"]`);
-  const journal = new ProjectJournal(PROJECTS, stampEl, lenis);
+  const byId = (id: string): HTMLElement => section.querySelector(`#${id}`) as HTMLElement;
+  const tabs = [...section.querySelectorAll<HTMLElement>('.project-tab')];
+  const requested = new Map<string, Promise<MachineControl | null>>();
+  let selected = PROJECTS[0].id;
+  let cycling = true;
 
-  wall.addEventListener('click', (e) => {
-    const s = (e.target as HTMLElement).closest<HTMLElement>('.stamp-wrap');
-    if (s) journal.open(Number(s.dataset.index));
-  });
-  wall.addEventListener('keydown', (e) => {
-    const s = (e.target as HTMLElement).closest<HTMLElement>('.stamp-wrap');
-    if (s && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      journal.open(Number(s.dataset.index));
+  const fetchMachine = async (id: string): Promise<MachineControl | null> => {
+    const stage = byId(`stage-${id}`);
+    let control: MachineControl | null = null;
+    try {
+      const { default: machine } = await MACHINES[id]();
+      addStipple(section);
+      stage.innerHTML = machineHTML(machine);
+      control = mountMachine(stage, machine, (runs) => void afterRun(id, runs));
+    } catch (err) {
+      console.error(`Could not load the ${id} machine`, err);
+      stage.innerHTML = '<p class="project-note">This one did not load. Refresh the page to try again.</p>';
     }
+    stage.removeAttribute('aria-busy');
+    return control;
+  };
+  const load = (id: string): Promise<MachineControl | null> => {
+    let control = requested.get(id);
+    if (!control) requested.set(id, (control = fetchMachine(id)));
+    return control;
+  };
+  const start = async (id: string): Promise<void> => {
+    const control = await load(id);
+    if (id === selected) control?.start();
+  };
+
+  const afterRun = async (id: string, runs: number): Promise<void> => {
+    if (!cycling || id !== selected) return;
+    if (runs < RUNS_PER_PROJECT) {
+      (await load(id))?.playNext();
+      return;
+    }
+    const next = tabs[(tabs.findIndex((t) => t.dataset.project === id) + 1) % tabs.length];
+    await load(next.dataset.project as string);
+    // The visitor may have stepped in while the next machine was loading
+    if (cycling) choose(next);
+  };
+
+  const choose = (tab: HTMLElement): void => {
+    selected = tab.dataset.project as string;
+    for (const t of tabs) {
+      const on = t === tab;
+      const id = t.dataset.project;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      byId(`stage-${id}`).hidden = !on;
+      byId(`about-${id}`).hidden = !on;
+    }
+    void start(selected);
+    // On narrow screens the names are a sideways scroller
+    const list = tab.parentElement as HTMLElement;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    list.scrollTo({ left: tab.offsetLeft - list.offsetLeft - 20, behavior: calm ? 'auto' : 'smooth' });
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.project !== selected) choose(tab);
+    });
+    tab.addEventListener('keydown', (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      choose(next);
+      next.focus({ preventScroll: true });
+    });
   });
 
-  section.querySelector('#projects-repaste-btn')?.addEventListener('click', () => repasteStamps(wall));
+  // Any use of the section ends the cycle. Taps that only scroll the page don't count.
+  const stopCycle = (e: Event): void => {
+    if (e.type === 'click' && !(e.target as Element).closest('a, button, input, summary, .project-machine')) return;
+    cycling = false;
+    for (const type of ['click', 'input', 'focusin']) section.removeEventListener(type, stopCycle, true);
+  };
+  for (const type of ['click', 'input', 'focusin']) section.addEventListener(type, stopCycle, true);
 
-  // Paste-in entrance: stamps drop onto the wall one after another
-  if (prefersReducedMotion()) return;
-  wall.classList.add('anim-pending');
-  const observer = new IntersectionObserver(
+  // The first machine is fetched shortly before the section scrolls into view. It also has to stay
+  // out of the build's prerendered copy, which is taken from the top of the page.
+  const approach = new IntersectionObserver(
     (entries) => {
-      if (entries.some((en) => en.isIntersecting)) {
-        observer.disconnect();
-        wall.classList.remove('anim-pending');
-      }
+      if (!entries.some((en) => en.isIntersecting)) return;
+      approach.disconnect();
+      void start(selected);
     },
-    { threshold: 0.2 }
+    { rootMargin: '600px 0px' }
   );
-  observer.observe(wall);
+  approach.observe(section);
 }

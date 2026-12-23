@@ -1,21 +1,19 @@
 /**
  * @file projects.css
- * @description Styles for the Projects section (03 // PROJECTS):
- * a wall of perforated stamps pasted at slight angles, and the field journal
- * overlay that opens from a stamp (two-page spread on wide screens, swipeable
- * single page on narrow ones).
+ * @description Styles for the Projects section (03 // PROJECTS): project names and details on
+ * the left, the selected project's machine and its controls on the right. Narrow screens stack
+ * them, with the names as a sideways scroller. Drawing styles for the machines come last.
  */
 
-/* ─── Section Container ──────────────────────────────────────────── */
-
 .projects-section {
-  --paper: #EFEBE2;
-  --accent: #C9412A;
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-hand: 'Caveat', cursive;
+  --ink: #F2F0EA;
+  --muted: #9A9A92;
+  --line: rgba(242, 240, 234, 0.16);
+  --accent: #E0523A;
   position: relative;
   width: 100%;
   background-color: #08080a;
+  color: var(--ink);
   padding: 5rem max(48px, 6%);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   overflow: hidden;
@@ -24,1075 +22,570 @@
 .projects-container {
   max-width: 1200px;
   margin: 0 auto;
-  position: relative;
-  z-index: 2;
 }
 
-/* Re-paste control (sits in the section header row) */
-.projects-reseed-btn {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: #8A8A82;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-  padding: 4px 11px;
+.projects-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 64px;
+  align-items: start;
+}
+
+.projects-section [hidden] {
+  display: none;
+}
+
+.projects-section :focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ─── Names ──────────────────────────────────────────────────────── */
+
+.project-tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-tab {
+  padding: 12px 0 11px;
+  text-align: left;
+  color: #7d7d76;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
   cursor: pointer;
-  user-select: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
-.projects-reseed-btn:hover {
-  color: #F2F0EA;
-  border-color: rgba(255, 255, 255, 0.28);
-  background-color: rgba(255, 255, 255, 0.04);
+.project-tab:first-child {
+  padding-top: 0;
 }
 
-.projects-reseed-btn:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.4);
-  outline-offset: 2px;
+.project-tab:last-child {
+  border-color: rgba(242, 240, 234, 0.4);
 }
 
-.projects-intro {
-  font-family: var(--font-mono);
-  font-size: 12px;
+.project-tab strong {
+  display: block;
+  font: 400 42px/0.92 var(--font-header);
+  letter-spacing: 0.02em;
+}
+
+.project-tab span {
+  display: block;
+  margin-top: 6px;
+  font: 400 12.5px/1.45 var(--font-mono);
   color: #8A8A82;
-  letter-spacing: 0.04em;
-  margin: 18px 0 34px;
 }
 
-/* ─── The Wall ───────────────────────────────────────────────────── */
-
-/* Positions are fractions of the wall width (--xf, --yf, --wf) so the
-   collage keeps its composition as the container narrows. */
-.stamp-wall {
-  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  container-type: inline-size;
-  position: relative;
-  aspect-ratio: 1176 / 700;
+.project-tab:hover {
+  color: #c9c7c0;
 }
 
-.stamp-wrap {
-  --sw: calc(var(--wf) * 100cqw);
-  position: absolute;
-  left: calc(var(--xf) * 100%);
-  top: calc(var(--yf) * 100cqw);
-  width: var(--sw);
-  height: calc(var(--sw) * var(--ar));
-  font-size: calc(var(--sw) / 30);
-  transform: translate(var(--jx, 0px), var(--jy, 0px)) rotate(var(--rot));
-  transition: transform 0.45s var(--ease-out-expo), filter 0.45s var(--ease-out-expo), opacity 0.3s ease;
-  filter: drop-shadow(0 0.5em 0.7em rgba(0, 0, 0, 0.55)) drop-shadow(0 0.1em 0.15em rgba(0, 0, 0, 0.4));
-  cursor: pointer;
-  outline: none;
+.project-tab[aria-selected='true'] {
+  color: var(--ink);
 }
 
-.stamp-wall:hover .stamp-wrap:not(:hover):not(:focus-visible) {
-  opacity: 0.55;
+.project-tab[aria-selected='true'] span {
+  color: #c9c7c0;
 }
 
-.stamp-wrap:hover,
-.stamp-wrap:focus-visible {
-  z-index: 30;
-  transform: translate(var(--jx, 0px), calc(var(--jy, 0px) - 10px)) rotate(0deg) scale(1.05);
-  filter: drop-shadow(0 1.6em 1.6em rgba(0, 0, 0, 0.65)) drop-shadow(0 0.2em 0.3em rgba(0, 0, 0, 0.4));
+/* ─── Details ────────────────────────────────────────────────────── */
+
+.project-abouts {
+  display: grid;
+  padding-top: 26px;
 }
 
-.stamp-wrap.is-open {
+/* All six share one cell, so the section keeps its height as it moves between projects */
+.project-abouts > div {
+  grid-area: 1 / 1;
+}
+
+.project-abouts > [hidden] {
+  display: block;
   visibility: hidden;
 }
 
-.stamp-hover-tag {
-  position: absolute;
-  left: 50%;
-  bottom: -2.6em;
-  transform: translate(-50%, -4px);
-  font-family: var(--font-mono);
-  font-size: max(10px, 0.75em);
-  letter-spacing: 0.14em;
-  color: #F2F0EA;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.25s ease, transform 0.35s var(--ease-out-expo);
-  pointer-events: none;
+.project-desc {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 52ch;
 }
 
-.stamp-wrap:hover .stamp-hover-tag,
-.stamp-wrap:focus-visible .stamp-hover-tag {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-/* Paste-in entrance: stamps drop onto the wall one after another */
-.stamp-wall .stamp-wrap,
-.stamp-wall .stamp-air-label,
-.stamp-wall .stamp-wall-note {
-  animation: stamp-paste 0.7s var(--ease-out-expo) both;
-  animation-delay: var(--d, 600ms);
-}
-
-.stamp-wall.anim-pending .stamp-wrap,
-.stamp-wall.anim-pending .stamp-air-label,
-.stamp-wall.anim-pending .stamp-wall-note {
-  animation: none;
-  opacity: 0;
-}
-
-@keyframes stamp-paste {
-  from {
-    opacity: 0;
-    translate: 0 -18px;
-    scale: 1.08;
-  }
-}
-
-/* ─── Stamp Body ─────────────────────────────────────────────────── */
-
-/* Perforated edge: a dot grid punched out of the border, solid in the middle.
-   Shadows go on the wrapper as drop-shadow because the mask clips box-shadow. */
-.stamp {
-  --r: 0.36em;
-  --g: 1em;
-  position: absolute;
-  inset: 0;
-  padding: 0.9em;
-  background: var(--paper);
-  -webkit-mask:
-    radial-gradient(var(--r) at 50% 50%, #0000 97%, #000) calc(var(--g) / -2) calc(var(--g) / -2) / var(--g) var(--g) round,
-    linear-gradient(#000 0 0) center / calc(100% - var(--g)) calc(100% - var(--g)) no-repeat;
-  mask:
-    radial-gradient(var(--r) at 50% 50%, #0000 97%, #000) calc(var(--g) / -2) calc(var(--g) / -2) / var(--g) var(--g) round,
-    linear-gradient(#000 0 0) center / calc(100% - var(--g)) calc(100% - var(--g)) no-repeat;
-}
-
-.stamp-grain {
-  position: absolute;
-  inset: 0;
-  background-image: var(--grain);
-  mix-blend-mode: multiply;
-  opacity: 0.32;
-  pointer-events: none;
-}
-
-.stamp-face {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.stamp-scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.stamp-scene .f1 { fill: var(--c1); }
-.stamp-scene .f2 { fill: var(--c2); }
-.stamp-scene .f3 { fill: var(--c3); }
-.stamp-scene .fi { fill: var(--ink); }
-.stamp-scene .si { stroke: var(--ink); fill: none; }
-.stamp-scene .s3 { stroke: var(--c3); fill: none; }
-.stamp-scene .sa { stroke: var(--accent); fill: none; }
-
-/* Template: side bands (after the 1973 Nepal issue) */
-.tpl-band .stamp-face {
-  display: grid;
-  grid-template-columns: 17% 1fr 17%;
-  background: var(--band);
-  color: var(--bandText);
-}
-
-.stamp-band {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.6em 0 0.7em;
-  min-height: 0;
-}
-
-.stamp-band-code {
-  font-family: var(--font-mono);
-  font-size: 0.62em;
-  letter-spacing: 0.08em;
-}
-
-.stamp-vname {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--font-header);
-  font-size: 2.7em;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-}
-
-.stamp-vsub {
-  writing-mode: vertical-rl;
-  font-family: var(--font-mono);
-  font-size: 0.58em;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  opacity: 0.85;
-  white-space: nowrap;
-}
-
-.stamp-denom {
-  font-family: var(--font-serif);
-  font-weight: 800;
-  font-size: 1.55em;
-  line-height: 0.9;
-  text-align: center;
-}
-
-.stamp-denom small,
-.stamp-denom-over small,
-.stamp-p-denom small {
-  display: block;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.36em;
-  letter-spacing: 0.1em;
-  margin-top: 0.3em;
-  text-transform: uppercase;
-}
-
-.stamp-scene-box {
-  position: relative;
-  overflow: hidden;
-}
-
-.stamp-scene-title {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.55em;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.78em;
-  letter-spacing: 0.14em;
-  color: var(--ink);
-}
-
-/* Template: name in the paper margin (after the 2001 Kazakhstan issue) */
-.tpl-margin .stamp-face {
-  display: grid;
-  grid-template-columns: 2.1em 1fr;
-  grid-template-rows: 1fr 1.7em;
-  background: var(--paper);
-  color: var(--band);
-}
-
-.stamp-mname {
-  grid-row: 1 / 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  padding: 0.2em 0;
-}
-
-.stamp-mname .big {
-  font-family: var(--font-header);
-  font-size: 2.1em;
-  letter-spacing: 0.06em;
-  line-height: 1;
-}
-
-.stamp-mname .small {
-  font-family: var(--font-mono);
-  font-size: 0.55em;
-  letter-spacing: 0.16em;
-}
-
-.tpl-margin .stamp-scene-box {
-  margin-left: 0.4em;
-}
-
-.stamp-denom-over {
-  position: absolute;
-  top: 0.35em;
-  right: 0.5em;
-  font-family: var(--font-serif);
-  font-weight: 800;
-  font-size: 2.2em;
-  line-height: 0.9;
-  color: var(--ink);
-  text-align: right;
-}
-
-.stamp-mfoot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-left: 0.4em;
-  font-family: var(--font-mono);
-  font-size: 0.6em;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* Template: flat poster (after the museum posters and bookmarks) */
-.tpl-poster .stamp-face {
-  background: linear-gradient(var(--sky), var(--c1));
-  color: var(--ink);
-}
-
-.stamp-p-top {
-  position: absolute;
-  top: 0.8em;
-  left: 0.9em;
-  font-family: var(--font-mono);
-  font-size: 0.58em;
-  letter-spacing: 0.14em;
-}
-
-.stamp-p-head {
-  position: absolute;
-  top: 1.9em;
-  left: 0.9em;
-  max-width: 50%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5em;
-}
-
-.stamp-p-title {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 2.15em;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-}
-
-.stamp-p-sub {
-  font-family: var(--font-mono);
-  font-size: 0.58em;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.4;
-  max-width: 90%;
-}
-
-.stamp-p-denom {
-  position: absolute;
-  left: 0.7em;
-  bottom: 0.65em;
-  font-family: var(--font-serif);
-  font-weight: 800;
-  font-size: 2em;
-  line-height: 0.9;
-}
-
-/* ─── Paste-ups: tape, postmarks, labels ─────────────────────────── */
-
-.stamp-tape {
-  position: absolute;
-  width: 5.2em;
-  height: 1.5em;
-  z-index: 3;
-  pointer-events: none;
-  background: rgba(232, 221, 192, 0.62);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  clip-path: polygon(3% 8%, 9% 0, 15% 9%, 22% 1%, 30% 7%, 70% 3%, 78% 9%, 86% 0, 93% 8%, 100% 2%, 97% 50%, 100% 98%, 92% 91%, 85% 100%, 77% 92%, 30% 97%, 22% 90%, 14% 100%, 7% 92%, 0 97%, 3% 50%);
-}
-
-.stamp-decor {
-  position: absolute;
-  z-index: 4;
-  pointer-events: none;
-}
-
-.stamp-postmark {
-  display: block;
-  width: 9.5em;
-  color: var(--accent);
-  opacity: 0.78;
-  mix-blend-mode: multiply;
-}
-
-.stamp-air-label {
-  position: absolute;
-  left: 26%;
-  top: 52cqw;
-  z-index: 1;
-  padding: 0.55em 1em;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  color: #17181C;
-  background: var(--paper);
-  rotate: -7deg;
-  border: 6px solid transparent;
-  border-image: repeating-linear-gradient(-45deg, var(--accent) 0 8px, var(--paper) 8px 14px, #17181C 14px 22px, var(--paper) 22px 28px) 6;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
-  --d: 700ms;
-}
-
-.stamp-wall-note {
-  position: absolute;
-  left: 76%;
-  top: 52cqw;
-  z-index: 1;
-  width: 190px;
-  padding: 14px 16px 16px;
-  rotate: 3deg;
-  background: #EFE9DC;
-  color: #2a2a30;
-  font-family: var(--font-hand);
-  font-size: 22px;
-  line-height: 1.05;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
-  --d: 800ms;
-}
-
-.stamp-wall-note small {
-  display: block;
-  margin-top: 8px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: #6b6b72;
-}
-
-/* ─── Journal Overlay ────────────────────────────────────────────── */
-
-.journal {
-  --paper: #EFEBE2;
-  --accent: #C9412A;
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-hand: 'Caveat', cursive;
-  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  visibility: hidden;
-}
-
-.journal.on {
-  visibility: visible;
-}
-
-.journal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(4, 4, 5, 0.84);
-  backdrop-filter: blur(5px);
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-
-.journal.on .journal-backdrop {
-  opacity: 1;
-}
-
-.journal .book-stage {
-  position: absolute;
-  inset: 0;
-  perspective: 2400px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.journal.on .book-stage {
-  opacity: 1;
-}
-
-.journal .book {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--W) * 2);
-  height: var(--H);
-  margin-left: calc(var(--W) * -1);
-  margin-top: calc(var(--H) / -2 - 22px);
-  transform-style: preserve-3d;
-  transform-origin: 75% 50%;
-  transition: transform 0.7s var(--ease-out-expo);
-  font-size: calc(var(--W) / 34);
-}
-
-.journal .book.no-anim,
-.journal .book.no-anim * {
-  transition: none !important;
-}
-
-.journal .page,
-.journal .leaf,
-.journal .cover {
-  position: absolute;
-  top: 0;
-  width: var(--W);
-  height: var(--H);
-}
-
-.journal .page.recto {
-  left: var(--W);
-}
-
-.journal .cover,
-.journal .leaf.fwd {
-  left: var(--W);
-  transform-origin: left center;
-}
-
-.journal .leaf.bwd {
-  left: 0;
-  transform-origin: right center;
-}
-
-.journal .cover,
-.journal .leaf {
-  transform-style: preserve-3d;
-  transition: transform 0.95s var(--ease-in-out-cubic);
-}
-
-.journal .book.open .cover {
-  transform: rotateY(-180deg);
-}
-
-.journal .side {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow: hidden;
-}
-
-.journal .side.back {
-  transform: rotateY(180deg);
-}
-
-/* Cover */
-.journal .cover-front {
-  border-radius: 3px 10px 10px 3px;
-  background: var(--c1);
-  background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 5px);
-  box-shadow: inset 6px 0 10px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 18px 40px rgba(0, 0, 0, 0.6);
-  color: var(--ink);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.2em;
-}
-
-.journal .cover-front::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--grain);
-  background-size: 200px;
-  opacity: 0.14;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-/* Elastic band */
-.journal .cover-front::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 9%;
-  width: 4.5%;
-  background: rgba(0, 0, 0, 0.55);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
-}
-
-.journal .cover-label {
-  position: absolute;
-  top: 1.6em;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.8em;
-  letter-spacing: 0.4em;
-}
-
-.journal .cover-stamp {
-  position: relative;
-  transform: rotate(-3deg);
-}
-
-.journal .cover-title {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 2.6em;
-  line-height: 1;
-  text-align: center;
-  padding: 0 1em;
-}
-
-.journal .cover-no {
-  font-family: var(--font-mono);
-  font-size: 0.8em;
-  letter-spacing: 0.3em;
-}
-
-.stamp-static {
-  position: relative;
-  filter: drop-shadow(0 0.4em 0.5em rgba(0, 0, 0, 0.35));
-}
-
-/* Pages */
-.journal .paper {
-  background: #F4EFE4;
-  color: #26262c;
-}
-
-.journal .paper::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--grain);
-  background-size: 220px;
-  opacity: 0.09;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-.journal .verso-side {
-  border-radius: 8px 2px 2px 8px;
-}
-
-/* Gutter shading */
-.journal .verso-side::after,
-.journal .recto-side::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.journal .verso-side::after {
-  background: linear-gradient(to left, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 10%);
-}
-
-.journal .recto-side {
-  border-radius: 2px 8px 8px 2px;
-}
-
-.journal .recto-side::after {
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 10%);
-}
-
-/* Page edges stacked under the right-hand page */
-.journal .page.recto {
-  box-shadow: 1px 1px 0 #d9d2c2, 2px 2px 0 #cbc3b1, 3px 3px 0 #ddd6c7, 4px 4px 0 #c4bba8, 0 20px 40px rgba(0, 0, 0, 0.55);
-  border-radius: 2px 8px 8px 2px;
-}
-
-.journal .pg {
-  position: absolute;
-  inset: 0;
-  padding: 2.4em 2.4em 2em;
-  display: flex;
-  flex-direction: column;
-}
-
-.journal .pg-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.72em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #6a6760;
-}
-
-.journal .pg-foot {
-  margin-top: auto;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.7em;
-  letter-spacing: 0.2em;
-  color: #8a867c;
-}
-
-.journal .verso-stamp {
-  position: relative;
-  align-self: center;
-  margin: 2.2em 0 0.6em;
-  transform: rotate(-4deg);
-}
-
-.journal .verso-stamp .stamp-tape {
-  width: 4.4em;
-  height: 1.3em;
-}
-
-.journal .hand-note {
-  font-family: var(--font-hand);
-  font-size: 1.85em;
-  color: #3A3B41;
-  transform: rotate(-2deg);
-  margin: 0.2em 0 0.5em 1.2em;
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-}
-
-.journal .hand-note svg {
-  width: 2.2em;
-  height: 1.4em;
-}
-
-.journal .verso-fig {
-  margin-top: 0.2em;
-}
-
-/* The sketches are drawn light-on-dark for the site; inverted they read as pencil on paper */
-.journal .verso-fig img {
-  width: 100%;
-  display: block;
-  filter: invert(1) contrast(1.1);
-  mix-blend-mode: multiply;
-}
-
-.journal .recto-side .pg {
-  padding-left: 3.4em;
-}
-
-/* Red margin rule */
-.journal .recto-side .pg::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 2.3em;
-  width: 1px;
-  background: rgba(201, 65, 42, 0.35);
-}
-
-.journal .rubber {
-  font-family: var(--font-header);
-  font-size: 1.5em;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  border: 2px solid var(--accent);
-  padding: 0.05em 0.45em 0;
-  transform: rotate(-7deg);
-  opacity: 0.85;
-}
-
-.journal .rubber.wip {
-  color: #17181C;
-  border-color: #17181C;
-}
-
-.journal .r-title {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 2.9em;
-  line-height: 1;
-  margin: 0.55em 0 0.35em;
-  color: #1c1c22;
-  letter-spacing: -0.01em;
-}
-
-.journal .r-desc {
-  font-size: 1.02em;
-  line-height: 1.5;
-  color: #3c3b40;
-}
-
-.journal .r-label {
-  font-family: var(--font-mono);
-  font-size: 0.7em;
-  letter-spacing: 0.22em;
-  color: #8a867c;
-  margin: 1.3em 0 0.1em;
-}
-
-.journal .r-notes {
-  list-style: none;
-  font-size: 0.94em;
-  line-height: 1.75em;
-  color: #2f2f35;
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.75em - 1px), rgba(23, 24, 28, 0.12) calc(1.75em - 1px), rgba(23, 24, 28, 0.12) 1.75em);
-}
-
-.journal .r-notes li {
-  padding-left: 1.1em;
-  position: relative;
-}
-
-.journal .r-notes li::before {
-  content: '—';
-  position: absolute;
-  left: 0;
-  color: #9a958a;
-}
-
-.journal .r-metrics {
-  display: flex;
-  gap: 1.6em;
-  margin: 1.1em 0 0.9em;
-}
-
-.journal .r-metrics div {
-  display: flex;
-  flex-direction: column;
-}
-
-.journal .r-metrics b {
-  font-family: var(--font-serif);
-  font-weight: 800;
-  font-size: 1.8em;
-  line-height: 1;
-  color: #1c1c22;
-}
-
-.journal .r-metrics span {
-  font-family: var(--font-mono);
-  font-size: 0.62em;
-  letter-spacing: 0.08em;
-  color: #77736a;
-  margin-top: 0.3em;
-  text-transform: uppercase;
-}
-
-.journal .r-spacer {
-  height: 1em;
-}
-
-.journal .r-tags {
+.project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4em;
+  gap: 10px 22px;
+  margin-top: 16px;
 }
 
-.journal .r-tags span {
-  font-family: var(--font-mono);
-  font-size: 0.66em;
-  padding: 0.25em 0.6em;
-  background: #E7E0D0;
-  border: 1px solid #d3cab6;
-  color: #45433d;
-}
-
-.journal .r-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6em;
-  margin-top: 1.3em;
-}
-
-.journal .r-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.75em 1.15em;
-  font-family: var(--font-mono);
-  font-size: max(11px, 0.8em);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.project-links a {
+  font: 500 13px/1.6 var(--font-mono);
+  color: var(--ink);
   text-decoration: none;
-  color: #17181C;
+  border-bottom: 1px solid #8A8A82;
+}
+
+.project-links a:hover {
+  border-color: var(--ink);
+}
+
+.project-metrics {
+  display: flex;
+  gap: 26px;
+  margin-top: 24px;
+}
+
+.project-metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.project-metrics dd {
+  font: 400 40px/1 var(--font-header);
+  letter-spacing: 0.02em;
+}
+
+.project-metrics dt {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.project-wip {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.project-more {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #c9c7c0;
+}
+
+.project-more summary {
+  cursor: pointer;
+  font: 500 13px/1.6 var(--font-mono);
+  color: var(--muted);
+}
+
+.project-more summary:hover {
+  color: var(--ink);
+}
+
+.project-more ul {
+  margin: 8px 0 0 17px;
+}
+
+.project-more li {
+  margin-top: 5px;
+}
+
+.project-more p {
+  margin-top: 10px;
+  font: 400 12.5px/1.6 var(--font-mono);
+  color: var(--muted);
+}
+
+/* ─── Stage ──────────────────────────────────────────────────────── */
+
+.project-stages {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  /* The tallest machine with its longest verdict, so the sections below never move.
+     Under 1080px the left column is the taller one and does the same job. */
+  min-height: 890px;
+}
+
+.project-cases {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 16px;
+}
+
+.project-cases button {
+  font: 500 13px/1.4 var(--font-mono);
+  color: var(--muted);
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+}
+
+.project-cases button[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.project-rows p {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font: 400 13.5px/1.5 var(--font-mono);
+}
+
+.project-rows p:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.project-rows span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* No ligatures: >= has to read as the two characters typed in SQL */
+.project-rows code {
+  font: inherit;
+  font-variant-ligatures: none;
+  font-feature-settings: 'calt' 0;
+  overflow-wrap: anywhere;
+}
+
+.project-rows b {
+  min-width: 62px;
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-stage[data-alert] .project-rows b,
+.project-stage[data-alert] .project-state,
+.project-rows b[data-mark] {
+  color: var(--accent);
+}
+
+.project-controls {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 1fr) auto auto;
+  gap: 20px;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font: 400 13.5px/1.4 var(--font-mono);
+}
+
+.project-controls output {
+  display: inline-block;
+  min-width: 2ch;
+  font-weight: 700;
+}
+
+.project-state {
+  min-width: 17ch;
+  color: var(--muted);
+}
+
+.project-controls input {
+  appearance: none;
+  width: 100%;
+  height: 28px;
   background: transparent;
-  border: 1.5px solid #17181C;
-  border-radius: 3px;
+  cursor: pointer;
+}
+
+.project-controls input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: #8A8A82;
+}
+
+.project-controls input::-moz-range-track {
+  height: 1px;
+  background: #8A8A82;
+}
+
+.project-controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 22px;
+  margin-top: -11px;
+  background: var(--ink);
+}
+
+.project-controls input::-moz-range-thumb {
+  width: 10px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+.project-auto {
+  padding: 10px 14px;
+  font: 500 13px/1.2 var(--font-mono);
+  color: #08080a;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.journal .r-link.primary {
-  background: #17181C;
-  color: var(--paper);
+.project-auto:hover {
+  color: var(--ink);
+  background: transparent;
 }
 
-.journal .r-link:hover {
-  background: #17181C;
-  color: var(--paper);
+.project-auto:disabled {
+  color: var(--ink);
+  background: transparent;
+  opacity: 0.45;
+  cursor: default;
 }
 
-.journal .r-link.primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+.project-verdict {
+  margin-top: 14px;
+  min-height: 1.5em;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.journal .r-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.project-verdict[data-verdict='rejected'] {
+  color: var(--accent);
 }
 
-.journal-controls {
+.project-note {
+  margin-top: 6px;
+  max-width: 68ch;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ─── Machine drawing ────────────────────────────────────────────── */
+
+.project-stipple {
   position: absolute;
-  left: 50%;
-  bottom: 22px;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 10px;
-  align-items: center;
+}
+
+.project-machine {
+  --paper: #08080a;
+  --hi: #e2dfd6;
+  --mid: #a5a299;
+  --lo: #706e67;
+  --faint: #4a4944;
+  max-width: 680px;
+  margin: 6px auto 0;
+  user-select: none;
+}
+
+.iso-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  cursor: ns-resize;
+}
+
+.iso-svg path,
+.iso-svg circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.iso-fill { fill: var(--paper); }
+.iso-solid[data-lit] > .iso-fill { fill: #1b1b1b; }
+
+.iso-shade[data-shade='0'] { fill: url(#stipple-0); }
+.iso-shade[data-shade='1'] { fill: url(#stipple-1); }
+.iso-shade[data-shade='2'] { fill: url(#stipple-2); }
+.iso-shade[data-shade='3'] { fill: url(#stipple-3); }
+.iso-top { fill: url(#stipple-top); }
+
+.iso-solid[data-lit] > .iso-top { fill: url(#stipple-lit); }
+.iso-solid[data-lit] > .iso-shade { fill: url(#stipple-top); }
+.iso-solid[data-lit] > .iso-shade[data-shade='2'],
+.iso-solid[data-lit] > .iso-shade[data-shade='3'] { fill: #4a4945; }
+
+.iso-halo {
+  fill: #000;
+  filter: blur(9px);
+  opacity: 0.9;
+  transform: translateY(3px);
+}
+
+.iso-line {
+  fill: none;
+  stroke: var(--lo);
+  stroke-width: 0.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iso-line[data-tone='hi'] { stroke: var(--hi); }
+.iso-line[data-tone='mid'] { stroke: var(--mid); }
+.iso-line[data-tone='faint'] { stroke: var(--faint); }
+.iso-line[data-tone='lit'],
+.iso-solid[data-lit] > .iso-edge { stroke: var(--ink); }
+.iso-line[data-dotted] { stroke-dasharray: 0.01 3.5; stroke-width: 1; }
+.iso-line[data-dashed] { stroke-dasharray: 3 3; }
+.iso-line.ghost { stroke-dasharray: 5 4; }
+.iso-line.thick { stroke-width: 1.8; }
+
+.project-stage[data-alert] path.alarm,
+.project-stage[data-alert] .alarm .iso-edge,
+.project-stage[data-alert] .alarm .iso-line,
+.project-machine .blamed .iso-edge,
+.project-machine .blamed .iso-line { stroke: var(--accent); }
+
+.iso-dots circle { fill: var(--ink); opacity: 0.32; }
+.iso-dots[data-tone='hi'] circle { opacity: 0.85; }
+.iso-dots[data-tone='mid'] circle { opacity: 0.45; }
+.iso-dots[data-tone='lo'] circle { opacity: 0.22; }
+
+.iso-face-text {
+  fill: var(--mid);
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: #8A8A82;
-  opacity: 0;
-  transition: opacity 0.3s ease 0.5s;
+  letter-spacing: 0.04em;
 }
 
-.journal.on.opened .journal-controls {
-  opacity: 1;
+.iso-face-text[data-tone='hi'] { fill: var(--hi); }
+.iso-face-text[data-tone='lo'] { fill: var(--lo); }
+
+/* ─── Narrow screens ─────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .project-stages {
+    min-height: 0;
+  }
+
+  .projects-layout {
+    grid-template-columns: 270px minmax(0, 1fr);
+    column-gap: 40px;
+  }
+
+  .project-tab strong {
+    font-size: 38px;
+  }
+
+  .project-controls {
+    grid-template-columns: auto 1fr;
+  }
 }
 
-.journal-controls button {
-  white-space: nowrap;
-  font: inherit;
-  color: #F2F0EA;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 7px 14px;
-  border-radius: 3px;
-  cursor: pointer;
-}
-
-.journal-controls button:hover {
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-.journal-controls button:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
-  outline-offset: 2px;
-}
-
-.journal-count {
-  min-width: 74px;
-  text-align: center;
-  letter-spacing: 0.14em;
-}
-
-/* ─── Narrow screens: loose column + single swipeable page ───────── */
-
-@media (max-width: 880px) {
+@media (max-width: 760px) {
   .projects-section {
-    padding: 3.5rem 1.5rem 4.5rem;
+    padding: 4rem 20px;
   }
 
-  .stamp-wall {
-    container-type: normal;
-    aspect-ratio: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-    padding: 10px 0 40px;
+  .projects-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 24px;
   }
 
-  .stamp-wrap {
-    --sw: min(var(--wpx), 84vw);
-    position: relative;
-    left: auto;
-    top: auto;
+  .project-stages {
+    grid-column: 1;
+    grid-row: auto;
   }
 
-  .stamp-wrap:nth-child(odd) {
-    margin-left: 6vw;
-  }
-
-  .stamp-wrap:nth-child(even) {
-    margin-right: 6vw;
-  }
-
-  .stamp-wall-note,
-  .stamp-air-label {
-    display: none;
-  }
-
-  .stamp-wall:hover .stamp-wrap:not(:hover) {
-    opacity: 1;
-  }
-
-  .journal .book {
-    width: var(--W);
-    margin-left: calc(var(--W) / -2);
-    transform-origin: 50% 50%;
-  }
-
-  .journal .m-pages {
-    position: absolute;
-    inset: 0;
-    display: flex;
+  .project-tabs {
+    flex-direction: row;
+    gap: 22px;
+    margin: 0 -20px;
+    padding: 4px 20px 0;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    border-radius: 8px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
     scrollbar-width: none;
   }
 
-  .journal .m-pages::-webkit-scrollbar {
+  .project-tab,
+  .project-tab:last-child {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0 0 10px;
+    border-color: transparent;
+  }
+
+  .project-tab[aria-selected='true'] {
+    border-color: var(--ink);
+  }
+
+  .project-tab strong {
+    font-size: 32px;
+  }
+
+  .project-tab span {
+    display: none;
+    white-space: nowrap;
+  }
+
+  .project-tab[aria-selected='true'] span {
+    display: block;
+  }
+
+  /* The first machine's height, held until it arrives */
+  .project-stage[aria-busy] {
+    min-height: calc(414px + 78.9vw);
+  }
+
+  .project-abouts {
+    padding-top: 0;
+  }
+
+  /* Stacked, the tallest one would leave a gap under the rest */
+  .project-abouts > [hidden] {
     display: none;
   }
 
-  .journal .m-page {
-    position: relative;
-    flex: 0 0 100%;
-    height: 100%;
-    scroll-snap-align: start;
+  .project-verdict {
+    min-height: 3em;
   }
 
-  .journal .m-page .pg {
-    overflow-y: auto;
+  /* The name and the result share a line; the query goes underneath */
+  .project-rows p {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    font-size: 13px;
   }
 
-  .journal .m-hint {
-    position: absolute;
-    right: 1.4em;
-    bottom: 1.1em;
-    z-index: 2;
-    font-family: var(--font-hand);
-    font-size: 1.35em;
-    color: #3A3B41;
-    pointer-events: none;
+  .project-rows span { order: -2; }
+  .project-rows b { order: -1; }
+  .project-rows code { grid-column: 1 / -1; }
+
+  .project-machine {
+    margin: 6px -14px 0;
   }
 
-  .journal .m-dots {
-    position: absolute;
-    left: 50%;
-    bottom: -18px;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 6px;
+  .project-controls {
+    grid-template-columns: 1fr auto;
+    gap: 8px 14px;
   }
 
-  .journal .m-dots i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
+  .project-controls input {
+    grid-column: 1 / -1;
+    order: 1;
   }
 
-  .journal .m-dots i.on {
-    background: #F2F0EA;
+  .project-state {
+    min-width: 0;
+    text-align: right;
+  }
+
+  .project-auto {
+    grid-column: 1 / -1;
+    order: 2;
+    padding: 13px;
+  }
+
+  .project-metrics {
+    gap: 20px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stamp-wall .stamp-wrap,
-  .stamp-wall .stamp-air-label,
-  .stamp-wall .stamp-wall-note {
-    animation: none;
-  }
-
-  .stamp-wrap,
-  .journal .book,
-  .journal .cover,
-  .journal .leaf {
-    transition-duration: 0.01ms !important;
+  .project-tab,
+  .project-auto {
+    transition: none;
   }
 }

@@ -129,8 +129,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Experience Section (credentials timeline & entrance animation)
   initExperienceSection();
 
-  // Initialize Projects Section (stamp wall & field journal)
-  initProjectsSection(lenis);
+  // Initialize Projects Section (six working machines)
+  initProjectsSection();
 
   // Initialize Currently Exploring Section (latent space map)
   initExploringSection();
